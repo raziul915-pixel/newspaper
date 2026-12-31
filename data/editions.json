@@ -1,0 +1,19 @@
+{
+  "latest": "2027-01-01",
+  "editions": [
+    {
+      "date": "2027-01-01",
+      "label": "১ জানুয়ারি ২০২৭ (শুক্রবার)",
+      "issue": "বর্ষ ২৭, সংখ্যা ০১",
+      "file": "data/latest.json",
+      "isLatest": true
+    },
+    {
+      "date": "2026-12-31",
+      "label": "৩১ ডিসেম্বর ২০২৬ (বৃহস্পতিবার)",
+      "issue": "বর্ষ ২৬, সংখ্যা ৩৬৫",
+      "file": "data/archive/2026-12-31.json",
+      "isLatest": false
+    }
+  ]
+}

@@ -1,15 +1,30 @@
 /* =========================================================
-   রবিরেখা (Robirekha) — Offline-Ready Service Worker (PWA)
+   রবিরেখা (Robirekha) — Offline-Ready Service Worker (PWA v6)
+   Caches self-hosted Bengali WOFF2 fonts, JSON editions & WebP
    ========================================================= */
 
-const CACHE_NAME = 'robirekha-v5';
+const CACHE_NAME = 'robirekha-v6';
 
 const CORE_ASSETS = [
   './',
   './index.html',
-  './styles.css?v=4',
-  './articles.js?v=4',
-  './app.js?v=4',
+  './fonts/fonts.css?v=6',
+  './fonts/hind-siliguri-500-bengali.woff2',
+  './fonts/hind-siliguri-500-latin.woff2',
+  './fonts/hind-siliguri-700-bengali.woff2',
+  './fonts/hind-siliguri-700-latin.woff2',
+  './fonts/noto-serif-bengali-400-bengali.woff2',
+  './fonts/noto-serif-bengali-400-latin.woff2',
+  './fonts/noto-serif-bengali-700-bengali.woff2',
+  './fonts/noto-serif-bengali-700-latin.woff2',
+  './fonts/noto-serif-bengali-900-bengali.woff2',
+  './fonts/noto-serif-bengali-900-latin.woff2',
+  './styles.css?v=6',
+  './articles.js?v=6',
+  './app.js?v=6',
+  './data/latest.json',
+  './data/editions.json',
+  './data/archive/2026-12-31.json',
   './manifest.json',
   './icons/favicon.svg',
   './icons/icon-192.png',
@@ -57,9 +72,9 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Cache-first for images & icons; network-first with cache fallback for HTML/CSS/JS
-  const isMedia = /\.(webp|jpg|jpeg|png|svg)$/i.test(url.pathname);
-  if (isMedia) {
+  // Cache-first for immutable media & WOFF2 fonts; network-first for HTML/CSS/JS/JSON
+  const isStaticAsset = /\.(webp|jpg|jpeg|png|svg|woff2)$/i.test(url.pathname);
+  if (isStaticAsset) {
     event.respondWith(
       caches.match(req).then((cached) =>
         cached || fetch(req).then((res) => {

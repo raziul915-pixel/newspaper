@@ -1320,6 +1320,257 @@ button {
 }
 
 /* =========================================================
+   Archive Notice Banner, Skeleton Shimmer & Image Fade-In
+   ========================================================= */
+.archive-notice-bar {
+  max-width: 1222px;
+  margin: 12px auto 0;
+  padding: 9px 16px;
+  background: #fff3d6;
+  color: #4a3200;
+  border: 1px solid #e6c67c;
+  border-left: 4px solid var(--pa-gold);
+  border-radius: 5px;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.archive-notice-bar[hidden] {
+  display: none;
+}
+
+html[data-theme="dark"] .archive-notice-bar {
+  background: #2b2314;
+  color: #f3d79b;
+  border-color: #614b1e;
+}
+
+.archive-return-btn {
+  appearance: none;
+  border: 1px solid var(--pa-blue);
+  background: var(--pa-blue);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+@keyframes shimmerPulse {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+.edition-skeleton {
+  background: var(--pa-paper);
+  padding: 28px;
+  border: 1px solid var(--pa-rule);
+}
+
+.skel-bar,
+.skel-box {
+  background: linear-gradient(90deg, var(--pa-card-bg) 25%, var(--pa-highlight-bg) 50%, var(--pa-card-bg) 75%);
+  background-size: 800px 100%;
+  animation: shimmerPulse 1.4s infinite linear;
+  border-radius: 4px;
+}
+
+.skel-title { height: 54px; max-width: 320px; margin: 0 auto 12px; }
+.skel-sub { height: 22px; max-width: 480px; margin: 0 auto 22px; }
+.skel-grid { display: grid; grid-template-columns: 1fr 2fr 1.2fr; gap: 16px; }
+.skel-box { height: 320px; }
+
+.img-frame-shimmer {
+  background: linear-gradient(90deg, var(--pa-card-bg) 25%, var(--pa-highlight-bg) 50%, var(--pa-card-bg) 75%);
+  background-size: 800px 100%;
+  animation: shimmerPulse 1.5s infinite linear;
+}
+
+.img-frame-shimmer.loaded {
+  animation: none;
+  background: var(--pa-card-bg);
+}
+
+img.fade-img {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+img.fade-img.img-loaded {
+  opacity: 1;
+}
+
+/* =========================================================
+   Most Read (সর্বাধিক পঠিত) Panel
+   ========================================================= */
+.most-read-box {
+  background: var(--pa-card-bg);
+  border: 1px solid var(--pa-card-border);
+  border-top: 3px solid var(--pa-red);
+  padding: 11px 13px;
+  font-family: var(--font-sans);
+}
+
+.most-read-box h4 {
+  margin: 0 0 8px;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--pa-red);
+  border-bottom: 1px solid var(--pa-card-border);
+  padding-bottom: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.most-read-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.most-read-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 7px 4px;
+  border-bottom: 1px dashed var(--pa-rule);
+  cursor: pointer;
+  border-radius: 3px;
+  transition: background-color 0.15s ease;
+}
+
+.most-read-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.most-read-item:hover {
+  background: var(--pa-hover-tint);
+}
+
+.most-read-rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  background: var(--pa-red);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.most-read-title {
+  font-family: var(--font-serif);
+  font-size: 13.8px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--pa-ink);
+}
+
+.most-read-views {
+  display: block;
+  font-size: 11px;
+  color: var(--pa-muted);
+  margin-top: 2px;
+}
+
+/* =========================================================
+   Reader Modal Drag Handle & Story Reactions Bar
+   ========================================================= */
+.modal-drag-handle {
+  display: none;
+  justify-content: center;
+  padding: 8px 0 2px;
+  background: var(--pa-modal-bar);
+  touch-action: none;
+  cursor: grab;
+}
+
+.modal-drag-handle span {
+  width: 42px;
+  height: 4px;
+  border-radius: 99px;
+  background: var(--pa-rule);
+  display: block;
+}
+
+.reactions-bar {
+  margin-top: 20px;
+  padding: 13px 14px;
+  background: var(--pa-card-bg);
+  border: 1px solid var(--pa-card-border);
+  border-radius: 6px;
+  font-family: var(--font-sans);
+}
+
+.reactions-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--pa-muted);
+  margin-bottom: 9px;
+}
+
+.reactions-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.reaction-btn {
+  appearance: none;
+  border: 1px solid var(--pa-rule);
+  background: var(--pa-paper);
+  color: var(--pa-ink);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 7px 12px;
+  min-height: 38px;
+  border-radius: 99px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.reaction-btn:hover,
+.reaction-btn.reacted {
+  background: var(--pa-blue);
+  border-color: var(--pa-blue);
+  color: #ffffff;
+}
+
+.reaction-count {
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+.edition-pill-badge {
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--pa-blue);
+  color: #ffffff;
+  padding: 2px 8px;
+  border-radius: 99px;
+}
+
+/* =========================================================
    Full Article Reader Modal + Progress Bar + Actions
    ========================================================= */
 .modal-backdrop {
@@ -2105,6 +2356,8 @@ button {
     height: 100dvh;
     border-radius: 0;
   }
+  .modal-drag-handle { display: flex; }
+  .archive-notice-bar { margin: 8px 6px 0; font-size: 12.5px; }
   .reader-modal-bar { padding: 9px 11px; gap: 6px; }
   .modal-read-time { display: none; }
   .font-btn, .modal-close-btn { min-width: 38px; height: 38px; }
@@ -2186,7 +2439,7 @@ button {
    ========================================================= */
 @media print {
   body { background: #fff !important; color: #111 !important; padding-bottom: 0 !important; }
-  .epaper-toolbar, .page-tabs, .mobile-bottom-tabs, .modal-backdrop, .lightbox-backdrop, .page-footer-nav, .read-more-chip, .back-to-top-btn, .toast-banner, .photo-zoom-btn { display: none !important; }
+  .epaper-toolbar, .page-tabs, .mobile-bottom-tabs, .archive-notice-bar, .modal-backdrop, .lightbox-backdrop, .page-footer-nav, .read-more-chip, .back-to-top-btn, .toast-banner, .photo-zoom-btn { display: none !important; }
   .broadsheet-stage { margin: 0; padding: 0; max-width: none; }
   .newspaper-page {
     display: block !important;

@@ -1,25 +1,45 @@
 /* =========================================================
-   রবিরেখা (Robirekha) — Full Interactive & PWA App Logic
+   রবিরেখা (Robirekha) — Data-Driven Broadsheet + Offline PWA
+   Single Source of Truth: data/latest.json & data/editions.json
    ========================================================= */
 
 (function () {
   const TOTAL_PAGES = 4;
+  const SITE_URL = 'https://raziul915-pixel.github.io/newspaper';
   const BN_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+  const BN_DAYS = ['রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার', 'শনিবার'];
+  const BN_GREG_MONTHS = [
+    'জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন',
+    'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'
+  ];
+  const BN_CAL_MONTHS = [
+    'বৈশাখ', 'জ্যৈষ্ঠ', 'আষাঢ়', 'শ্রাবণ', 'ভাদ্র', 'আশ্বিন',
+    'কার্তিক', 'অগ্রহায়ণ', 'পৌষ', 'মাঘ', 'ফাল্গুন', 'চৈত্র'
+  ];
+  const BN_HIJRI_MONTHS = [
+    'মহররম', 'সফর', 'রবিউল আউয়াল', 'রবিউস সানি', 'জমাদিউল আউয়াল', 'জমাদিউস সানি',
+    'রজব', 'শাবান', 'রমজান', 'শাওয়াল', 'জিলকদ', 'জিলহজ'
+  ];
   const PAGE_NAMES = {
     1: 'প্রথম পাতা (রাজনীতি)',
     2: 'জাতীয় স্বার্থ',
     3: 'আন্তর্জাতিক',
     4: 'সিএসই ও প্রযুক্তি'
   };
-
   const THEMES = [
     { id: 'light', icon: '☀', label: 'সাদা', toast: 'সাদা মোড চালু হয়েছে', color: '#141a21' },
     { id: 'sepia', icon: '📜', label: 'কাগজ', toast: 'উষ্ণ কাগজ মোড চালু হয়েছে', color: '#2b221a' },
     { id: 'dark', icon: '🌙', label: 'রাত', toast: 'রাতের ডার্ক মোড চালু হয়েছে', color: '#0d1117' }
   ];
-
   const FONT_SIZES = [15, 17, 19, 21, 24];
   const FONT_LABELS = ['ছোট', 'মাঝারি', 'স্বাভাবিক', 'বড়', 'অতি বড়'];
+
+  // App state
+  let editionData = window.ROBIREKHA_EDITION || null;
+  let editionsCatalog = window.ROBIREKHA_EDITIONS || { latest: '2027-01-01', editions: [] };
+  let activeEditionDate = editionData ? editionData.meta.date : '2027-01-01';
+  let articlesMap = editionData ? editionData.articles : {};
+  let articleIds = Object.keys(articlesMap);
 
   let currentPage = 1;
   let currentArticleId = null;
@@ -27,10 +47,13 @@
   let fontIdx = 2;
   let themeIdx = 0;
   let savedIds = [];
+  let readCounts = {};
+  let reactionsState = {};
+  let userReacted = {};
   let toastTimer = null;
   let isSpeaking = false;
 
-  // Restore saved preferences safely
+  // Restore user preferences from localStorage safely
   try {
     const f = localStorage.getItem('robirekha_font_idx');
     if (f !== null && FONT_SIZES[Number(f)]) fontIdx = Number(f);
@@ -40,17 +63,24 @@
     if (ti !== -1) themeIdx = ti;
 
     const s = JSON.parse(localStorage.getItem('robirekha_saved') || '[]');
-    if (Array.isArray(s)) savedIds = s.filter((id) => window.ROBIREKHA_ARTICLES && window.ROBIREKHA_ARTICLES[id]);
+    if (Array.isArray(s)) savedIds = s;
+
+    const rc = JSON.parse(localStorage.getItem('robirekha_reads') || '{}');
+    if (rc && typeof rc === 'object') readCounts = rc;
+
+    const rx = JSON.parse(localStorage.getItem('robirekha_reactions') || '{}');
+    if (rx && typeof rx === 'object') reactionsState = rx;
+
+    const ur = JSON.parse(localStorage.getItem('robirekha_user_reacted') || '{}');
+    if (ur && typeof ur === 'object') userReacted = ur;
   } catch (_) {}
 
   // DOM References
-  const toolbar = document.getElementById('epaper-toolbar');
-  const pages = Array.from(document.querySelectorAll('.newspaper-page'));
+  const stage = document.getElementById('broadsheet-stage');
   const tabs = Array.from(document.querySelectorAll('.page-tab'));
   const prevBtn = document.getElementById('btn-prev-page');
   const nextBtn = document.getElementById('btn-next-page');
   const liveAnnouncer = document.getElementById('epaper-live-region');
-  const stage = document.querySelector('.broadsheet-stage');
   const backToTopBtn = document.getElementById('btn-back-to-top');
   const toastBanner = document.getElementById('toast-banner');
 
@@ -58,9 +88,25 @@
   const themeIcon = document.getElementById('theme-icon');
   const themeLabel = document.getElementById('theme-label');
   const epaperModeBtn = document.getElementById('btn-epaper-mode');
+  const printBtn = document.getElementById('btn-print-edition');
 
-  // Reader Modal
+  const archiveBtn = document.getElementById('btn-open-archive');
+  const archiveBackdrop = document.getElementById('archive-modal-backdrop');
+  const archiveCloseBtn = document.getElementById('archive-close-btn');
+  const archiveList = document.getElementById('archive-editions-list');
+  const archiveNoticeBar = document.getElementById('archive-notice-bar');
+  const archiveNoticeText = document.getElementById('archive-notice-text');
+  const returnLatestBtn = document.getElementById('btn-return-latest');
+
+  const openSavedBtn = document.getElementById('btn-open-saved');
+  const savedCountBadge = document.getElementById('saved-count-badge');
+  const savedBackdrop = document.getElementById('saved-modal-backdrop');
+  const savedCloseBtn = document.getElementById('saved-close-btn');
+  const savedArticlesList = document.getElementById('saved-articles-list');
+
   const modalBackdrop = document.getElementById('reader-modal-backdrop');
+  const modalSheet = document.getElementById('reader-modal-sheet');
+  const modalDragHandle = document.getElementById('modal-drag-handle');
   const modalBody = document.getElementById('reader-modal-body');
   const progressFill = document.getElementById('reading-progress-fill');
   const modalSection = document.getElementById('modal-section');
@@ -85,26 +131,82 @@
   const modalBookmarkBtn = document.getElementById('btn-modal-bookmark');
   const modalShareBtn = document.getElementById('btn-modal-share');
   const modalSpeakBtn = document.getElementById('btn-modal-speak');
+  const reactionsBar = document.getElementById('reactions-bar');
 
-  // Saved Modal
-  const openSavedBtn = document.getElementById('btn-open-saved');
-  const savedCountBadge = document.getElementById('saved-count-badge');
-  const savedBackdrop = document.getElementById('saved-modal-backdrop');
-  const savedCloseBtn = document.getElementById('saved-close-btn');
-  const savedArticlesList = document.getElementById('saved-articles-list');
-
-  // Photo Lightbox
   const lightbox = document.getElementById('photo-lightbox');
   const lightboxImg = document.getElementById('lightbox-img');
   const lightboxCaption = document.getElementById('lightbox-caption');
   const lightboxCloseBtn = document.getElementById('lightbox-close-btn');
   const lightboxZoomToggle = document.getElementById('lightbox-zoom-toggle');
 
-  const articlesMap = window.ROBIREKHA_ARTICLES || {};
-  const articleIds = Object.keys(articlesMap);
-
+  /* =========================================================
+     Helpers: Bengali Numerals, Escaping & Auto Calendar Dates
+     ========================================================= */
   function toBnNum(n) {
     return String(n).replace(/\d/g, (d) => BN_DIGITS[Number(d)]);
+  }
+
+  function esc(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  /**
+   * Computes exact Gregorian, Revised Bangladesh Bengali Calendar, and Hijri dates
+   * automatically from any YYYY-MM-DD ISO string.
+   */
+  function formatEditionDates(isoDate) {
+    const parts = (isoDate || '2027-01-01').split('-').map(Number);
+    const y = parts[0] || 2027;
+    const m = parts[1] || 1;
+    const d = parts[2] || 1;
+    const dt = new Date(y, m - 1, d);
+    const dayName = BN_DAYS[dt.getDay()];
+    const gregorian = `${toBnNum(d)} ${BN_GREG_MONTHS[m - 1]} ${toBnNum(y)}`;
+
+    // Revised Bangladesh Bengali Calendar (Pohela Boishakh = April 14)
+    const isLeap = (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0);
+    const boishakhStart = new Date(y, 3, 14);
+    let bnYear = y - 593;
+    let startOfBnYear = boishakhStart;
+    if (dt < boishakhStart) {
+      bnYear = y - 594;
+      startOfBnYear = new Date(y - 1, 3, 14);
+    }
+    const dayOfBnYear = Math.floor((dt - startOfBnYear) / 86400000);
+    const bnMonthDays = [31, 31, 31, 31, 31, 31, 30, 30, 30, 30, isLeap ? 30 : 29, 30];
+    let rem = dayOfBnYear;
+    let bm = 0;
+    while (bm < 11 && rem >= bnMonthDays[bm]) {
+      rem -= bnMonthDays[bm];
+      bm++;
+    }
+    const bnDateStr = `${toBnNum(rem + 1)} ${BN_CAL_MONTHS[bm]} ${toBnNum(bnYear)}`;
+
+    // Hijri Calendar via Intl Islamic Umm al-Qura with clean fallback
+    let hijriStr = '';
+    try {
+      const fmt = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', {
+        day: 'numeric', month: 'numeric', year: 'numeric'
+      });
+      const hp = fmt.formatToParts(dt);
+      const hd = Number((hp.find((p) => p.type === 'day') || {}).value);
+      const hm = Number((hp.find((p) => p.type === 'month') || {}).value);
+      const hy = Number((hp.find((p) => p.type === 'year') || {}).value);
+      if (hd && hm >= 1 && hm <= 12 && hy) {
+        hijriStr = `${toBnNum(hd)} ${BN_HIJRI_MONTHS[hm - 1]} ${toBnNum(hy)}`;
+      }
+    } catch (_) {}
+
+    return {
+      dayName,
+      gregorian,
+      fullDate: `${dayName}, ${gregorian}`,
+      bnHijri: hijriStr ? `${bnDateStr}, ${hijriStr}` : bnDateStr
+    };
   }
 
   function announce(msg) {
@@ -119,20 +221,727 @@
     toastTimer = setTimeout(() => toastBanner.classList.remove('show'), 2400);
   }
 
-  function anyOverlayOpen() {
-    return (
-      modalBackdrop.classList.contains('open') ||
-      savedBackdrop.classList.contains('open') ||
-      lightbox.classList.contains('open')
-    );
+  function getOpenOverlay() {
+    if (lightbox.classList.contains('open')) return lightbox;
+    if (archiveBackdrop.classList.contains('open')) return archiveBackdrop;
+    if (savedBackdrop.classList.contains('open')) return savedBackdrop;
+    if (modalBackdrop.classList.contains('open')) return modalBackdrop;
+    return null;
   }
 
   function syncBodyLock() {
-    document.body.style.overflow = anyOverlayOpen() ? 'hidden' : '';
+    document.body.style.overflow = getOpenOverlay() ? 'hidden' : '';
   }
 
   /* =========================================================
-     Theme Switcher (Light / Sepia / Dark)
+     Picture Helper (WebP + 480w Mobile Variant + Shimmer Fade)
+     ========================================================= */
+  function renderPicture(base, width, height, alt, opts) {
+    const o = opts || {};
+    const loadingAttr = o.eager ? '' : 'loading="lazy"';
+    const prioAttr = o.highPriority ? 'fetchpriority="high"' : '';
+    const sizes = o.sizes || '(max-width: 640px) 96vw, 800px';
+    return `
+      <picture class="img-frame-shimmer">
+        <source type="image/webp" srcset="${esc(base)}-sm.webp 480w, ${esc(base)}.webp ${width}w" sizes="${esc(sizes)}" />
+        <img class="fade-img" src="${esc(base)}.jpg" width="${width}" height="${height}" ${loadingAttr} ${prioAttr} decoding="async" alt="${esc(alt)}" ${o.title ? `title="${esc(o.title)}"` : ''} />
+      </picture>
+    `;
+  }
+
+  function wireImagesInStage() {
+    stage.querySelectorAll('img.fade-img').forEach((img) => {
+      const pic = img.closest('.img-frame-shimmer');
+      const markDone = () => {
+        img.classList.add('img-loaded');
+        if (pic) pic.classList.add('loaded');
+      };
+      if (img.complete && img.naturalWidth > 0) {
+        markDone();
+      } else {
+        img.addEventListener('load', markDone, { once: true });
+        img.addEventListener('error', () => {
+          // Graceful fallback to JPEG if WebP fails
+          if (img.src.endsWith('.webp')) {
+            img.src = img.src.replace(/(-sm)?\.webp$/, '.jpg');
+          }
+          markDone();
+        }, { once: true });
+      }
+    });
+  }
+
+  /* =========================================================
+     Most Read (সর্বাধিক পঠিত) Live Ranking
+     ========================================================= */
+  function getArticleReads(id) {
+    const seeds = (editionData && editionData.seedReads) || {};
+    return (seeds[id] || 12) + (readCounts[id] || 0);
+  }
+
+  function recordRead(id) {
+    if (!id || !articlesMap[id]) return;
+    readCounts[id] = (readCounts[id] || 0) + 1;
+    try { localStorage.setItem('robirekha_reads', JSON.stringify(readCounts)); } catch (_) {}
+    renderMostReadBox();
+  }
+
+  function renderMostReadBox() {
+    const listEl = document.getElementById('most-read-list');
+    if (!listEl) return;
+    const ranked = articleIds
+      .map((id) => ({ id, art: articlesMap[id], views: getArticleReads(id) }))
+      .sort((a, b) => b.views - a.views)
+      .slice(0, 4);
+
+    listEl.innerHTML = ranked.map((item, idx) => `
+      <li class="most-read-item" data-article="${esc(item.id)}" tabindex="0" role="button">
+        <span class="most-read-rank">${toBnNum(idx + 1)}</span>
+        <div>
+          <span class="most-read-title">${esc(item.art.headline)}</span>
+          <span class="most-read-views">${esc(item.art.section)} • ${toBnNum(item.views)} বার পঠিত</span>
+        </div>
+      </li>
+    `).join('');
+  }
+
+  /* =========================================================
+     Data-Driven Broadsheet Renderer (All 4 Pages from JSON)
+     ========================================================= */
+  function renderEdition(ed) {
+    if (!ed || !ed.articles) return;
+    editionData = ed;
+    articlesMap = ed.articles;
+    articleIds = Object.keys(articlesMap);
+    activeEditionDate = ed.meta.date;
+    window.ROBIREKHA_ARTICLES = articlesMap;
+
+    const a = articlesMap;
+    const d = formatEditionDates(ed.meta.date);
+    const meta = ed.meta;
+    const sky = ed.skybox;
+
+    // Archive banner state
+    const isArchive = editionsCatalog.latest && activeEditionDate !== editionsCatalog.latest;
+    if (archiveNoticeBar) {
+      archiveNoticeBar.hidden = !isArchive;
+      if (isArchive && archiveNoticeText) {
+        archiveNoticeText.textContent = `আর্কাইভ সংখ্যা দেখছেন: ${d.fullDate} (${meta.issueLabel})`;
+      }
+    }
+
+    const p1Lead = a['p1-lead-unity'];
+    const p1Left1 = a['p1-border-diplomacy'];
+    const p1Left2 = a['p1-parliament-committee'];
+    const p1Sub1 = a['p1-political-youth'];
+    const p1Sub2 = a['p1-local-governance'];
+    const p1Int = a['p1-interview-cse'];
+
+    const p2Lead = a['p2-trillion-roadmap'];
+    const p2Gas = a['p2-gas-wells'];
+    const p2Waste = a['p2-waste-energy'];
+    const p2Briefs = ['p2-brief-1', 'p2-brief-2', 'p2-brief-3'].filter((k) => a[k]);
+
+    const p3Lead = a['p3-russia-ukraine'];
+    const p3Cuba = a['p3-cuba-us'];
+    const p3Snow = a['p3-kashmir-snow'];
+    const p3Serbia = a['p3-serbia-explosion'];
+    const p3Me = a['p3-middle-east'];
+
+    const p4Lead = a['p4-agentic-quantum'];
+    const p4Bd = a['p4-bd-cse-career'];
+    const p4Cyber = a['p4-cyber-hardware'];
+
+    const skyboxCardsHtml = (sky.cards || []).map((c) => {
+      const attrs = c.openArticle
+        ? `data-open-article="${esc(c.openArticle)}"`
+        : `data-go-page="${esc(c.goPage)}"`;
+      return `
+        <div class="skybox-card" ${attrs} tabindex="0" role="button">
+          <p class="skybox-card-title">${esc(c.title)}</p>
+          <div class="skybox-card-footer">
+            <span class="pa-chev">»</span>
+            <span>${esc(c.section)}</span>
+            <span class="page-ref">${esc(c.pageRef)}</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    stage.setAttribute('aria-busy', 'false');
+    stage.innerHTML = `
+      <!-- ==================== PAGE 1: প্রথম পাতা ==================== -->
+      <section class="newspaper-page active" data-page="1" aria-label="প্রথম পাতা">
+        <header class="p1-header-wrap">
+          <div class="masthead-grid">
+            <div class="masthead-left-spacer"></div>
+            <div class="masthead-center">
+              <svg class="masthead-sun-svg" viewBox="0 0 140 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <g stroke="#d9232e" stroke-width="2.6" stroke-linecap="round">
+                  <line x1="70" y1="4" x2="70" y2="14" />
+                  <line x1="48" y1="9" x2="53" y2="18" />
+                  <line x1="92" y1="9" x2="87" y2="18" />
+                  <line x1="31" y1="21" x2="39" y2="27" />
+                  <line x1="109" y1="21" x2="101" y2="27" />
+                  <line x1="21" y1="37" x2="31" y2="39" />
+                  <line x1="119" y1="37" x2="109" y2="39" />
+                </g>
+                <path d="M40 52 A30 30 0 0 1 100 52 Z" fill="#d9232e" />
+              </svg>
+              <div class="masthead-title-row">
+                <span class="edition-tag">${esc(meta.editionTag)}</span>
+                <h1 class="masthead-title">${esc(meta.brand)}</h1>
+              </div>
+            </div>
+            <div class="masthead-date-block">
+              <div class="masthead-day">${esc(d.dayName)}</div>
+              <div class="masthead-gregorian">${esc(d.gregorian)}</div>
+              <div class="masthead-bengali-hijri">${esc(d.bnHijri)}</div>
+            </div>
+          </div>
+
+          <div class="skybox-mobile-heading" aria-hidden="true">ভেতরের পাতায় আজ <span>ট্যাপ করে পড়ুন</span></div>
+          <div class="skybox-strip" aria-label="আজকের প্রধান আকর্ষণ">
+            <div class="skybox-photo-left">
+              ${renderPicture(sky.leftPhoto.base, sky.leftPhoto.width, sky.leftPhoto.height, sky.leftPhoto.alt, { eager: true, sizes: '(max-width: 640px) 120px, 145px', title: sky.leftPhoto.title })}
+            </div>
+            ${skyboxCardsHtml}
+            <div class="skybox-photo-right">
+              ${renderPicture(sky.rightPhoto.base, sky.rightPhoto.width, sky.rightPhoto.height, sky.rightPhoto.alt, { eager: true, sizes: '(max-width: 640px) 120px, 155px', title: sky.rightPhoto.title })}
+            </div>
+          </div>
+
+          <div class="pa-blue-bar">
+            <span class="bar-url">${esc(meta.domain)}</span>
+            <span>${esc(meta.issueLabel)}</span>
+          </div>
+        </header>
+
+        <div class="p1-main-grid">
+          <!-- LEFT COLUMN -->
+          <div class="col-rule-right">
+            <article class="article-clickable" data-article="p1-border-diplomacy" tabindex="0" role="button">
+              <h2 class="hl-large hl-hover">${esc(p1Left1.headline)}</h2>
+              <p class="sub-deck">${esc(p1Left1.deck)}</p>
+              <div class="byline-line"><span>${esc(p1Left1.byline)}</span></div>
+              ${p1Left1.paragraphs.map((p, i) => `<p class="body-p ${i === 0 ? 'first-p' : ''}">${esc(p)}</p>`).join('')}
+              <span class="read-more-chip">বিস্তারিত পড়তে ক্লিক করুন →</span>
+            </article>
+            <hr class="section-divider" />
+            <article class="article-clickable" data-article="p1-parliament-committee" tabindex="0" role="button">
+              <h3 class="hl-medium hl-hover">${esc(p1Left2.headline)}</h3>
+              <div class="byline-line"><span>${esc(p1Left2.byline)}</span></div>
+              ${p1Left2.paragraphs.map((p, i) => `<p class="body-p ${i === 0 ? 'first-p' : ''}">${esc(p)}</p>`).join('')}
+              <span class="read-more-chip">সম্পূর্ণ পড়ুন →</span>
+            </article>
+          </div>
+
+          <!-- CENTER HERO (FIRST ON MOBILE) -->
+          <div class="p1-center-col">
+            <article class="article-clickable" data-article="p1-lead-unity" tabindex="0" role="button">
+              <figure class="hero-figure lead-img">
+                <button type="button" class="photo-zoom-btn" data-zoom-src="${esc(p1Lead.imageBase)}.webp" data-zoom-caption="${esc(p1Lead.caption)}" aria-label="ছবি বড় করে দেখুন">⤢</button>
+                ${renderPicture(p1Lead.imageBase, p1Lead.imageWidth, p1Lead.imageHeight, p1Lead.imageAlt, { eager: true, highPriority: true, sizes: '(max-width: 640px) 96vw, 600px' })}
+                <figcaption class="photo-caption">
+                  <span class="caption-drishyo">দৃশ্য</span>
+                  ${esc(p1Lead.caption.replace(/^দৃশ্য:\s*/, ''))}
+                </figcaption>
+              </figure>
+              <h2 class="hl-mega hl-hover">${esc(p1Lead.headline)}</h2>
+              <div class="lead-3col">
+                <div>
+                  <span class="pa-red-badge">${esc(p1Lead.badge || 'রাজনীতি')}</span>
+                  <p class="sub-deck">${esc(p1Lead.deck)}</p>
+                  <div class="byline-line"><span>${esc(p1Lead.byline)}</span></div>
+                  <p class="body-p first-p">${esc(p1Lead.paragraphs[0])}</p>
+                </div>
+                <div>
+                  <div class="pa-highlight-box">
+                    <ul class="pa-bullet-list">
+                      ${(p1Lead.highlights || []).slice(0, 3).map((h) => `<li>${esc(h)}</li>`).join('')}
+                    </ul>
+                  </div>
+                  <p class="body-p first-p">${esc(p1Lead.paragraphs[1] || '')}</p>
+                </div>
+                <div>
+                  <p class="body-p first-p">${esc(p1Lead.paragraphs[2] || '')}</p>
+                  <p class="body-p">${esc(p1Lead.paragraphs[3] || '')}</p>
+                  <span class="read-more-chip">পূর্ণাঙ্গ প্রতিবেদন পড়ুন →</span>
+                </div>
+              </div>
+            </article>
+            <hr class="section-divider" />
+            <div class="lead-2col">
+              <article class="article-clickable col-rule-right" data-article="p1-political-youth" tabindex="0" role="button">
+                <h3 class="hl-small hl-hover">${esc(p1Sub1.headline)}</h3>
+                <p class="body-p first-p">${esc(p1Sub1.paragraphs[0])}</p>
+              </article>
+              <article class="article-clickable" data-article="p1-local-governance" tabindex="0" role="button">
+                <h3 class="hl-small hl-hover">${esc(p1Sub2.headline)}</h3>
+                <p class="body-p first-p">${esc(p1Sub2.paragraphs[0])}</p>
+              </article>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: SPECIAL INTERVIEW + MOST READ + AGENDA -->
+          <div class="right-col-stack">
+            <aside class="interview-box article-clickable" data-article="p1-interview-cse" id="p1-interview-card" tabindex="0" role="button">
+              <h2 class="interview-box-hl hl-hover">${esc(p1Int.headline)}</h2>
+              <div class="interview-inner-grid">
+                <div>
+                  <div class="interview-kicker-box">
+                    <span class="interview-kicker-label">বিশেষ সাক্ষাৎকার</span>
+                    <span class="interview-person-name">${esc(p1Int.person)}</span>
+                  </div>
+                  <p class="interview-intro-text">${esc(p1Int.deck)}</p>
+                  <div class="interview-credits">সাক্ষাৎকার নিয়েছেন<br />${esc(p1Int.interviewers)}</div>
+                </div>
+                <div>
+                  <figure class="interview-portrait">
+                    <button type="button" class="photo-zoom-btn" data-zoom-src="${esc(p1Int.imageBase)}.webp" data-zoom-caption="${esc(p1Int.caption)}" aria-label="ছবি বড় করে দেখুন">⤢</button>
+                    ${renderPicture(p1Int.imageBase, p1Int.imageWidth, p1Int.imageHeight, p1Int.imageAlt, { eager: true, sizes: '(max-width: 640px) 92vw, 180px' })}
+                    <figcaption>${esc(p1Int.caption)}</figcaption>
+                  </figure>
+                  <p class="qa-block"><span class="qa-speaker paper">${esc(meta.brand)}:</span> ${esc(p1Int.qa[0].q.replace(/^[^:]+:\s*/, ''))}</p>
+                  <p class="qa-block"><span class="qa-speaker">তানভীর আহমেদ:</span> ${esc(p1Int.qa[0].a.replace(/^[^:]+:\s*/, '').slice(0, 210))}...</p>
+                  <button type="button" class="continue-link" data-jump-page="4" data-highlight="#p4-interview-cont">এরপর পৃষ্ঠা ৪ »</button>
+                </div>
+              </div>
+            </aside>
+
+            <aside class="most-read-box">
+              <h4><span>🔥 সর্বাধিক পঠিত</span><span style="font-size:11px;color:var(--pa-muted);">সব ৪ পাতা</span></h4>
+              <ol class="most-read-list" id="most-read-list"></ol>
+            </aside>
+
+            <aside class="mini-info-box">
+              <h4>${esc(ed.agendaBox.title)}</h4>
+              <ul class="mini-info-list">
+                ${ed.agendaBox.items.map((it) => `<li><strong>${esc(it.label)}:</strong> ${esc(it.text)}</li>`).join('')}
+              </ul>
+            </aside>
+          </div>
+        </div>
+
+        <footer class="page-footer">
+          <span>${esc(meta.brand)} • প্রথম পাতা (রাজনীতি) • ${esc(d.fullDate)}</span>
+          <div class="page-footer-nav">
+            <button type="button" class="footer-flip-btn" data-jump-page="2">পরবর্তী পাতা: জাতীয় স্বার্থ ›</button>
+          </div>
+        </footer>
+      </section>
+
+      <!-- ==================== PAGE 2: জাতীয় স্বার্থ ==================== -->
+      <section class="newspaper-page" data-page="2" aria-label="পৃষ্ঠা ২: জাতীয় স্বার্থ">
+        <header class="inside-header">
+          <div class="inside-header-left">
+            <span class="page-folio-num">২</span>
+            <h2 class="page-section-title">জাতীয় স্বার্থ</h2>
+            <span class="section-sub-pill">অর্থনীতি • জ্বালানি • অবকাঠামো</span>
+          </div>
+          <div class="inside-header-right">
+            <span class="inside-brand-mini">${esc(meta.brand)}</span>
+            <span>${esc(d.fullDate)}</span>
+          </div>
+        </header>
+
+        <div class="broadsheet-row-top">
+          <article class="article-clickable col-rule-right" data-article="p2-trillion-roadmap" tabindex="0" role="button">
+            <figure class="hero-figure lead-img">
+              <button type="button" class="photo-zoom-btn" data-zoom-src="${esc(p2Lead.imageBase)}.webp" data-zoom-caption="${esc(p2Lead.caption)}" aria-label="ছবি বড় করে দেখুন">⤢</button>
+              ${renderPicture(p2Lead.imageBase, p2Lead.imageWidth, p2Lead.imageHeight, p2Lead.imageAlt, { sizes: '(max-width: 640px) 96vw, 820px' })}
+              <figcaption class="photo-caption"><span class="caption-drishyo">দৃশ্য</span> ${esc(p2Lead.caption.replace(/^দৃশ্য:\s*/, ''))}</figcaption>
+            </figure>
+            <h2 class="hl-mega hl-hover">${esc(p2Lead.headline)}</h2>
+            <div class="lead-3col">
+              <div>
+                <span class="pa-red-badge">${esc(p2Lead.badge || 'অর্থনীতি')}</span>
+                <p class="sub-deck">${esc(p2Lead.deck)}</p>
+                <div class="byline-line"><span>${esc(p2Lead.byline)}</span></div>
+                <p class="body-p first-p">${esc(p2Lead.paragraphs[0])}</p>
+              </div>
+              <div>
+                <div class="pa-highlight-box">
+                  <h4>একনজরে মহাপরিকল্পনা</h4>
+                  <ul class="pa-bullet-list">${(p2Lead.highlights || []).map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
+                </div>
+              </div>
+              <div>
+                <p class="body-p first-p">${esc(p2Lead.paragraphs[1] || '')}</p>
+                <p class="body-p">${esc(p2Lead.paragraphs[2] || '')}</p>
+                <span class="read-more-chip">পূর্ণাঙ্গ প্রতিবেদন পড়ুন →</span>
+              </div>
+            </div>
+          </article>
+
+          <aside class="briefs-panel">
+            <div class="briefs-panel-title"><span>জাতীয় সংক্ষিপ্ত</span><span style="font-size:12px;color:var(--pa-muted);">দেশজুড়ে</span></div>
+            ${p2Briefs.map((k) => `
+              <div class="brief-item article-clickable" data-article="${esc(k)}" tabindex="0" role="button">
+                <h4 class="hl-hover">${esc(a[k].headline)}</h4>
+                <p>${esc(a[k].deck || a[k].paragraphs[0])}</p>
+                <span class="read-more-chip">বিস্তারিত →</span>
+              </div>
+            `).join('')}
+            <div class="cse-tips-box" style="margin-top:14px;">
+              <div style="font-family:var(--font-sans);font-size:13px;font-weight:800;color:var(--pa-blue-dark);margin-bottom:4px;">পরিসংখ্যান কোণ</div>
+              <div style="font-family:var(--font-sans);font-size:13px;line-height:1.5;color:var(--pa-body);">
+                ${(ed.p2Stats || []).map((s) => `• ${s}`).join('<br />')}
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="broadsheet-row-bottom">
+          <article class="article-clickable col-rule-right" data-article="p2-gas-wells" tabindex="0" role="button">
+            <span class="pa-blue-badge">${esc(p2Gas.badge || 'জ্বালানি নিরাপত্তা')}</span>
+            <h3 class="hl-large hl-hover">${esc(p2Gas.headline)}</h3>
+            <div class="lead-2col" style="align-items:start;">
+              <figure class="hero-figure mid-img">
+                <button type="button" class="photo-zoom-btn" data-zoom-src="${esc(p2Gas.imageBase)}.webp" data-zoom-caption="${esc(p2Gas.caption)}" aria-label="ছবি বড় করে দেখুন">⤢</button>
+                ${renderPicture(p2Gas.imageBase, p2Gas.imageWidth, p2Gas.imageHeight, p2Gas.imageAlt, { sizes: '(max-width: 640px) 94vw, 300px' })}
+                <figcaption class="photo-caption">${esc(p2Gas.caption.replace(/^দৃশ্য:\s*/, ''))}</figcaption>
+              </figure>
+              <div>
+                <div class="byline-line"><span>${esc(p2Gas.byline)}</span></div>
+                <p class="body-p first-p">${esc(p2Gas.paragraphs[0])}</p>
+                <p class="body-p">${esc(p2Gas.paragraphs[1] || '')}</p>
+                <span class="read-more-chip">সম্পূর্ণ পড়ুন →</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="article-clickable" data-article="p2-waste-energy" tabindex="0" role="button">
+            <span class="pa-red-badge">${esc(p2Waste.badge || 'বিদ্যুৎ ও পরিবেশ')}</span>
+            <h3 class="hl-large hl-hover">${esc(p2Waste.headline)}</h3>
+            <div class="byline-line"><span>${esc(p2Waste.byline)}</span></div>
+            <div class="lead-2col">
+              <div><p class="body-p first-p">${esc(p2Waste.paragraphs[0])}</p></div>
+              <div>
+                <p class="body-p first-p">${esc(p2Waste.paragraphs[1] || '')}</p>
+                <span class="read-more-chip">সম্পূর্ণ পড়ুন →</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <footer class="page-footer">
+          <span>${esc(meta.brand)} • পৃষ্ঠা ২: জাতীয় স্বার্থ • ${esc(d.fullDate)}</span>
+          <div class="page-footer-nav">
+            <button type="button" class="footer-flip-btn" data-jump-page="1">‹ প্রথম পাতা</button>
+            <button type="button" class="footer-flip-btn" data-jump-page="3">পরবর্তী পাতা: আন্তর্জাতিক ›</button>
+          </div>
+        </footer>
+      </section>
+
+      <!-- ==================== PAGE 3: আন্তর্জাতিক ==================== -->
+      <section class="newspaper-page" data-page="3" aria-label="পৃষ্ঠা ৩: আন্তর্জাতিক">
+        <header class="inside-header">
+          <div class="inside-header-left">
+            <span class="page-folio-num">৩</span>
+            <h2 class="page-section-title">আন্তর্জাতিক</h2>
+            <span class="section-sub-pill">বিশ্ব রাজনীতি • ইউরোপ • দক্ষিণ এশিয়া • মধ্যপ্রাচ্য</span>
+          </div>
+          <div class="inside-header-right">
+            <span class="inside-brand-mini">${esc(meta.brand)}</span>
+            <span>${esc(d.fullDate)}</span>
+          </div>
+        </header>
+
+        <div class="broadsheet-row-top">
+          <article class="article-clickable col-rule-right" data-article="p3-russia-ukraine" tabindex="0" role="button">
+            <figure class="hero-figure lead-img">
+              <button type="button" class="photo-zoom-btn" data-zoom-src="${esc(p3Lead.imageBase)}.webp" data-zoom-caption="${esc(p3Lead.caption)}" aria-label="ছবি বড় করে দেখুন">⤢</button>
+              ${renderPicture(p3Lead.imageBase, p3Lead.imageWidth, p3Lead.imageHeight, p3Lead.imageAlt, { sizes: '(max-width: 640px) 96vw, 820px' })}
+              <figcaption class="photo-caption"><span class="caption-drishyo">দৃশ্য</span> ${esc(p3Lead.caption.replace(/^দৃশ্য:\s*/, ''))}</figcaption>
+            </figure>
+            <h2 class="hl-mega hl-hover">${esc(p3Lead.headline)}</h2>
+            <div class="lead-3col">
+              <div>
+                <span class="pa-red-badge">${esc(p3Lead.badge || 'ইউরোপ')}</span>
+                <p class="sub-deck">${esc(p3Lead.deck)}</p>
+                <div class="byline-line"><span>${esc(p3Lead.byline)}</span></div>
+                <p class="body-p first-p">${esc(p3Lead.paragraphs[0])}</p>
+              </div>
+              <div>
+                <div class="pa-highlight-box">
+                  <h4>গুরুত্বপূর্ণ দিক</h4>
+                  <ul class="pa-bullet-list">${(p3Lead.highlights || []).map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
+                </div>
+              </div>
+              <div>
+                <p class="body-p first-p">${esc(p3Lead.paragraphs[1] || '')}</p>
+                <p class="body-p">${esc(p3Lead.paragraphs[2] || '')}</p>
+                <span class="read-more-chip">পূর্ণাঙ্গ প্রতিবেদন পড়ুন →</span>
+              </div>
+            </div>
+          </article>
+
+          <div class="right-col-stack">
+            <aside class="analysis-box article-clickable" data-article="p3-cuba-us" tabindex="0" role="button">
+              <span class="pa-red-badge">${esc(p3Cuba.badge || 'আন্তর্জাতিক বিশ্লেষণ')}</span>
+              <h3 class="hl-large hl-hover">${esc(p3Cuba.headline)}</h3>
+              <div class="byline-line"><span>${esc(p3Cuba.byline)}</span></div>
+              <p class="body-p first-p">${esc(p3Cuba.paragraphs[0])}</p>
+              <p class="body-p">${esc(p3Cuba.paragraphs[1] || '')}</p>
+              <div class="pa-highlight-box" style="margin-top:10px;">
+                <ul class="pa-bullet-list">${(p3Cuba.highlights || []).slice(1).map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
+              </div>
+              <span class="read-more-chip">সম্পূর্ণ বিশ্লেষণ পড়ুন →</span>
+            </aside>
+
+            <aside class="mini-info-box">
+              <h4>বিশ্বজুড়ে একনজরে</h4>
+              <ul class="mini-info-list">
+                ${(ed.p3WorldSnapshot || []).map((it) => `<li><strong>${esc(it.label)}:</strong> ${esc(it.text)}</li>`).join('')}
+              </ul>
+            </aside>
+          </div>
+        </div>
+
+        <div class="broadsheet-row-bottom">
+          <article class="article-clickable col-rule-right" data-article="p3-kashmir-snow" tabindex="0" role="button">
+            <span class="pa-blue-badge">${esc(p3Snow.badge || 'দক্ষিণ এশিয়া')}</span>
+            <h3 class="hl-large hl-hover">${esc(p3Snow.headline)}</h3>
+            <div class="lead-2col" style="align-items:start;">
+              <figure class="hero-figure mid-img">
+                <button type="button" class="photo-zoom-btn" data-zoom-src="${esc(p3Snow.imageBase)}.webp" data-zoom-caption="${esc(p3Snow.caption)}" aria-label="ছবি বড় করে দেখুন">⤢</button>
+                ${renderPicture(p3Snow.imageBase, p3Snow.imageWidth, p3Snow.imageHeight, p3Snow.imageAlt, { sizes: '(max-width: 640px) 94vw, 300px' })}
+                <figcaption class="photo-caption">${esc(p3Snow.caption.replace(/^দৃশ্য:\s*/, ''))}</figcaption>
+              </figure>
+              <div>
+                <div class="byline-line"><span>${esc(p3Snow.byline)}</span></div>
+                <p class="body-p first-p">${esc(p3Snow.paragraphs[0])}</p>
+                <p class="body-p">${esc(p3Snow.paragraphs[1] || '')}</p>
+                <span class="read-more-chip">বিস্তারিত পড়ুন →</span>
+              </div>
+            </div>
+          </article>
+
+          <div>
+            <article class="article-clickable" data-article="p3-serbia-explosion" tabindex="0" role="button">
+              <span class="pa-red-badge">${esc(p3Serbia.badge || 'জরুরি সংবাদ')}</span>
+              <h3 class="hl-medium hl-hover">${esc(p3Serbia.headline)}</h3>
+              <p class="body-p first-p">${esc(p3Serbia.paragraphs[0])}</p>
+              <span class="read-more-chip">সম্পূর্ণ পড়ুন →</span>
+            </article>
+            <hr class="section-divider" />
+            <article class="article-clickable" data-article="p3-middle-east" tabindex="0" role="button">
+              <span class="pa-blue-badge">${esc(p3Me.badge || 'মধ্যপ্রাচ্য আপডেট')}</span>
+              <h3 class="hl-medium hl-hover">${esc(p3Me.headline)}</h3>
+              <p class="body-p first-p">${esc(p3Me.paragraphs[0])}</p>
+              <span class="read-more-chip">সম্পূর্ণ পড়ুন →</span>
+            </article>
+          </div>
+        </div>
+
+        <footer class="page-footer">
+          <span>${esc(meta.brand)} • পৃষ্ঠা ৩: আন্তর্জাতিক • ${esc(d.fullDate)}</span>
+          <div class="page-footer-nav">
+            <button type="button" class="footer-flip-btn" data-jump-page="2">‹ জাতীয় স্বার্থ</button>
+            <button type="button" class="footer-flip-btn" data-jump-page="4">পরবর্তী পাতা: সিএসই ও প্রযুক্তি ›</button>
+          </div>
+        </footer>
+      </section>
+
+      <!-- ==================== PAGE 4: সিএসই ও প্রযুক্তি ==================== -->
+      <section class="newspaper-page" data-page="4" aria-label="পৃষ্ঠা ৪: সিএসই ও প্রযুক্তি">
+        <header class="inside-header">
+          <div class="inside-header-left">
+            <span class="page-folio-num">৪</span>
+            <h2 class="page-section-title">সিএসই ও প্রযুক্তি</h2>
+            <span class="section-sub-pill">এজেন্টিক এআই • সফটওয়্যার খাত • সেমিকন্ডাক্টর • ক্যারিয়ার</span>
+          </div>
+          <div class="inside-header-right">
+            <span class="inside-brand-mini">${esc(meta.brand)}</span>
+            <span>${esc(d.fullDate)}</span>
+          </div>
+        </header>
+
+        <div class="broadsheet-row-top">
+          <article class="article-clickable col-rule-right" data-article="p4-agentic-quantum" tabindex="0" role="button">
+            <figure class="hero-figure lead-img">
+              <button type="button" class="photo-zoom-btn" data-zoom-src="${esc(p4Lead.imageBase)}.webp" data-zoom-caption="${esc(p4Lead.caption)}" aria-label="ছবি বড় করে দেখুন">⤢</button>
+              ${renderPicture(p4Lead.imageBase, p4Lead.imageWidth, p4Lead.imageHeight, p4Lead.imageAlt, { sizes: '(max-width: 640px) 96vw, 820px' })}
+              <figcaption class="photo-caption"><span class="caption-drishyo">দৃশ্য</span> ${esc(p4Lead.caption.replace(/^দৃশ্য:\s*/, ''))}</figcaption>
+            </figure>
+            <h2 class="hl-mega hl-hover">${esc(p4Lead.headline)}</h2>
+            <div class="lead-3col">
+              <div>
+                <span class="pa-red-badge">${esc(p4Lead.badge || 'এআই ও হার্ডওয়্যার')}</span>
+                <p class="sub-deck">${esc(p4Lead.deck)}</p>
+                <div class="byline-line"><span>${esc(p4Lead.byline)}</span></div>
+                <p class="body-p first-p">${esc(p4Lead.paragraphs[0])}</p>
+              </div>
+              <div>
+                <div class="pa-highlight-box">
+                  <h4>প্রযুক্তি হাইলাইটস</h4>
+                  <ul class="pa-bullet-list">${(p4Lead.highlights || []).map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
+                </div>
+              </div>
+              <div>
+                <p class="body-p first-p">${esc(p4Lead.paragraphs[2] || '')}</p>
+                <p class="body-p">${esc(p4Lead.paragraphs[3] || '')}</p>
+                <span class="read-more-chip">পূর্ণাঙ্গ প্রতিবেদন পড়ুন →</span>
+              </div>
+            </div>
+          </article>
+
+          <div class="right-col-stack">
+            <aside class="interview-box article-clickable" data-article="p1-interview-cse" id="p4-interview-cont" tabindex="0" role="button">
+              <div class="interview-kicker-box" style="margin-bottom:8px;">
+                <span class="interview-kicker-label">পৃষ্ঠা ১-এর পর • বিশেষ সাক্ষাৎকার</span>
+                <span class="interview-person-name">${esc(p1Int.personFull)}</span>
+              </div>
+              ${p1Int.qa.slice(1, 3).map((pair) => `
+                <p class="qa-block"><span class="qa-speaker paper">${esc(meta.brand)}:</span> ${esc(pair.q.replace(/^[^:]+:\s*/, ''))}</p>
+                <p class="qa-block"><span class="qa-speaker">তানভীর আহমেদ:</span> ${esc(pair.a.replace(/^[^:]+:\s*/, '').slice(0, 220))}...</p>
+              `).join('')}
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px;flex-wrap:wrap;gap:6px;">
+                <button type="button" class="continue-link" data-jump-page="1" data-highlight="#p1-interview-card">« প্রথম পাতায় ফিরুন</button>
+                <span class="read-more-chip" style="margin:0;">সম্পূর্ণ সাক্ষাৎকার পড়ুন →</span>
+              </div>
+            </aside>
+
+            <aside class="mini-info-box">
+              <h4>সিএসই ও টেক সূচক ২০২৭</h4>
+              <ul class="mini-info-list">
+                ${(ed.p4TechSnapshot || []).map((it) => `<li><strong>${esc(it.label)}:</strong> ${esc(it.text)}</li>`).join('')}
+              </ul>
+            </aside>
+          </div>
+        </div>
+
+        <div class="broadsheet-row-bottom">
+          <article class="article-clickable col-rule-right" data-article="p4-bd-cse-career" tabindex="0" role="button">
+            <span class="pa-blue-badge">${esc(p4Bd.badge || 'বাংলাদেশ আইটি ও ক্যারিয়ার')}</span>
+            <h3 class="hl-large hl-hover">${esc(p4Bd.headline)}</h3>
+            <div class="lead-2col" style="align-items:start;">
+              <figure class="hero-figure mid-img">
+                <button type="button" class="photo-zoom-btn" data-zoom-src="${esc(p4Bd.imageBase)}.webp" data-zoom-caption="${esc(p4Bd.caption)}" aria-label="ছবি বড় করে দেখুন">⤢</button>
+                ${renderPicture(p4Bd.imageBase, p4Bd.imageWidth, p4Bd.imageHeight, p4Bd.imageAlt, { sizes: '(max-width: 640px) 94vw, 300px' })}
+                <figcaption class="photo-caption">${esc(p4Bd.caption.replace(/^দৃশ্য:\s*/, ''))}</figcaption>
+              </figure>
+              <div>
+                <div class="byline-line"><span>${esc(p4Bd.byline)}</span></div>
+                <p class="body-p first-p">${esc(p4Bd.paragraphs[0])}</p>
+                <p class="body-p">${esc(p4Bd.paragraphs[2] || '')}</p>
+                <span class="read-more-chip">সম্পূর্ণ পড়ুন →</span>
+              </div>
+            </div>
+          </article>
+
+          <div>
+            <article class="article-clickable" data-article="p4-cyber-hardware" tabindex="0" role="button">
+              <span class="pa-red-badge">${esc(p4Cyber.badge || 'সাইবার নিরাপত্তা ও হার্ডওয়্যার')}</span>
+              <h3 class="hl-large hl-hover">${esc(p4Cyber.headline)}</h3>
+              <div class="byline-line"><span>${esc(p4Cyber.byline)}</span></div>
+              <p class="body-p first-p">${esc(p4Cyber.paragraphs[0])}</p>
+              <p class="body-p">${esc(p4Cyber.paragraphs[2] || '')}</p>
+              <span class="read-more-chip">বিস্তারিত পড়ুন →</span>
+            </article>
+            <div class="cse-tips-box">
+              <div style="font-family:var(--font-sans);font-size:13.5px;font-weight:800;color:var(--pa-blue-dark);margin-bottom:5px;">২০২৭-এ সিএসই শিক্ষার্থীদের ৪টি মূল দক্ষতা</div>
+              <ul class="pa-bullet-list">
+                ${(ed.p4CseSkills || []).map((sk) => `<li><strong>${esc(sk.label)}:</strong> ${esc(sk.text)}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <footer class="page-footer">
+          <span>${esc(meta.brand)} • পৃষ্ঠা ৪: সিএসই ও প্রযুক্তি • ${esc(d.fullDate)}</span>
+          <div class="page-footer-nav">
+            <button type="button" class="footer-flip-btn" data-jump-page="3">‹ আন্তর্জাতিক</button>
+            <button type="button" class="footer-flip-btn" data-jump-page="1">প্রথম পাতায় ফিরুন ↺</button>
+          </div>
+        </footer>
+      </section>
+    `;
+
+    wireImagesInStage();
+    renderMostReadBox();
+    goToPage(currentPage, { skipHash: true, instant: true, skipScroll: true });
+  }
+
+  /* =========================================================
+     Edition Archive Loader (পুরোনো সংখ্যা)
+     ========================================================= */
+  async function loadEditionFile(filePath, targetDate) {
+    try {
+      const res = await fetch(`${filePath}?t=${Date.now()}`);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const json = await res.json();
+      renderEdition(json);
+      showToast(`${formatEditionDates(json.meta.date).fullDate}-এর সংখ্যা লোড হয়েছে`);
+    } catch (_) {
+      if (targetDate === (window.ROBIREKHA_EDITION && window.ROBIREKHA_EDITION.meta.date)) {
+        renderEdition(window.ROBIREKHA_EDITION);
+      } else {
+        showToast('আর্কাইভ সংখ্যাটি অফলাইনে লোড করা যায়নি');
+      }
+    }
+  }
+
+  function renderArchiveList() {
+    if (!archiveList) return;
+    const list = (editionsCatalog && editionsCatalog.editions) || [];
+    archiveList.innerHTML = '';
+    if (!list.length) {
+      archiveList.innerHTML = '<div class="utility-empty">কোনো সংরক্ষিত সংখ্যা পাওয়া যায়নি।</div>';
+      return;
+    }
+    list.forEach((ed) => {
+      const isCurrent = ed.date === activeEditionDate;
+      const item = document.createElement('div');
+      item.className = 'utility-result-item';
+      item.setAttribute('tabindex', '0');
+      item.setAttribute('role', 'button');
+      item.innerHTML = `
+        <div>
+          <div class="utility-result-sec">${esc(ed.issue)}${ed.isLatest ? ' • সর্বশেষ' : ''}</div>
+          <h4 class="utility-result-hl">${esc(ed.label)}</h4>
+          <p class="utility-result-deck">${isCurrent ? 'বর্তমানে এই সংখ্যাটি পড়ছেন' : 'ট্যাপ করে এই সংখ্যাটি খুলুন'}</p>
+        </div>
+        ${isCurrent ? '<span class="edition-pill-badge">সক্রিয়</span>' : ''}
+      `;
+      item.addEventListener('click', () => {
+        closeArchiveModal();
+        if (!isCurrent) {
+          currentPage = 1;
+          loadEditionFile(ed.file, ed.date);
+        }
+      });
+      archiveList.appendChild(item);
+    });
+  }
+
+  function openArchiveModal() {
+    renderArchiveList();
+    archiveBackdrop.classList.add('open');
+    archiveBackdrop.setAttribute('aria-hidden', 'false');
+    syncBodyLock();
+    if (archiveCloseBtn) setTimeout(() => archiveCloseBtn.focus({ preventScroll: true }), 40);
+  }
+
+  function closeArchiveModal() {
+    archiveBackdrop.classList.remove('open');
+    archiveBackdrop.setAttribute('aria-hidden', 'true');
+    syncBodyLock();
+  }
+
+  if (archiveBtn) archiveBtn.addEventListener('click', openArchiveModal);
+  if (archiveCloseBtn) archiveCloseBtn.addEventListener('click', closeArchiveModal);
+  if (archiveBackdrop) archiveBackdrop.addEventListener('click', (e) => { if (e.target === archiveBackdrop) closeArchiveModal(); });
+  if (returnLatestBtn) {
+    returnLatestBtn.addEventListener('click', () => {
+      currentPage = 1;
+      loadEditionFile('data/latest.json', editionsCatalog.latest);
+    });
+  }
+
+  /* =========================================================
+     Theme, Print/PDF, E-Paper View & Font Size
      ========================================================= */
   function applyTheme(notify) {
     const t = THEMES[themeIdx] || THEMES[0];
@@ -152,24 +961,21 @@
     });
   }
 
-  /* =========================================================
-     Mobile Dual View Mode Toggle (Mobile Reader <-> E-Paper)
-     ========================================================= */
+  if (printBtn) {
+    printBtn.addEventListener('click', () => window.print());
+  }
+
   if (epaperModeBtn) {
     epaperModeBtn.addEventListener('click', () => {
       const enabled = document.body.classList.toggle('epaper-print-mode');
       epaperModeBtn.classList.toggle('active-toggle', enabled);
-      const nextLabel = enabled ? 'মোবাইল ভিউ' : 'ই-পেপার';
-      epaperModeBtn.textContent = nextLabel;
+      epaperModeBtn.textContent = enabled ? 'মোবাইল ভিউ' : 'ই-পেপার';
       epaperModeBtn.setAttribute('aria-label', enabled ? 'মোবাইল ভিউতে ফিরুন' : 'ই-পেপার প্রিন্ট ভিউ');
       epaperModeBtn.setAttribute('title', enabled ? 'মোবাইল ভিউতে ফিরুন' : 'ই-পেপার প্রিন্ট ভিউ');
       showToast(enabled ? 'প্রিন্ট ই-পেপার ভিউ চালু — বামে/ডানে স্ক্রল করুন' : 'মোবাইল রিডার ভিউতে ফিরেছেন');
     });
   }
 
-  /* =========================================================
-     Font Size Persistence
-     ========================================================= */
   function applyFontSize() {
     document.documentElement.style.setProperty('--reader-font-size', FONT_SIZES[fontIdx] + 'px');
     if (fontIndicator) fontIndicator.textContent = FONT_LABELS[fontIdx];
@@ -177,9 +983,52 @@
   }
 
   /* =========================================================
+     Story Reactions (গুরুত্বপূর্ণ / উদ্বেগজনক / ভালো উদ্যোগ)
+     ========================================================= */
+  function updateReactionsUI() {
+    if (!reactionsBar || !currentArticleId) return;
+    const counts = reactionsState[currentArticleId] || { important: 7, concern: 3, positive: 5 };
+    const picked = userReacted[currentArticleId] || {};
+    reactionsBar.querySelectorAll('.reaction-btn').forEach((btn) => {
+      const type = btn.dataset.reaction;
+      const c = counts[type] || 0;
+      const span = btn.querySelector('.reaction-count');
+      if (span) span.textContent = toBnNum(c);
+      btn.classList.toggle('reacted', Boolean(picked[type]));
+    });
+  }
+
+  if (reactionsBar) {
+    reactionsBar.addEventListener('click', (e) => {
+      const btn = e.target.closest('.reaction-btn');
+      if (!btn || !currentArticleId) return;
+      const type = btn.dataset.reaction;
+      if (!reactionsState[currentArticleId]) {
+        reactionsState[currentArticleId] = { important: 7, concern: 3, positive: 5 };
+      }
+      if (!userReacted[currentArticleId]) userReacted[currentArticleId] = {};
+
+      if (userReacted[currentArticleId][type]) {
+        userReacted[currentArticleId][type] = false;
+        reactionsState[currentArticleId][type] = Math.max(0, (reactionsState[currentArticleId][type] || 1) - 1);
+      } else {
+        userReacted[currentArticleId][type] = true;
+        reactionsState[currentArticleId][type] = (reactionsState[currentArticleId][type] || 0) + 1;
+        showToast('আপনার প্রতিক্রিয়া যুক্ত হয়েছে!');
+      }
+      try {
+        localStorage.setItem('robirekha_reactions', JSON.stringify(reactionsState));
+        localStorage.setItem('robirekha_user_reacted', JSON.stringify(userReacted));
+      } catch (_) {}
+      updateReactionsUI();
+    });
+  }
+
+  /* =========================================================
      Bookmarks / Saved Articles
      ========================================================= */
   function updateSavedUI() {
+    savedIds = savedIds.filter((id) => articlesMap[id]);
     if (savedCountBadge) {
       savedCountBadge.textContent = toBnNum(savedIds.length);
       savedCountBadge.classList.toggle('has-items', savedIds.length > 0);
@@ -217,13 +1066,15 @@
       if (!a) return;
       const item = document.createElement('div');
       item.className = 'utility-result-item';
+      item.setAttribute('tabindex', '0');
+      item.setAttribute('role', 'button');
       item.innerHTML = `
         <div>
-          <div class="utility-result-sec">${a.section}</div>
-          <h4 class="utility-result-hl">${a.headline}</h4>
-          <p class="utility-result-deck">${a.deck || ''}</p>
+          <div class="utility-result-sec">${esc(a.section)}</div>
+          <h4 class="utility-result-hl">${esc(a.headline)}</h4>
+          <p class="utility-result-deck">${esc(a.deck || '')}</p>
         </div>
-        <button type="button" class="font-btn" data-remove-saved="${id}" title="সরান" aria-label="সরান">✕</button>
+        <button type="button" class="font-btn" data-remove-saved="${esc(id)}" title="সরান" aria-label="সরান">✕</button>
       `;
       item.addEventListener('click', (e) => {
         const rem = e.target.closest('[data-remove-saved]');
@@ -245,6 +1096,7 @@
     savedBackdrop.classList.add('open');
     savedBackdrop.setAttribute('aria-hidden', 'false');
     syncBodyLock();
+    if (savedCloseBtn) setTimeout(() => savedCloseBtn.focus({ preventScroll: true }), 40);
   }
 
   function closeSavedModal() {
@@ -254,7 +1106,7 @@
   }
 
   /* =========================================================
-     Photo Zoom Lightbox
+     Photo Lightbox & Web Speech Read-Aloud
      ========================================================= */
   function openPhotoLightbox(src, caption) {
     if (!src || !lightbox) return;
@@ -266,6 +1118,7 @@
     lightbox.classList.add('open');
     lightbox.setAttribute('aria-hidden', 'false');
     syncBodyLock();
+    if (lightboxCloseBtn) setTimeout(() => lightboxCloseBtn.focus({ preventScroll: true }), 40);
   }
 
   function closePhotoLightbox() {
@@ -277,11 +1130,7 @@
   }
 
   if (lightboxCloseBtn) lightboxCloseBtn.addEventListener('click', closePhotoLightbox);
-  if (lightbox) {
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) closePhotoLightbox();
-    });
-  }
+  if (lightbox) lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closePhotoLightbox(); });
   function toggleLightboxZoom() {
     const z = lightboxImg.classList.toggle('zoomed');
     if (lightboxZoomToggle) lightboxZoomToggle.textContent = z ? '🔍 ১×' : '🔍 ২×';
@@ -289,26 +1138,18 @@
   if (lightboxZoomToggle) lightboxZoomToggle.addEventListener('click', toggleLightboxZoom);
   if (lightboxImg) lightboxImg.addEventListener('click', toggleLightboxZoom);
 
-  /* =========================================================
-     Audio Read-Aloud (Web Speech API)
-     ========================================================= */
   const hasSpeech = typeof window !== 'undefined' && 'speechSynthesis' in window;
   if (!hasSpeech && modalSpeakBtn) modalSpeakBtn.style.display = 'none';
 
   function stopSpeaking() {
-    if (hasSpeech) {
-      try { window.speechSynthesis.cancel(); } catch (_) {}
-    }
+    if (hasSpeech) { try { window.speechSynthesis.cancel(); } catch (_) {} }
     isSpeaking = false;
     if (modalSpeakBtn) modalSpeakBtn.textContent = '🔊 শুনুন';
   }
 
   if (modalSpeakBtn && hasSpeech) {
     modalSpeakBtn.addEventListener('click', () => {
-      if (isSpeaking) {
-        stopSpeaking();
-        return;
-      }
+      if (isSpeaking) { stopSpeaking(); return; }
       const a = articlesMap[currentArticleId];
       if (!a) return;
       const bodyText = a.isInterview && a.qa
@@ -327,18 +1168,14 @@
   }
 
   /* =========================================================
-     Page Navigation & URL Hash Routing (Deduplicated hashchange)
+     Page Navigation & Hash Sync
      ========================================================= */
   function updateHash(hashStr, replace) {
     try {
       if (window.location.hash === hashStr) return;
-      if (replace && history.replaceState) {
-        history.replaceState(null, '', hashStr);
-      } else if (history.pushState) {
-        history.pushState(null, '', hashStr);
-      } else {
-        window.location.hash = hashStr;
-      }
+      if (replace && history.replaceState) history.replaceState(null, '', hashStr);
+      else if (history.pushState) history.pushState(null, '', hashStr);
+      else window.location.hash = hashStr;
     } catch (_) {}
   }
 
@@ -349,6 +1186,7 @@
     const changed = target !== currentPage;
     currentPage = target;
 
+    const pages = Array.from(stage.querySelectorAll('.newspaper-page'));
     pages.forEach((p) => {
       p.classList.remove('active', 'anim-next', 'anim-prev');
       if (Number(p.dataset.page) === currentPage) {
@@ -368,12 +1206,8 @@
 
     if (prevBtn) prevBtn.disabled = currentPage === 1;
     if (nextBtn) nextBtn.disabled = currentPage === TOTAL_PAGES;
-    if (toolbar) toolbar.classList.remove('toolbar-hidden');
 
-    if (!opts.skipHash) {
-      updateHash(`#page-${currentPage}`, Boolean(opts.replaceHash));
-    }
-
+    if (!opts.skipHash) updateHash(`#page-${currentPage}`, Boolean(opts.replaceHash));
     announce(`পৃষ্ঠা ${toBnNum(currentPage)}: ${PAGE_NAMES[currentPage]}`);
 
     if (opts.highlightSelector) {
@@ -392,7 +1226,7 @@
   }
 
   /* =========================================================
-     Reader Modal Open / Close / Scroll Progress / Share
+     Reader Modal (Progress, Reactions, Per-Article OG Share)
      ========================================================= */
   function updateReadingProgress() {
     if (!modalBody || !progressFill) return;
@@ -400,10 +1234,7 @@
     const pct = maxScroll > 0 ? Math.min(100, Math.round((modalBody.scrollTop / maxScroll) * 100)) : 100;
     progressFill.style.width = pct + '%';
   }
-
-  if (modalBody) {
-    modalBody.addEventListener('scroll', updateReadingProgress, { passive: true });
-  }
+  if (modalBody) modalBody.addEventListener('scroll', updateReadingProgress, { passive: true });
 
   function openArticleModal(articleId, options) {
     const opts = options || {};
@@ -414,13 +1245,15 @@
     currentArticleId = articleId;
     if (opts.triggerEl) lastTriggerEl = opts.triggerEl;
 
+    recordRead(articleId);
+
     modalSection.textContent = data.section || 'সংবাদ';
     modalReadTime.textContent = data.readTime ? `পাঠের সময়: ${data.readTime}` : '';
     modalHeadline.textContent = data.headline;
     modalDeck.textContent = data.deck || '';
     modalDeck.style.display = data.deck ? 'block' : 'none';
     modalByline.textContent = data.byline || 'রবিরেখা ডেস্ক';
-    modalDate.textContent = data.date || 'শুক্রবার, ১ জানুয়ারি ২০২৭';
+    modalDate.textContent = data.date || formatEditionDates(activeEditionDate).fullDate;
 
     if (data.image) {
       const webpSrc = data.image.replace(/\.jpg$/i, '.webp');
@@ -453,7 +1286,6 @@
         pq.className = 'qa-q';
         pq.textContent = pair.q;
         modalContent.appendChild(pq);
-
         const pa = document.createElement('p');
         pa.textContent = pair.a;
         modalContent.appendChild(pa);
@@ -471,10 +1303,12 @@
     if (modalNextStoryBtn) modalNextStoryBtn.disabled = idx === -1 || idx >= articleIds.length - 1;
 
     updateSavedUI();
+    updateReactionsUI();
 
     const wasOpen = modalBackdrop.classList.contains('open');
     modalBackdrop.classList.add('open');
     modalBackdrop.setAttribute('aria-hidden', 'false');
+    if (modalSheet) modalSheet.style.transform = '';
     syncBodyLock();
 
     if (modalBody) {
@@ -482,10 +1316,7 @@
       updateReadingProgress();
     }
 
-    if (!opts.skipHash) {
-      updateHash(`#article/${articleId}`, wasOpen);
-    }
-
+    if (!opts.skipHash) updateHash(`#article/${articleId}`, wasOpen);
     if (modalCloseBtn && !wasOpen) {
       setTimeout(() => modalCloseBtn.focus({ preventScroll: true }), 40);
     }
@@ -494,54 +1325,38 @@
   function closeArticleModal(options) {
     const opts = options || {};
     if (!modalBackdrop.classList.contains('open')) return;
-
     stopSpeaking();
     modalBackdrop.classList.remove('open');
     modalBackdrop.setAttribute('aria-hidden', 'true');
+    if (modalSheet) modalSheet.style.transform = '';
     currentArticleId = null;
     syncBodyLock();
-
-    if (!opts.skipHash) {
-      updateHash(`#page-${currentPage}`, true);
-    }
-
+    if (!opts.skipHash) updateHash(`#page-${currentPage}`, true);
     if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
       lastTriggerEl.focus({ preventScroll: true });
       lastTriggerEl = null;
     }
   }
 
-  if (modalImg) {
-    modalImg.addEventListener('click', () => {
-      if (modalImg.src) openPhotoLightbox(modalImg.src, modalCaption.textContent);
-    });
-  }
-
-  if (modalBookmarkBtn) {
-    modalBookmarkBtn.addEventListener('click', () => toggleBookmark(currentArticleId));
-  }
+  if (modalImg) modalImg.addEventListener('click', () => { if (modalImg.src) openPhotoLightbox(modalImg.src, modalCaption.textContent); });
+  if (modalBookmarkBtn) modalBookmarkBtn.addEventListener('click', () => toggleBookmark(currentArticleId));
 
   if (modalShareBtn) {
     modalShareBtn.addEventListener('click', async () => {
       const a = articlesMap[currentArticleId];
       if (!a) return;
-      const shareUrl = `${window.location.origin}${window.location.pathname}#article/${currentArticleId}`;
-      const shareData = {
-        title: `${a.headline} — রবিরেখা`,
-        text: a.deck || a.headline,
-        url: shareUrl
-      };
+      // Share dedicated per-article SEO page so WhatsApp/Facebook displays THIS story's headline & photo!
+      const isLive = window.location.protocol === 'https:';
+      const shareUrl = isLive
+        ? `${SITE_URL}/articles/${currentArticleId}.html`
+        : `${window.location.origin}${window.location.pathname}#article/${currentArticleId}`;
+      const shareData = { title: `${a.headline} — রবিরেখা`, text: a.deck || a.headline, url: shareUrl };
       if (navigator.share) {
-        try {
-          await navigator.share(shareData);
-          return;
-        } catch (err) {
-          if (err && err.name === 'AbortError') return;
-        }
+        try { await navigator.share(shareData); return; } catch (err) { if (err && err.name === 'AbortError') return; }
       }
       try {
         await navigator.clipboard.writeText(shareUrl);
-        showToast('সংবাদের লিঙ্ক কপি হয়েছে!');
+        showToast('সংবাদের শেয়ার লিঙ্ক কপি হয়েছে!');
       } catch (_) {
         showToast('লিঙ্ক: ' + shareUrl);
       }
@@ -561,31 +1376,18 @@
         return;
       }
     }
-
     closeArticleModal({ skipHash: true });
     const match = hash.match(/^#page-([1-4])$/);
-    if (match) {
-      goToPage(Number(match[1]), { skipHash: true });
-    } else {
-      goToPage(1, { skipHash: true, instant: true, skipScroll: true });
-    }
+    if (match) goToPage(Number(match[1]), { skipHash: true });
+    else goToPage(1, { skipHash: true, instant: true, skipScroll: true });
   }
 
   /* =========================================================
-     Event Bindings & Keyboard Accessibility
+     Event Delegation, Strict Modal Focus Trap & Gestures
      ========================================================= */
-  document.querySelectorAll('[data-article], .skybox-card').forEach((el) => {
-    if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
-    if (!el.hasAttribute('role')) el.setAttribute('role', 'button');
-  });
-
-  tabs.forEach((tab) => {
-    tab.addEventListener('click', () => goToPage(tab.dataset.targetPage));
-  });
-
+  tabs.forEach((tab) => tab.addEventListener('click', () => goToPage(tab.dataset.targetPage)));
   if (prevBtn) prevBtn.addEventListener('click', () => { if (currentPage > 1) goToPage(currentPage - 1); });
   if (nextBtn) nextBtn.addEventListener('click', () => { if (currentPage < TOTAL_PAGES) goToPage(currentPage + 1); });
-
   if (openSavedBtn) openSavedBtn.addEventListener('click', openSavedModal);
   if (savedCloseBtn) savedCloseBtn.addEventListener('click', closeSavedModal);
   if (savedBackdrop) savedBackdrop.addEventListener('click', (e) => { if (e.target === savedBackdrop) closeSavedModal(); });
@@ -597,33 +1399,45 @@
       openPhotoLightbox(zoomBtn.dataset.zoomSrc, zoomBtn.dataset.zoomCaption || '');
       return;
     }
-
     const jumpBtn = e.target.closest('[data-jump-page]');
     if (jumpBtn) {
       e.stopPropagation();
       goToPage(jumpBtn.dataset.jumpPage, { highlightSelector: jumpBtn.dataset.highlight || null });
       return;
     }
-
     const skyboxCard = e.target.closest('.skybox-card');
     if (skyboxCard) {
-      if (skyboxCard.dataset.openArticle) {
-        openArticleModal(skyboxCard.dataset.openArticle, { triggerEl: skyboxCard });
-      } else if (skyboxCard.dataset.goPage) {
-        goToPage(skyboxCard.dataset.goPage);
+      if (skyboxCard.dataset.openArticle) openArticleModal(skyboxCard.dataset.openArticle, { triggerEl: skyboxCard });
+      else if (skyboxCard.dataset.goPage) goToPage(skyboxCard.dataset.goPage);
+      return;
+    }
+    const articleEl = e.target.closest('[data-article]');
+    if (articleEl) openArticleModal(articleEl.dataset.article, { triggerEl: articleEl });
+  });
+
+  // Keyboard shortcuts + Strict Modal Focus Trap (Tab / Shift+Tab)
+  document.addEventListener('keydown', (e) => {
+    const overlay = getOpenOverlay();
+
+    if (e.key === 'Tab' && overlay) {
+      const focusables = Array.from(overlay.querySelectorAll('button:not([disabled]), [href], [tabindex="0"]'))
+        .filter((el) => el.offsetParent !== null);
+      if (focusables.length) {
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
       return;
     }
 
-    const articleEl = e.target.closest('[data-article]');
-    if (articleEl) {
-      openArticleModal(articleEl.dataset.article, { triggerEl: articleEl });
-    }
-  });
-
-  document.addEventListener('keydown', (e) => {
     if ((e.key === 'Enter' || e.key === ' ') && e.target) {
-      if (e.target.matches('.skybox-card, [data-article]') && !e.target.matches('button, a, input')) {
+      if (e.target.matches('.skybox-card, [data-article], .utility-result-item') && !e.target.matches('button, a, input')) {
         e.preventDefault();
         e.target.click();
         return;
@@ -632,73 +1446,54 @@
 
     if (e.key === 'Escape') {
       if (lightbox.classList.contains('open')) { closePhotoLightbox(); return; }
+      if (archiveBackdrop.classList.contains('open')) { closeArchiveModal(); return; }
       if (savedBackdrop.classList.contains('open')) { closeSavedModal(); return; }
       if (modalBackdrop.classList.contains('open')) { closeArticleModal(); return; }
       return;
     }
 
-    if (savedBackdrop.classList.contains('open')) return;
+    if (archiveBackdrop.classList.contains('open') || savedBackdrop.classList.contains('open')) return;
 
     if (modalBackdrop.classList.contains('open')) {
-      if (e.key === '+' || e.key === '=') {
-        if (fontIdx < FONT_SIZES.length - 1) { fontIdx++; applyFontSize(); }
-      } else if (e.key === '-') {
-        if (fontIdx > 0) { fontIdx--; applyFontSize(); }
-      }
+      if (e.key === '+' || e.key === '=') { if (fontIdx < FONT_SIZES.length - 1) { fontIdx++; applyFontSize(); } }
+      else if (e.key === '-') { if (fontIdx > 0) { fontIdx--; applyFontSize(); } }
       return;
     }
 
-    if (e.key === 'ArrowRight') {
-      if (currentPage < TOTAL_PAGES) goToPage(currentPage + 1);
-    } else if (e.key === 'ArrowLeft') {
-      if (currentPage > 1) goToPage(currentPage - 1);
-    } else if (['1', '2', '3', '4'].includes(e.key)) {
-      goToPage(Number(e.key));
-    }
+    if (e.key === 'ArrowRight' && currentPage < TOTAL_PAGES) goToPage(currentPage + 1);
+    else if (e.key === 'ArrowLeft' && currentPage > 1) goToPage(currentPage - 1);
+    else if (['1', '2', '3', '4'].includes(e.key)) goToPage(Number(e.key));
   });
 
   if (modalCloseBtn) modalCloseBtn.addEventListener('click', () => closeArticleModal());
   if (modalBackdrop) modalBackdrop.addEventListener('click', (e) => { if (e.target === modalBackdrop) closeArticleModal(); });
-
-  if (modalPrevStoryBtn) {
-    modalPrevStoryBtn.addEventListener('click', () => {
-      const idx = articleIds.indexOf(currentArticleId);
-      if (idx > 0) openArticleModal(articleIds[idx - 1]);
-    });
-  }
-  if (modalNextStoryBtn) {
-    modalNextStoryBtn.addEventListener('click', () => {
-      const idx = articleIds.indexOf(currentArticleId);
-      if (idx !== -1 && idx < articleIds.length - 1) openArticleModal(articleIds[idx + 1]);
-    });
-  }
-
+  if (modalPrevStoryBtn) modalPrevStoryBtn.addEventListener('click', () => {
+    const idx = articleIds.indexOf(currentArticleId);
+    if (idx > 0) openArticleModal(articleIds[idx - 1]);
+  });
+  if (modalNextStoryBtn) modalNextStoryBtn.addEventListener('click', () => {
+    const idx = articleIds.indexOf(currentArticleId);
+    if (idx !== -1 && idx < articleIds.length - 1) openArticleModal(articleIds[idx + 1]);
+  });
   if (fontDecBtn) fontDecBtn.addEventListener('click', () => { if (fontIdx > 0) { fontIdx--; applyFontSize(); } });
   if (fontResetBtn) fontResetBtn.addEventListener('click', () => { fontIdx = 2; applyFontSize(); });
   if (fontIncBtn) fontIncBtn.addEventListener('click', () => { if (fontIdx < FONT_SIZES.length - 1) { fontIdx++; applyFontSize(); } });
 
-  /* =========================================================
-     Touch Swipe: Main Broadsheet Pages + Inside Reader Modal
-     ========================================================= */
-  function attachHorizontalSwipe(el, onLeft, onRight, ignoreSelector) {
+  // Horizontal Touch Swipe (Pages + Inside Reader Modal)
+  function attachHorizontalSwipe(el, onLeft, onRight) {
     if (!el) return;
-    let startX = 0;
-    let startY = 0;
-    let tracking = false;
-
+    let sx = 0, sy = 0, active = false;
     el.addEventListener('touchstart', (e) => {
       if (e.touches.length !== 1) return;
-      if (ignoreSelector && e.target.closest(ignoreSelector)) return;
-      startX = e.touches[0].clientX;
-      startY = e.touches[0].clientY;
-      tracking = true;
+      sx = e.touches[0].clientX;
+      sy = e.touches[0].clientY;
+      active = true;
     }, { passive: true });
-
     el.addEventListener('touchend', (e) => {
-      if (!tracking || !e.changedTouches.length) return;
-      tracking = false;
-      const dx = e.changedTouches[0].clientX - startX;
-      const dy = e.changedTouches[0].clientY - startY;
+      if (!active || !e.changedTouches.length) return;
+      active = false;
+      const dx = e.changedTouches[0].clientX - sx;
+      const dy = e.changedTouches[0].clientY - sy;
       if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.6) {
         if (dx < 0) onLeft();
         else onRight();
@@ -706,55 +1501,88 @@
     }, { passive: true });
   }
 
-  // Swipe across broadsheet pages (ignoring horizontal skybox carousel & epaper print mode)
   attachHorizontalSwipe(
     stage,
-    () => { if (!anyOverlayOpen() && !document.body.classList.contains('epaper-print-mode') && currentPage < TOTAL_PAGES) goToPage(currentPage + 1); },
-    () => { if (!anyOverlayOpen() && !document.body.classList.contains('epaper-print-mode') && currentPage > 1) goToPage(currentPage - 1); },
-    '.skybox-strip'
+    () => { if (!getOpenOverlay() && !document.body.classList.contains('epaper-print-mode') && currentPage < TOTAL_PAGES) goToPage(currentPage + 1); },
+    () => { if (!getOpenOverlay() && !document.body.classList.contains('epaper-print-mode') && currentPage > 1) goToPage(currentPage - 1); }
   );
 
-  // Swipe left/right inside Reader Modal to browse stories!
   attachHorizontalSwipe(
     modalBody,
-    () => {
-      const idx = articleIds.indexOf(currentArticleId);
-      if (idx !== -1 && idx < articleIds.length - 1) openArticleModal(articleIds[idx + 1]);
-    },
-    () => {
-      const idx = articleIds.indexOf(currentArticleId);
-      if (idx > 0) openArticleModal(articleIds[idx - 1]);
-    }
+    () => { const idx = articleIds.indexOf(currentArticleId); if (idx !== -1 && idx < articleIds.length - 1) openArticleModal(articleIds[idx + 1]); },
+    () => { const idx = articleIds.indexOf(currentArticleId); if (idx > 0) openArticleModal(articleIds[idx - 1]); }
   );
 
-  /* =========================================================
-     Floating Back-to-Top Button (Toolbar stays stably accessible)
-     ========================================================= */
+  // Swipe-Down to Dismiss Reader Modal on Phones
+  if (modalSheet) {
+    let startY = 0, deltaY = 0, dragging = false;
+    const startDrag = (e) => {
+      if (e.touches.length !== 1) return;
+      const onHandle = e.target.closest('#modal-drag-handle, .reader-modal-bar');
+      if (!onHandle && modalBody && modalBody.scrollTop > 0) return;
+      startY = e.touches[0].clientY;
+      deltaY = 0;
+      dragging = true;
+    };
+    const moveDrag = (e) => {
+      if (!dragging || !e.touches.length) return;
+      deltaY = e.touches[0].clientY - startY;
+      if (deltaY > 12) {
+        modalSheet.style.transform = `translateY(${Math.min(deltaY * 0.55, 160)}px)`;
+      }
+    };
+    const endDrag = () => {
+      if (!dragging) return;
+      dragging = false;
+      if (deltaY > 95) {
+        closeArticleModal();
+      } else {
+        modalSheet.style.transform = '';
+      }
+    };
+    modalSheet.addEventListener('touchstart', startDrag, { passive: true });
+    modalSheet.addEventListener('touchmove', moveDrag, { passive: true });
+    modalSheet.addEventListener('touchend', endDrag, { passive: true });
+  }
+
   window.addEventListener('scroll', () => {
     if (backToTopBtn) backToTopBtn.classList.toggle('visible', window.scrollY > 380);
   }, { passive: true });
+  if (backToTopBtn) backToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-  if (backToTopBtn) {
-    backToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-  }
-
-  // Single deduplicated hashchange listener for browser Back/Forward
   window.addEventListener('hashchange', syncFromHash);
 
-  // Register Offline PWA Service Worker (http/https only)
+  // Register Offline PWA Service Worker
   if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
-    });
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
   }
 
-  // Initialize App
+  /* =========================================================
+     Bootstrap Edition (Instant Bundle + Fresh JSON Hydration)
+     ========================================================= */
   applyTheme(false);
   applyFontSize();
-  updateSavedUI();
-  if (window.location.hash) {
-    syncFromHash();
+  if (editionData) {
+    renderEdition(editionData);
+    updateSavedUI();
+  }
+
+  // Refresh latest edition & archive catalog from JSON over HTTP/HTTPS
+  if (window.location.protocol.startsWith('http')) {
+    Promise.all([
+      fetch('data/editions.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      fetch('data/latest.json').then((r) => (r.ok ? r.json() : null)).catch(() => null)
+    ]).then(([edList, latestJson]) => {
+      if (edList) editionsCatalog = edList;
+      if (latestJson && (!editionData || latestJson.meta.updatedAt !== editionData.meta.updatedAt)) {
+        renderEdition(latestJson);
+      }
+      updateSavedUI();
+      if (window.location.hash) syncFromHash();
+      else goToPage(1, { replaceHash: true, instant: true, skipScroll: true });
+    });
   } else {
-    goToPage(1, { replaceHash: true, instant: true, skipScroll: true });
+    if (window.location.hash) syncFromHash();
+    else goToPage(1, { replaceHash: true, instant: true, skipScroll: true });
   }
 })();
