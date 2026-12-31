@@ -6,7 +6,8 @@
     "date": "2027-01-01",
     "issueNumber": 1,
     "issueLabel": "Vol. 27, Issue 01",
-    "updatedAt": "2027-01-01T06:00:00+06:00"
+    "updatedAt": "2027-01-01T02:24:49+06:00",
+    "lastUpdatedLabel": "Night Update • 2:24 AM BST"
   },
   "skybox": {
     "leftPhoto": {
@@ -53,10 +54,22 @@
   "agendaBox": {
     "title": "Verified Source Policy (আমাদের মানদণ্ড)",
     "items": [
-      { "label": "National & Politics", "text": "BSS (বাসস), Prothom Alo, The Daily Star, bdnews24, TBS, New Age ও Bonik Barta।" },
-      { "label": "International", "text": "Associated Press (AP), BBC World, The Guardian ও CBC News।" },
-      { "label": "CSE & Tech", "text": "MIT Tech Review, IEEE Spectrum, Microsoft, Computer Weekly ও BBC Tech।" },
-      { "label": "Zero Fake Policy", "text": "কোনো unverified blog, rumor বা fake interview এখানে publish হয় না।" }
+      {
+        "label": "National & Politics",
+        "text": "BSS (বাসস), Prothom Alo, The Daily Star, bdnews24, TBS, New Age ও Bonik Barta।"
+      },
+      {
+        "label": "International",
+        "text": "Associated Press (AP), BBC World, The Guardian ও CBC News।"
+      },
+      {
+        "label": "CSE & Tech",
+        "text": "MIT Tech Review, IEEE Spectrum, Microsoft, Computer Weekly ও BBC Tech।"
+      },
+      {
+        "label": "Zero Fake Policy",
+        "text": "কোনো unverified blog, rumor বা fake interview এখানে publish হয় না।"
+      }
     ]
   },
   "p2Stats": [
@@ -65,20 +78,50 @@
     "Logistics cost কমানোর target: <strong>14% → Single Digit</strong>"
   ],
   "p3WorldSnapshot": [
-    { "label": "Eastern Europe (CBC)", "text": "Russia-Ukraine New Year temporary ceasefire ও শত শত prisoner swap।" },
-    { "label": "Americas (AP / Guardian)", "text": "Cuba-তে US military action নিয়ে global backlash ও US-এ Chinese car ban।" },
-    { "label": "South Asia (CBC)", "text": "Kashmir-এ দশকের সবচেয়ে ভয়াবহ snowfall ও avalanche-এ rescue ops।" }
+    {
+      "label": "Eastern Europe (CBC)",
+      "text": "Russia-Ukraine New Year temporary ceasefire ও শত শত prisoner swap।"
+    },
+    {
+      "label": "Americas (AP / Guardian)",
+      "text": "Cuba-তে US military action নিয়ে global backlash ও US-এ Chinese car ban।"
+    },
+    {
+      "label": "South Asia (CBC)",
+      "text": "Kashmir-এ দশকের সবচেয়ে ভয়াবহ snowfall ও avalanche-এ rescue ops।"
+    }
   ],
   "p4TechSnapshot": [
-    { "label": "GitHub Boom", "text": "নতুন GitHub developer growth-এ বিশ্বের fastest-growing দেশগুলোর তালিকায় বাংলাদেশ।" },
-    { "label": "Semiconductors (BSS)", "text": "শুধু software না, chip design ও verification-এও focus করছে BSIA ও govt।" },
-    { "label": "CS Research (MIT)", "text": "AI agents এখন Lean proof assistant-এ complex math theorem prove করছে।" }
+    {
+      "label": "MIT Technology Review",
+      "text": "How Copenhagen charts a path forward for clean shipping"
+    },
+    {
+      "label": "MIT Technology Review",
+      "text": "Job titles of the future: Neural implant trainer"
+    },
+    {
+      "label": "MIT Technology Review",
+      "text": "Here are the climate highs and lows of 2026"
+    }
   ],
   "p4CseSkills": [
-    { "label": "System Design & Logic", "text": "শুধু syntax মুখস্থ না করে algorithmic reasoning আর scalable architecture বোঝা (TBS / New Age)।" },
-    { "label": "AI Agent Verification", "text": "AI-generated code audit করা, automated testing আর security check জানা।" },
-    { "label": "Chip Design & Local Cloud", "text": "Semiconductor verification, data engineering আর cloud-native AI deployment।" },
-    { "label": "Open-Source & English", "text": "GitHub-এ real project contribution আর clear technical English communication।" }
+    {
+      "label": "System Design & Logic",
+      "text": "শুধু syntax মুখস্থ না করে algorithmic reasoning আর scalable architecture বোঝা (TBS / New Age)।"
+    },
+    {
+      "label": "AI Agent Verification",
+      "text": "AI-generated code audit করা, automated testing আর security check জানা।"
+    },
+    {
+      "label": "Chip Design & Local Cloud",
+      "text": "Semiconductor verification, data engineering আর cloud-native AI deployment।"
+    },
+    {
+      "label": "Open-Source & English",
+      "text": "GitHub-এ real project contribution আর clear technical English communication।"
+    }
   ],
   "seedReads": {
     "p1-lead-unity": 48,
@@ -299,48 +342,48 @@
       "section": "National • Trade Infra",
       "page": 2,
       "readTime": "২ min read",
-      "sourceName": "Bonik Barta & Daily Inqilab",
-      "sourceUrl": "https://bonikbarta.com/",
-      "headline": "Airport 3rd Terminal ও Port Automation-এ কমবে business logistics cost",
-      "deck": "Export-import fast করতে container terminals ও trade hub-এ নতুন investment",
-      "byline": "Source: Bonik Barta & Daily Inqilab",
-      "date": "Friday, 1 Jan 2027",
+      "sourceName": "বিবিসি নিউজ বাংলা",
+      "sourceUrl": "https://www.bbc.co.uk/bengali/live/cm622xl2j9l4t?at_medium=RSS&at_campaign=rss",
+      "headline": "আতশবাজি, ঘণ্টা, ড্রোন শো: বর্ণিল আয়োজনে নতুন বছরকে বরণ করছে বিশ্ব",
+      "deck": "বিশ্বের বিভিন্ন অঞ্চল ইংরেজি নতুন বছর ২০২৭ সালকে স্বাগত জানাচ্ছে নানা আয়োজনে। অন্যান্য অঞ্চলের তুলনায় বেশ কয়েক ঘণ্টা আগে নতুন বছরকে স্বাগত জানিয়েছেন প্রশান্ত মহাসাগরের পূর্ব দিকের ছোটো দ্বীপগুলোর বাসিন্দারা।",
+      "byline": "Source: বিবিসি নিউজ বাংলা",
+      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
       "image": "",
       "caption": "",
       "paragraphs": [
-        "বাংলাদেশের export-import process streamline করতে Dhaka Airport-এর Third Terminal আর regional container terminal-গুলোর automation দ্রুত এগোচ্ছে। Bonik Barta-র report বলছে, এতে দেশের 14% logistics cost single digit-এ নামিয়ে আনার টার্গেট নেওয়া হয়েছে।"
+        "বিশ্বের বিভিন্ন অঞ্চল ইংরেজি নতুন বছর ২০২৭ সালকে স্বাগত জানাচ্ছে নানা আয়োজনে। অন্যান্য অঞ্চলের তুলনায় বেশ কয়েক ঘণ্টা আগে নতুন বছরকে স্বাগত জানিয়েছেন প্রশান্ত মহাসাগরের পূর্ব দিকের ছোটো দ্বীপগুলোর বাসিন্দারা।"
       ]
     },
     "p2-brief-2": {
       "section": "National • Energy Market",
       "page": 2,
       "readTime": "২ min read",
-      "sourceName": "Bonik Barta",
-      "sourceUrl": "https://bonikbarta.com/",
-      "headline": "Middle East conflict-এ global LNG market অস্থির, industrial gas নিয়ে চাপ",
-      "deck": "Fuel ও LNG price volatility-র impact পড়ছে domestic price ও factory supply-তে",
-      "byline": "Source: Bonik Barta",
-      "date": "Friday, 1 Jan 2027",
+      "sourceName": "বিবিসি নিউজ বাংলা",
+      "sourceUrl": "https://www.bbc.com/bengali/articles/c6eqqrnxj2ddo?at_medium=RSS&at_campaign=rss",
+      "headline": "দিল্লিকে এখন ঢাকা কীভাবে দেখছে?",
+      "deck": "বাংলাদেশের ক্ষমতাচ্যুত প্রধানমন্ত্রী শেখ হাসিনা সীমান্তের শূন্যরেখা পর্যন্ত যে আসতে পেরেছিলেন, সেই ঘটনার প্রেক্ষাপটে ভারতের প্রতি বাংলাদেশের সন্দেহ-অবিশ্বাস আরও গভীর হয়েছে। ভারতের সক্রিয় সহযোগিতা বা সমর্থনের বিষয়টি বাংলাদেশ সরকারের কাছে কাঙ্ক্ষিত ছিল না বলে জানিয়েছেন বিএনপির নীতিনির্ধারণী পর্যায়ের একাধিক নেতা।",
+      "byline": "Source: বিবিসি নিউজ বাংলা",
+      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
       "image": "",
       "caption": "",
       "paragraphs": [
-        "Middle East conflict-এর কারণে global fuel আর LNG market-এ বড় volatility চলছে। Bonik Barta জানিয়েছে, এর সরাসরি প্রভাবে domestic fuel price adjustment এবং industrial sector-এ gas shortage নিয়ে উদ্বেগ তৈরি হয়েছে।"
+        "বাংলাদেশের ক্ষমতাচ্যুত প্রধানমন্ত্রী শেখ হাসিনা সীমান্তের শূন্যরেখা পর্যন্ত যে আসতে পেরেছিলেন, সেই ঘটনার প্রেক্ষাপটে ভারতের প্রতি বাংলাদেশের সন্দেহ-অবিশ্বাস আরও গভীর হয়েছে। ভারতের সক্রিয় সহযোগিতা বা সমর্থনের বিষয়টি বাংলাদেশ সরকারের কাছে কাঙ্ক্ষিত ছিল না বলে জানিয়েছেন বিএনপির নীতিনির্ধারণী পর্যায়ের একাধিক নেতা।"
       ]
     },
     "p2-brief-3": {
       "section": "National • Regional Power",
       "page": 2,
       "readTime": "২ min read",
-      "sourceName": "BSS & Prothom Alo",
-      "sourceUrl": "https://www.bssnews.net/",
-      "headline": "Hill Tracts, Sylhet ও Chattogram-এ power grid expansion approved",
-      "deck": "Regional division-গুলোতে uninterrupted electricity ও solar grid integration-এর নতুন project",
-      "byline": "Source: BSS & Prothom Alo",
-      "date": "Friday, 1 Jan 2027",
+      "sourceName": "বিবিসি নিউজ বাংলা",
+      "sourceUrl": "https://www.bbc.com/bengali/articles/cqkggxzlnr86o?at_medium=RSS&at_campaign=rss",
+      "headline": "সেনা মোতায়েন, অভিযান: গোপালগঞ্জসহ দক্ষিণাঞ্চলের পরিস্থিতি এখন কেমন?",
+      "deck": "বাংলাদেশের ক্ষমতাচ্যুত সাবেক প্রধানমন্ত্রী শেখ হাসিনার দেশে ফেরার চেষ্টা ঘিরে কয়েক দিনের সংঘাতের পর বাংলাদেশের দক্ষিণ ও দক্ষিণাঞ্চলের জেলাগুলোতে এখন কী অবস্থা, সরকারের ঘোষিত যৌথ অভিযানই বা কতটা বিস্তৃত হয়েছে?",
+      "byline": "Source: বিবিসি নিউজ বাংলা",
+      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
       "image": "",
       "caption": "",
       "paragraphs": [
-        "ঢাকার industrial outskirts-এর পাশাপাশি Chattogram Hill Tracts, Sylhet এবং Chattogram division-এ বড় আকারের electricity distribution expansion project approve করেছে সরকার (BSS / Prothom Alo)।"
+        "বাংলাদেশের ক্ষমতাচ্যুত সাবেক প্রধানমন্ত্রী শেখ হাসিনার দেশে ফেরার চেষ্টা ঘিরে কয়েক দিনের সংঘাতের পর বাংলাদেশের দক্ষিণ ও দক্ষিণাঞ্চলের জেলাগুলোতে এখন কী অবস্থা, সরকারের ঘোষিত যৌথ অভিযানই বা কতটা বিস্তৃত হয়েছে?"
       ]
     },
     "p3-russia-ukraine": {
@@ -420,16 +463,16 @@
       "badge": "US Trade Policy",
       "page": 3,
       "readTime": "২ min read",
-      "sourceName": "AP News & The Guardian",
-      "sourceUrl": "https://apnews.com/world-news",
-      "headline": "US-এ কমপক্ষে ১৫ বছরের জন্য Chinese Car বিক্রি Ban করে নতুন আইন",
-      "deck": "Global EV ও auto supply chain-এ বড় impact ফেলার আশঙ্কা",
-      "byline": "Source: AP News & The Guardian",
-      "date": "Friday, 1 Jan 2027",
+      "sourceName": "BBC World News",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cwlyy8dexke3o?at_medium=RSS&at_campaign=rss",
+      "headline": "At least 31 dead and dozens missing after avalanche buries Kashmir village",
+      "deck": "Search and rescue operations are continuing after a massive avalanche struck a remote Kashmir valley.",
+      "byline": "Source: BBC World News",
+      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
       "image": "",
       "caption": "",
       "paragraphs": [
-        "যুক্তরাষ্ট্রে অন্তত আগামী ১৫ বছরের জন্য Chinese automotive sales ban করার আইনে সই করেছেন President Donald Trump। AP News ও The Guardian জানিয়েছে, national security আর domestic auto industry protect করার অংশ হিসেবে এই কঠোর trade move নেওয়া হয়েছে।"
+        "Search and rescue operations are continuing after a massive avalanche struck a remote Kashmir valley."
       ]
     },
     "p3-newyear-2027": {
@@ -437,16 +480,16 @@
       "badge": "New Year 2027",
       "page": 3,
       "readTime": "২ min read",
-      "sourceName": "AP News & The Guardian",
-      "sourceUrl": "https://www.theguardian.com/world",
-      "headline": "Tight Security-র মাঝে Sydney, Auckland-সহ বিশ্বজুড়ে 2027 Welcome",
-      "deck": "Massive fireworks আর global celebrations-এ নতুন বছর শুরু",
-      "byline": "Source: AP News & The Guardian",
-      "date": "Friday, 1 Jan 2027",
+      "sourceName": "BBC World News",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko?at_medium=RSS&at_campaign=rss",
+      "headline": "Iran warns it is 'locked and loaded', as Trump reportedly weighs major US strikes",
+      "deck": "Oil prices jump more than 6% on the reports that the US president discussed resuming major combat operations at a meeting on Wednesday.",
+      "byline": "Source: BBC World News",
+      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
       "image": "",
       "caption": "",
       "paragraphs": [
-        "Sydney ও Auckland-সহ বিশ্বের major city-গুলোতে massive fireworks-এর মাধ্যমে 2027 সালকে welcome জানানো হয়েছে। AP News ও The Guardian-এর report অনুযায়ী, global tensions-এর কারণে এবারের New Year celebration-এ বড় শহরগুলোতে heightened security ব্যবস্থা ছিল।"
+        "Oil prices jump more than 6% on the reports that the US president discussed resuming major combat operations at a meeting on Wednesday."
       ]
     },
     "p4-agentic-quantum": {
