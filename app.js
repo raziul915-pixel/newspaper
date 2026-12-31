@@ -88,7 +88,6 @@
   const themeIcon = document.getElementById('theme-icon');
   const themeLabel = document.getElementById('theme-label');
   const epaperModeBtn = document.getElementById('btn-epaper-mode');
-  const printBtn = document.getElementById('btn-print-edition');
 
   const archiveBtn = document.getElementById('btn-open-archive');
   const archiveBackdrop = document.getElementById('archive-modal-backdrop');
@@ -964,10 +963,6 @@
       themeIdx = (themeIdx + 1) % THEMES.length;
       applyTheme(true);
     });
-  }
-
-  if (printBtn) {
-    printBtn.addEventListener('click', () => window.print());
   }
 
   if (epaperModeBtn) {
