@@ -1,6 +1,6 @@
 # প্রভাতী আলো (Probhati Alo) — Interactive 4-Page Bengali Broadsheet Newspaper
 
-A standalone, interactive 4-page Bengali broadsheet web newspaper modeled after the **Prothom Alo** print layout, built with semantic HTML, CSS, vanilla JavaScript, and custom editorial photography.
+A standalone, interactive 4-page Bengali broadsheet web newspaper modeled after the **Prothom Alo** print layout, built with semantic HTML, CSS, vanilla JavaScript, and real editorial/documentary photographs sourced from Wikimedia Commons.
 
 ## Pages & Sections
 1. **প্রথম পাতা (রাজনীতি)** — Masthead with rising red sun emblem, 4-panel light-blue skybox promo strip with flanking editorial portraits, political lead coverage, hard-news column, and boxed CSE leader special interview.

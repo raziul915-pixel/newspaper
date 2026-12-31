@@ -369,23 +369,23 @@ body {
 
 .skybox-photo-left {
   position: relative;
-  margin-top: -86px; /* authentic Prothom Alo cutout overlap into masthead! */
+  margin-top: -54px; /* subtle editorial portrait rise beside masthead */
   z-index: 3;
   display: flex;
   align-items: flex-end;
   justify-content: center;
   overflow: hidden;
-  background: transparent;
+  background: #f4f6f8;
+  border: 1px solid #d2d9e0;
+  border-radius: 2px;
 }
 
 .skybox-photo-left img {
   width: 100%;
-  height: 196px;
+  height: 164px;
   object-fit: cover;
-  object-position: top center;
+  object-position: center 15%;
   display: block;
-  mix-blend-mode: multiply;
-  filter: brightness(1.06) contrast(1.08);
 }
 
 .skybox-photo-right {
