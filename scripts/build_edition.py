@@ -191,9 +191,12 @@ def main():
     js_min = "\n".join(out_lines) + "\n"
     (ROOT / "app.min.js").write_text(js_min, encoding="utf-8")
 
-    # Auto-stamp cache-busting token in index.html & sw.js so every 8-hour update refreshes cleanly on phones!
+    # Auto-stamp content-hashed cache-busting token in index.html & sw.js so every update refreshes cleanly on phones!
+    import hashlib
     updated_at = latest.get("meta", {}).get("updatedAt") or edition_date
-    ver_token = re.sub(r"[^0-9]", "", updated_at)[:12] or "10"
+    date_part = re.sub(r"[^0-9]", "", updated_at)[:12] or "10"
+    asset_hash = hashlib.sha1((css_min + js_min + compact_js).encode("utf-8")).hexdigest()[:6]
+    ver_token = f"{date_part}-{asset_hash}"
     idx_path = ROOT / "index.html"
     idx_txt = idx_path.read_text(encoding="utf-8")
     idx_txt = re.sub(r"(fonts/fonts\.css|styles\.min\.css|articles\.min\.js|app\.min\.js)\?v=[A-Za-z0-9_-]+", rf"\1?v={ver_token}", idx_txt)

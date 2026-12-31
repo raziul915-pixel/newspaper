@@ -339,15 +339,15 @@
 
   function getWeatherIconSvg(code, isDay) {
     if (code >= 51) {
-      return '<svg class="weather-icon-svg" viewBox="0 0 40 40" aria-hidden="true"><path d="M12 25h17a6 6 0 0 0 1-11.9A8 8 0 0 0 14.5 11 5.5 5.5 0 0 0 12 25z" fill="#cbd5e1"/><g stroke="#4aa8ff" stroke-width="2" stroke-linecap="round"><line x1="15" y1="29" x2="13" y2="34"/><line x1="21" y1="29" x2="19" y2="34"/><line x1="27" y1="29" x2="25" y2="34"/></g></svg>';
+      return '<svg class="weather-icon-svg" viewBox="0 0 40 40" aria-hidden="true"><path d="M12 25h17a6 6 0 0 0 1-11.9A8 8 0 0 0 14.5 11 5.5 5.5 0 0 0 12 25z" fill="#94a3b8" stroke="#64748b" stroke-width="1"/><g stroke="#22a8e8" stroke-width="2.2" stroke-linecap="round"><line x1="15" y1="29" x2="13" y2="34"/><line x1="21" y1="29" x2="19" y2="34"/><line x1="27" y1="29" x2="25" y2="34"/></g></svg>';
     }
     if (!isDay) {
-      return '<svg class="weather-icon-svg" viewBox="0 0 40 40" aria-hidden="true"><path d="M21 6a10 10 0 1 0 10 13 8 8 0 0 1-10-13z" fill="#4f8cff"/><path d="M14 29h15a5.5 5.5 0 0 0 .8-10.9A7.2 7.2 0 0 0 15.8 16a5 5 0 0 0-1.8 13z" fill="#e2e8f0"/></svg>';
+      return '<svg class="weather-icon-svg" viewBox="0 0 40 40" aria-hidden="true"><path d="M21 6a10 10 0 1 0 10 13 8 8 0 0 1-10-13z" fill="#3b82f6"/><path d="M14 29h15a5.5 5.5 0 0 0 .8-10.9A7.2 7.2 0 0 0 15.8 16a5 5 0 0 0-1.8 13z" fill="#cbd5e1" stroke="#64748b" stroke-width="1"/></svg>';
     }
     if (code === 0) {
-      return '<svg class="weather-icon-svg" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="9" fill="#f5b800"/><g stroke="#f5b800" stroke-width="2.2" stroke-linecap="round"><line x1="20" y1="4" x2="20" y2="8"/><line x1="20" y1="32" x2="20" y2="36"/><line x1="4" y1="20" x2="8" y2="20"/><line x1="32" y1="20" x2="36" y2="20"/><line x1="8.7" y1="8.7" x2="11.5" y2="11.5"/><line x1="28.5" y1="28.5" x2="31.3" y2="31.3"/><line x1="31.3" y1="8.7" x2="28.5" y2="11.5"/><line x1="11.5" y1="28.5" x2="8.7" y2="31.3"/></g></svg>';
+      return '<svg class="weather-icon-svg" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="9" fill="#f59e0b"/><g stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round"><line x1="20" y1="4" x2="20" y2="8"/><line x1="20" y1="32" x2="20" y2="36"/><line x1="4" y1="20" x2="8" y2="20"/><line x1="32" y1="20" x2="36" y2="20"/><line x1="8.7" y1="8.7" x2="11.5" y2="11.5"/><line x1="28.5" y1="28.5" x2="31.3" y2="31.3"/><line x1="31.3" y1="8.7" x2="28.5" y2="11.5"/><line x1="11.5" y1="28.5" x2="8.7" y2="31.3"/></g></svg>';
     }
-    return '<svg class="weather-icon-svg" viewBox="0 0 40 40" aria-hidden="true"><circle cx="15" cy="15" r="7.5" fill="#f5b800"/><path d="M14 29h15a5.5 5.5 0 0 0 .8-10.9A7.2 7.2 0 0 0 15.8 16a5 5 0 0 0-1.8 13z" fill="#e2e8f0"/></svg>';
+    return '<svg class="weather-icon-svg" viewBox="0 0 40 40" aria-hidden="true"><circle cx="15" cy="15" r="7.5" fill="#f59e0b"/><path d="M14 29h15a5.5 5.5 0 0 0 .8-10.9A7.2 7.2 0 0 0 15.8 16a5 5 0 0 0-1.8 13z" fill="#cbd5e1" stroke="#64748b" stroke-width="1"/></svg>';
   }
 
   function formatTemp(c) {
@@ -394,13 +394,13 @@
     return `
       <div class="weather-pill-wrap ${weatherOpen ? 'open' : ''}" id="weather-widget">
         <button type="button" class="weather-pill-btn" data-wtoggle aria-expanded="${weatherOpen ? 'true' : 'false'}" aria-controls="weather-popover" title="Tap for 8-hour Dhaka weather graph">
-          ${getWeatherIconSvg(w.code, w.isDay)}
-          <span class="weather-pill-temp">${formatTemp(w.tempC)}°${weatherUnit}</span>
-          <span class="weather-pill-meta">
-            <span class="weather-pill-city">${esc(w.city || 'Dhaka')} • ${esc(slotName)}</span>
-            <span class="weather-pill-slot">${esc(slotRange)}</span>
+          <span class="weather-pill-top">
+            ${getWeatherIconSvg(w.code, w.isDay)}
+            <span class="weather-pill-temp">${formatTemp(w.tempC)}°${weatherUnit}</span>
+            <span class="weather-pill-caret" aria-hidden="true">▾</span>
           </span>
-          <span class="weather-pill-caret" aria-hidden="true">▾</span>
+          <span class="weather-pill-city">${esc(w.city || 'Dhaka')} • ${esc(slotName)}</span>
+          <span class="weather-pill-slot">${esc(slotRange)}</span>
         </button>
 
         <div class="weather-popover ${weatherOpen ? 'open' : ''}" id="weather-popover" role="region" aria-label="Dhaka 8-Hour Weather Forecast">
