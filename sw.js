@@ -2,7 +2,7 @@
    রবিরেখা (Robirekha) — Offline-Ready Service Worker (PWA)
    ========================================================= */
 
-const CACHE_NAME = 'robirekha-v2';
+const CACHE_NAME = 'robirekha-v3';
 
 const CORE_ASSETS = [
   './',

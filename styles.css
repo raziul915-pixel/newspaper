@@ -455,6 +455,11 @@ body {
   margin-top: 1px;
 }
 
+/* Mobile-only section label above compact skybox index */
+.skybox-mobile-heading {
+  display: none;
+}
+
 /* Top 4-Panel Skybox Promo Strip flanked by Left & Right Photos */
 .skybox-strip {
   display: grid;
@@ -1836,13 +1841,78 @@ body {
   }
   .masthead-left-spacer { display: none; }
   .masthead-date-block { text-align: center; }
-  .skybox-strip {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+
+  /* Clean, unmistakable compact index list on Tablets & Phones (no confusing disconnected photos!) */
+  .skybox-mobile-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--pa-blue-dark);
+    background: var(--pa-highlight-bg);
+    border: 1px solid var(--pa-highlight-border);
+    border-bottom: none;
+    border-radius: 4px 4px 0 0;
+    padding: 5px 10px;
+    margin-top: 8px;
   }
-  .skybox-photo-left { margin-top: 0; }
-  .skybox-photo-left img,
-  .skybox-photo-right img { height: 136px; }
+  .skybox-mobile-heading span {
+    font-weight: 500;
+    color: var(--pa-muted);
+    font-size: 11px;
+  }
+  .skybox-photo-left,
+  .skybox-photo-right {
+    display: none;
+  }
+  .skybox-strip {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 0 0 8px;
+    border: 1px solid var(--pa-highlight-border);
+    border-radius: 0 0 4px 4px;
+    overflow: hidden;
+    background: var(--pa-paper);
+  }
+  .skybox-card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 44px;
+    padding: 9px 11px;
+    background: var(--pa-paper);
+    border-top: none;
+    border-bottom: 1px solid var(--pa-rule);
+  }
+  .skybox-card:last-child {
+    border-bottom: none;
+  }
+  .skybox-card:hover {
+    background: var(--pa-highlight-bg);
+    border-top-color: transparent;
+  }
+  .skybox-card-title {
+    font-size: 14.5px;
+    line-height: 1.35;
+    flex: 1;
+  }
+  .skybox-card-footer {
+    margin-top: 0;
+    flex-shrink: 0;
+    font-size: 11.5px;
+    background: var(--pa-sky-bg);
+    padding: 3px 8px;
+    border-radius: 99px;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .skybox-card-footer .pa-chev {
+    font-size: 13px;
+  }
   .p1-main-grid,
   .broadsheet-row-top,
   .broadsheet-row-bottom {
@@ -1960,37 +2030,17 @@ body {
   .masthead-bengali-hijri,
   .masthead-meta-price { font-size: 11.5px; }
 
-  /* Compact Horizontal Swipe Skybox Carousel on Phones! */
-  .skybox-strip {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    gap: 8px;
-    padding: 2px 0 6px;
-    scrollbar-width: none;
-  }
-  .skybox-strip::-webkit-scrollbar { display: none; }
-
-  .skybox-photo-left,
-  .skybox-photo-right {
-    flex: 0 0 116px;
-    scroll-snap-align: start;
-    margin-top: 0;
-  }
-  .skybox-photo-left img,
-  .skybox-photo-right img {
-    height: 98px;
-  }
-
   .skybox-card {
-    flex: 0 0 212px;
-    scroll-snap-align: start;
-    padding: 9px 10px 8px;
-    min-height: 98px;
+    padding: 8px 10px;
+    gap: 8px;
   }
-  .skybox-card-title { font-size: 13.8px; }
-  .skybox-card-footer { font-size: 12px; margin-top: 5px; }
+  .skybox-card-title {
+    font-size: 13.8px;
+  }
+  .skybox-card-footer {
+    font-size: 11px;
+    padding: 3px 7px;
+  }
 
   .pa-blue-bar {
     font-size: 11.5px;
@@ -2076,10 +2126,35 @@ body {
   body.epaper-print-mode .masthead-title { font-size: 72px; }
   body.epaper-print-mode .masthead-title-row { flex-direction: row; }
   body.epaper-print-mode .edition-tag { position: absolute; top: -12px; right: 2px; order: 0; }
+  body.epaper-print-mode .skybox-mobile-heading { display: none; }
+  body.epaper-print-mode .skybox-photo-left,
+  body.epaper-print-mode .skybox-photo-right { display: flex; }
   body.epaper-print-mode .skybox-strip {
     display: grid;
     grid-template-columns: 145px repeat(4, 1fr) 155px;
+    gap: 7px;
+    margin: 2px 0 4px;
+    border: none;
+    border-radius: 0;
+    background: transparent;
     overflow: visible;
+  }
+  body.epaper-print-mode .skybox-card {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
+    background: var(--pa-sky-bg);
+    padding: 11px 13px 9px;
+    min-height: 110px;
+    border-bottom: none;
+  }
+  body.epaper-print-mode .skybox-card-title { font-size: 16px; }
+  body.epaper-print-mode .skybox-card-footer {
+    margin-top: 8px;
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
+    font-size: 13px;
   }
   body.epaper-print-mode .skybox-photo-left { margin-top: -54px; }
   body.epaper-print-mode .skybox-photo-left img { height: 164px; }
