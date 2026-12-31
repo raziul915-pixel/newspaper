@@ -44,6 +44,8 @@
   let currentPage = 1;
   let currentArticleId = null;
   let lastTriggerEl = null;
+  let renderedPages = new Set();
+  let pageNodeCache = {};
   let fontIdx = 2;
   let themeIdx = 0;
   let savedIds = [];
@@ -249,8 +251,9 @@
     `;
   }
 
-  function wireImagesInStage() {
-    stage.querySelectorAll('img.fade-img').forEach((img) => {
+  function wireImagesInNode(container) {
+    if (!container) return;
+    container.querySelectorAll('img.fade-img').forEach((img) => {
       const pic = img.closest('.img-frame-shimmer');
       const markDone = () => {
         img.classList.add('img-loaded');
@@ -261,7 +264,6 @@
       } else {
         img.addEventListener('load', markDone, { once: true });
         img.addEventListener('error', () => {
-          // Graceful fallback to JPEG if WebP fails
           if (img.src.endsWith('.webp')) {
             img.src = img.src.replace(/(-sm)?\.webp$/, '.jpg');
           }
@@ -306,457 +308,441 @@
   }
 
   /* =========================================================
-     Data-Driven Broadsheet Renderer (All 4 Pages from JSON)
+     Lazy Per-Page Broadsheet Renderer (70% Less Initial DOM!)
+     Only mounts Page 1 on boot; mounts Pages 2-4 on-demand.
      ========================================================= */
-  function renderEdition(ed) {
-    if (!ed || !ed.articles) return;
-    editionData = ed;
-    articlesMap = ed.articles;
-    articleIds = Object.keys(articlesMap);
-    activeEditionDate = ed.meta.date;
-    window.ROBIREKHA_ARTICLES = articlesMap;
-
-    const a = articlesMap;
+  function buildPageMarkup(pageNum, ed) {
+    const a = ed.articles;
     const d = formatEditionDates(ed.meta.date);
     const meta = ed.meta;
     const sky = ed.skybox;
-
-    // Archive banner state
-    const isArchive = editionsCatalog.latest && activeEditionDate !== editionsCatalog.latest;
-    if (archiveNoticeBar) {
-      archiveNoticeBar.hidden = !isArchive;
-      if (isArchive && archiveNoticeText) {
-        archiveNoticeText.textContent = `আর্কাইভ সংখ্যা দেখছেন: ${d.fullDate} (${meta.issueLabel})`;
-      }
-    }
-
-    const p1Lead = a['p1-lead-unity'];
-    const p1Left1 = a['p1-border-diplomacy'];
-    const p1Left2 = a['p1-parliament-bill'];
-    const p1Sub1 = a['p1-parliament-watch'];
-    const p1Sub2 = a['p1-election-mandate'];
-    const p1Spec = a['p1-special-cse'];
-
-    const p2Lead = a['p2-trillion-roadmap'];
-    const p2Gas = a['p2-gas-wells'];
-    const p2Waste = a['p2-waste-energy'];
-    const p2Briefs = ['p2-brief-1', 'p2-brief-2', 'p2-brief-3'].filter((k) => a[k]);
-
-    const p3Lead = a['p3-russia-ukraine'];
-    const p3Cuba = a['p3-cuba-us'];
-    const p3Snow = a['p3-kashmir-snow'];
-    const p3Trade = a['p3-us-auto-ban'];
-    const p3Ny = a['p3-newyear-2027'];
-
-    const p4Lead = a['p4-agentic-quantum'];
-    const p4Bd = a['p4-bd-cse-career'];
-    const p4Cyber = a['p4-cyber-hardware'];
-
     const sourceTag = (art) => art && art.sourceName
       ? `<span class="source-verified-chip">✓ ${esc(art.sourceName)}</span>`
       : '';
 
-    const skyboxCardsHtml = (sky.cards || []).map((c) => {
-      const attrs = c.openArticle
-        ? `data-open-article="${esc(c.openArticle)}"`
-        : `data-go-page="${esc(c.goPage)}"`;
-      return `
-        <div class="skybox-card" ${attrs} tabindex="0" role="button">
-          <p class="skybox-card-title">${esc(c.title)}</p>
-          <div class="skybox-card-footer">
-            <span class="pa-chev">»</span>
-            <span>${esc(c.section)}</span>
-            <span class="page-ref">${esc(c.pageRef)}</span>
+    if (pageNum === 1) {
+      const p1Lead = a['p1-lead-unity'];
+      const p1Left1 = a['p1-border-diplomacy'];
+      const p1Left2 = a['p1-parliament-bill'];
+      const p1Sub1 = a['p1-parliament-watch'];
+      const p1Sub2 = a['p1-election-mandate'];
+      const p1Spec = a['p1-special-cse'];
+      const skyboxCardsHtml = (sky.cards || []).map((c) => {
+        const attrs = c.openArticle
+          ? `data-open-article="${esc(c.openArticle)}"`
+          : `data-go-page="${esc(c.goPage)}"`;
+        return `
+          <div class="skybox-card" ${attrs} tabindex="0" role="button">
+            <p class="skybox-card-title">${esc(c.title)}</p>
+            <div class="skybox-card-footer">
+              <span class="pa-chev">»</span>
+              <span>${esc(c.section)}</span>
+              <span class="page-ref">${esc(c.pageRef)}</span>
+            </div>
           </div>
-        </div>
-      `;
-    }).join('');
+        `;
+      }).join('');
 
-    stage.setAttribute('aria-busy', 'false');
-    stage.innerHTML = `
-      <!-- ==================== PAGE 1: প্রথম পাতা ==================== -->
-      <section class="newspaper-page active" data-page="1" aria-label="প্রথম পাতা">
-        <header class="p1-header-wrap">
-          <div class="masthead-grid">
-            <div class="masthead-left-spacer"></div>
-            <div class="masthead-center">
-              <svg class="masthead-sun-svg" viewBox="0 0 140 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <g stroke="#d9232e" stroke-width="2.6" stroke-linecap="round">
-                  <line x1="70" y1="4" x2="70" y2="14" />
-                  <line x1="48" y1="9" x2="53" y2="18" />
-                  <line x1="92" y1="9" x2="87" y2="18" />
-                  <line x1="31" y1="21" x2="39" y2="27" />
-                  <line x1="109" y1="21" x2="101" y2="27" />
-                  <line x1="21" y1="37" x2="31" y2="39" />
-                  <line x1="119" y1="37" x2="109" y2="39" />
-                </g>
-                <path d="M40 52 A30 30 0 0 1 100 52 Z" fill="#d9232e" />
-              </svg>
-              <div class="masthead-title-row">
-                <span class="edition-tag">${esc(meta.editionTag)}</span>
-                <h1 class="masthead-title">${esc(meta.brand)}</h1>
+      return `
+        <section class="newspaper-page" data-page="1" aria-label="প্রথম পাতা">
+          <header class="p1-header-wrap">
+            <div class="masthead-grid">
+              <div class="masthead-left-spacer"></div>
+              <div class="masthead-center">
+                <svg class="masthead-sun-svg" viewBox="0 0 140 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <g stroke="#d9232e" stroke-width="2.6" stroke-linecap="round">
+                    <line x1="70" y1="4" x2="70" y2="14" />
+                    <line x1="48" y1="9" x2="53" y2="18" />
+                    <line x1="92" y1="9" x2="87" y2="18" />
+                    <line x1="31" y1="21" x2="39" y2="27" />
+                    <line x1="109" y1="21" x2="101" y2="27" />
+                    <line x1="21" y1="37" x2="31" y2="39" />
+                    <line x1="119" y1="37" x2="109" y2="39" />
+                  </g>
+                  <path d="M40 52 A30 30 0 0 1 100 52 Z" fill="#d9232e" />
+                </svg>
+                <div class="masthead-title-row">
+                  <span class="edition-tag">${esc(meta.editionTag)}</span>
+                  <h1 class="masthead-title">${esc(meta.brand)}</h1>
+                </div>
+              </div>
+              <div class="masthead-date-block">
+                <div class="masthead-day">${esc(d.dayName)}</div>
+                <div class="masthead-gregorian">${esc(d.gregorian)}</div>
+                <div class="masthead-bengali-hijri">${esc(d.bnHijri)}</div>
               </div>
             </div>
-            <div class="masthead-date-block">
-              <div class="masthead-day">${esc(d.dayName)}</div>
-              <div class="masthead-gregorian">${esc(d.gregorian)}</div>
-              <div class="masthead-bengali-hijri">${esc(d.bnHijri)}</div>
+
+            <div class="skybox-mobile-heading" aria-hidden="true">আজকের Top Highlights <span>Tap to read</span></div>
+            <div class="skybox-strip" aria-label="আজকের প্রধান আকর্ষণ">
+              <div class="skybox-photo-left">
+                ${renderPicture(sky.leftPhoto.base, sky.leftPhoto.width, sky.leftPhoto.height, sky.leftPhoto.alt, { sizes: '(max-width: 640px) 120px, 145px', title: sky.leftPhoto.title })}
+              </div>
+              ${skyboxCardsHtml}
+              <div class="skybox-photo-right">
+                ${renderPicture(sky.rightPhoto.base, sky.rightPhoto.width, sky.rightPhoto.height, sky.rightPhoto.alt, { sizes: '(max-width: 640px) 120px, 155px', title: sky.rightPhoto.title })}
+              </div>
+            </div>
+
+            <div class="pa-blue-bar">
+              <span class="bar-url">${esc(meta.domain)}</span>
+              <span>${esc(meta.issueLabel)}</span>
+            </div>
+          </header>
+
+          <div class="p1-main-grid">
+            <div class="col-rule-right">
+              <article class="article-clickable" data-article="p1-border-diplomacy" tabindex="0" role="button">
+                <h2 class="hl-large hl-hover">${esc(p1Left1.headline)}</h2>
+                <p class="sub-deck">${esc(p1Left1.deck)}</p>
+                <div class="byline-line">${sourceTag(p1Left1)}</div>
+                ${p1Left1.paragraphs.map((p, i) => `<p class="body-p ${i === 0 ? 'first-p' : ''}">${esc(p)}</p>`).join('')}
+                <span class="read-more-chip">বিস্তারিত পড়তে ক্লিক করুন →</span>
+              </article>
+              <hr class="section-divider" />
+              <article class="article-clickable" data-article="p1-parliament-bill" tabindex="0" role="button">
+                <h3 class="hl-medium hl-hover">${esc(p1Left2.headline)}</h3>
+                <div class="byline-line">${sourceTag(p1Left2)}</div>
+                ${p1Left2.paragraphs.map((p, i) => `<p class="body-p ${i === 0 ? 'first-p' : ''}">${esc(p)}</p>`).join('')}
+                <span class="read-more-chip">সম্পূর্ণ পড়ুন →</span>
+              </article>
+            </div>
+
+            <div class="p1-center-col">
+              <article class="article-clickable" data-article="p1-lead-unity" tabindex="0" role="button">
+                <figure class="hero-figure lead-img">
+                  <button type="button" class="photo-zoom-btn" data-zoom-src="${esc(p1Lead.imageBase)}.webp" data-zoom-caption="${esc(p1Lead.caption)}" aria-label="ছবি বড় করে দেখুন">⤢</button>
+                  ${renderPicture(p1Lead.imageBase, p1Lead.imageWidth, p1Lead.imageHeight, p1Lead.imageAlt, { eager: true, highPriority: true, sizes: '(max-width: 640px) 96vw, 600px' })}
+                  <figcaption class="photo-caption">
+                    <span class="caption-drishyo">দৃশ্য</span>
+                    ${esc(p1Lead.caption.replace(/^দৃশ্য:\s*/, ''))}
+                  </figcaption>
+                </figure>
+                <h2 class="hl-mega hl-hover">${esc(p1Lead.headline)}</h2>
+                <div class="lead-3col">
+                  <div>
+                    <span class="pa-red-badge">${esc(p1Lead.badge || 'Politics')}</span>
+                    <p class="sub-deck">${esc(p1Lead.deck)}</p>
+                    <div class="byline-line">${sourceTag(p1Lead)}</div>
+                    <p class="body-p first-p">${esc(p1Lead.paragraphs[0])}</p>
+                  </div>
+                  <div>
+                    <div class="pa-highlight-box">
+                      <ul class="pa-bullet-list">
+                        ${(p1Lead.highlights || []).slice(0, 3).map((h) => `<li>${esc(h)}</li>`).join('')}
+                      </ul>
+                    </div>
+                    <p class="body-p first-p">${esc(p1Lead.paragraphs[1] || '')}</p>
+                  </div>
+                  <div>
+                    <p class="body-p first-p">${esc(p1Lead.paragraphs[2] || '')}</p>
+                    <span class="read-more-chip">পূর্ণাঙ্গ প্রতিবেদন পড়ুন →</span>
+                  </div>
+                </div>
+              </article>
+              <hr class="section-divider" />
+              <div class="lead-2col">
+                <article class="article-clickable col-rule-right" data-article="p1-parliament-watch" tabindex="0" role="button">
+                  <h3 class="hl-small hl-hover">${esc(p1Sub1.headline)}</h3>
+                  <div class="byline-line">${sourceTag(p1Sub1)}</div>
+                  <p class="body-p first-p">${esc(p1Sub1.paragraphs[0])}</p>
+                </article>
+                <article class="article-clickable" data-article="p1-election-mandate" tabindex="0" role="button">
+                  <h3 class="hl-small hl-hover">${esc(p1Sub2.headline)}</h3>
+                  <div class="byline-line">${sourceTag(p1Sub2)}</div>
+                  <p class="body-p first-p">${esc(p1Sub2.paragraphs[0])}</p>
+                </article>
+              </div>
+            </div>
+
+            <div class="right-col-stack">
+              <aside class="interview-box article-clickable" data-article="p1-special-cse" id="p1-special-card" tabindex="0" role="button">
+                <h2 class="interview-box-hl hl-hover">${esc(p1Spec.headline)}</h2>
+                <div class="interview-inner-grid">
+                  <div>
+                    <div class="interview-kicker-box">
+                      <span class="interview-kicker-label">বিশেষ প্রতিবেদন</span>
+                      <span class="interview-person-name">${esc(p1Spec.personFull)}</span>
+                    </div>
+                    <p class="interview-intro-text">${esc(p1Spec.deck)}</p>
+                    <div class="interview-credits">${sourceTag(p1Spec)}</div>
+                  </div>
+                  <div>
+                    <figure class="interview-portrait">
+                      <button type="button" class="photo-zoom-btn" data-zoom-src="${esc(p1Spec.imageBase)}.webp" data-zoom-caption="${esc(p1Spec.caption)}" aria-label="ছবি বড় করে দেখুন">⤢</button>
+                      ${renderPicture(p1Spec.imageBase, p1Spec.imageWidth, p1Spec.imageHeight, p1Spec.imageAlt, { sizes: '(max-width: 640px) 92vw, 180px' })}
+                      <figcaption>${esc(p1Spec.caption)}</figcaption>
+                    </figure>
+                    <p class="qa-block">${esc(p1Spec.paragraphs[0])}</p>
+                    <button type="button" class="continue-link" data-jump-page="4" data-highlight="#p4-special-cont">এরপর পৃষ্ঠা ৪ »</button>
+                  </div>
+                </div>
+              </aside>
+
+              <aside class="most-read-box">
+                <h4><span>🔥 Most Read (সর্বাধিক পঠিত)</span><span style="font-size:11px;color:var(--pa-muted);">All 4 Pages</span></h4>
+                <ol class="most-read-list" id="most-read-list"></ol>
+              </aside>
+
+              <aside class="mini-info-box">
+                <h4>${esc(ed.agendaBox.title)}</h4>
+                <ul class="mini-info-list">
+                  ${ed.agendaBox.items.map((it) => `<li><strong>${esc(it.label)}:</strong> ${esc(it.text)}</li>`).join('')}
+                </ul>
+              </aside>
             </div>
           </div>
 
-          <div class="skybox-mobile-heading" aria-hidden="true">আজকের Top Highlights <span>Tap to read</span></div>
-          <div class="skybox-strip" aria-label="আজকের প্রধান আকর্ষণ">
-            <div class="skybox-photo-left">
-              ${renderPicture(sky.leftPhoto.base, sky.leftPhoto.width, sky.leftPhoto.height, sky.leftPhoto.alt, { eager: true, sizes: '(max-width: 640px) 120px, 145px', title: sky.leftPhoto.title })}
+          <footer class="page-footer">
+            <span>${esc(meta.brand)} • প্রথম পাতা (রাজনীতি) • ${esc(d.fullDate)}</span>
+            <div class="page-footer-nav">
+              <button type="button" class="footer-flip-btn" data-jump-page="2">পরবর্তী পাতা: জাতীয় স্বার্থ ›</button>
             </div>
-            ${skyboxCardsHtml}
-            <div class="skybox-photo-right">
-              ${renderPicture(sky.rightPhoto.base, sky.rightPhoto.width, sky.rightPhoto.height, sky.rightPhoto.alt, { eager: true, sizes: '(max-width: 640px) 120px, 155px', title: sky.rightPhoto.title })}
+          </footer>
+        </section>
+      `;
+    }
+
+    if (pageNum === 2) {
+      const p2Lead = a['p2-trillion-roadmap'];
+      const p2Gas = a['p2-gas-wells'];
+      const p2Waste = a['p2-waste-energy'];
+      const p2Briefs = ['p2-brief-1', 'p2-brief-2', 'p2-brief-3'].filter((k) => a[k]);
+      return `
+        <section class="newspaper-page" data-page="2" aria-label="পৃষ্ঠা ২: জাতীয় স্বার্থ">
+          <header class="inside-header">
+            <div class="inside-header-left">
+              <span class="page-folio-num">২</span>
+              <h2 class="page-section-title">জাতীয় স্বার্থ</h2>
+              <span class="section-sub-pill">Economy • Energy • Infra</span>
             </div>
-          </div>
+            <div class="inside-header-right">
+              <span class="inside-brand-mini">${esc(meta.brand)}</span>
+              <span>${esc(d.fullDate)}</span>
+            </div>
+          </header>
 
-          <div class="pa-blue-bar">
-            <span class="bar-url">${esc(meta.domain)}</span>
-            <span>${esc(meta.issueLabel)}</span>
-          </div>
-        </header>
-
-        <div class="p1-main-grid">
-          <!-- LEFT COLUMN -->
-          <div class="col-rule-right">
-            <article class="article-clickable" data-article="p1-border-diplomacy" tabindex="0" role="button">
-              <h2 class="hl-large hl-hover">${esc(p1Left1.headline)}</h2>
-              <p class="sub-deck">${esc(p1Left1.deck)}</p>
-              <div class="byline-line">${sourceTag(p1Left1)}</div>
-              ${p1Left1.paragraphs.map((p, i) => `<p class="body-p ${i === 0 ? 'first-p' : ''}">${esc(p)}</p>`).join('')}
-              <span class="read-more-chip">বিস্তারিত পড়তে ক্লিক করুন →</span>
-            </article>
-            <hr class="section-divider" />
-            <article class="article-clickable" data-article="p1-parliament-bill" tabindex="0" role="button">
-              <h3 class="hl-medium hl-hover">${esc(p1Left2.headline)}</h3>
-              <div class="byline-line">${sourceTag(p1Left2)}</div>
-              ${p1Left2.paragraphs.map((p, i) => `<p class="body-p ${i === 0 ? 'first-p' : ''}">${esc(p)}</p>`).join('')}
-              <span class="read-more-chip">সম্পূর্ণ পড়ুন →</span>
-            </article>
-          </div>
-
-          <!-- CENTER HERO (FIRST ON MOBILE) -->
-          <div class="p1-center-col">
-            <article class="article-clickable" data-article="p1-lead-unity" tabindex="0" role="button">
+          <div class="broadsheet-row-top">
+            <article class="article-clickable col-rule-right" data-article="p2-trillion-roadmap" tabindex="0" role="button">
               <figure class="hero-figure lead-img">
-                <button type="button" class="photo-zoom-btn" data-zoom-src="${esc(p1Lead.imageBase)}.webp" data-zoom-caption="${esc(p1Lead.caption)}" aria-label="ছবি বড় করে দেখুন">⤢</button>
-                ${renderPicture(p1Lead.imageBase, p1Lead.imageWidth, p1Lead.imageHeight, p1Lead.imageAlt, { eager: true, highPriority: true, sizes: '(max-width: 640px) 96vw, 600px' })}
-                <figcaption class="photo-caption">
-                  <span class="caption-drishyo">দৃশ্য</span>
-                  ${esc(p1Lead.caption.replace(/^দৃশ্য:\s*/, ''))}
-                </figcaption>
+                <button type="button" class="photo-zoom-btn" data-zoom-src="${esc(p2Lead.imageBase)}.webp" data-zoom-caption="${esc(p2Lead.caption)}" aria-label="ছবি বড় করে দেখুন">⤢</button>
+                ${renderPicture(p2Lead.imageBase, p2Lead.imageWidth, p2Lead.imageHeight, p2Lead.imageAlt, { sizes: '(max-width: 640px) 96vw, 820px' })}
+                <figcaption class="photo-caption"><span class="caption-drishyo">দৃশ্য</span> ${esc(p2Lead.caption.replace(/^দৃশ্য:\s*/, ''))}</figcaption>
               </figure>
-              <h2 class="hl-mega hl-hover">${esc(p1Lead.headline)}</h2>
+              <h2 class="hl-mega hl-hover">${esc(p2Lead.headline)}</h2>
               <div class="lead-3col">
                 <div>
-                  <span class="pa-red-badge">${esc(p1Lead.badge || 'রাজনীতি')}</span>
-                  <p class="sub-deck">${esc(p1Lead.deck)}</p>
-                  <div class="byline-line">${sourceTag(p1Lead)}</div>
-                  <p class="body-p first-p">${esc(p1Lead.paragraphs[0])}</p>
+                  <span class="pa-red-badge">${esc(p2Lead.badge || 'Economy')}</span>
+                  <p class="sub-deck">${esc(p2Lead.deck)}</p>
+                  <div class="byline-line">${sourceTag(p2Lead)}</div>
+                  <p class="body-p first-p">${esc(p2Lead.paragraphs[0])}</p>
                 </div>
                 <div>
                   <div class="pa-highlight-box">
-                    <ul class="pa-bullet-list">
-                      ${(p1Lead.highlights || []).slice(0, 3).map((h) => `<li>${esc(h)}</li>`).join('')}
-                    </ul>
+                    <h4>Key Targets</h4>
+                    <ul class="pa-bullet-list">${(p2Lead.highlights || []).map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
                   </div>
-                  <p class="body-p first-p">${esc(p1Lead.paragraphs[1] || '')}</p>
                 </div>
                 <div>
-                  <p class="body-p first-p">${esc(p1Lead.paragraphs[2] || '')}</p>
+                  <p class="body-p first-p">${esc(p2Lead.paragraphs[1] || '')}</p>
+                  <p class="body-p">${esc(p2Lead.paragraphs[2] || '')}</p>
                   <span class="read-more-chip">পূর্ণাঙ্গ প্রতিবেদন পড়ুন →</span>
                 </div>
               </div>
             </article>
-            <hr class="section-divider" />
-            <div class="lead-2col">
-              <article class="article-clickable col-rule-right" data-article="p1-parliament-watch" tabindex="0" role="button">
-                <h3 class="hl-small hl-hover">${esc(p1Sub1.headline)}</h3>
-                <div class="byline-line">${sourceTag(p1Sub1)}</div>
-                <p class="body-p first-p">${esc(p1Sub1.paragraphs[0])}</p>
-              </article>
-              <article class="article-clickable" data-article="p1-election-mandate" tabindex="0" role="button">
-                <h3 class="hl-small hl-hover">${esc(p1Sub2.headline)}</h3>
-                <div class="byline-line">${sourceTag(p1Sub2)}</div>
-                <p class="body-p first-p">${esc(p1Sub2.paragraphs[0])}</p>
-              </article>
-            </div>
+
+            <aside class="briefs-panel">
+              <div class="briefs-panel-title"><span>National Briefs</span><span style="font-size:12px;color:var(--pa-muted);">দেশজুড়ে</span></div>
+              ${p2Briefs.map((k) => `
+                <div class="brief-item article-clickable" data-article="${esc(k)}" tabindex="0" role="button">
+                  <h4 class="hl-hover">${esc(a[k].headline)}</h4>
+                  <p>${esc(a[k].deck || a[k].paragraphs[0])}</p>
+                  <span class="read-more-chip">বিস্তারিত →</span>
+                </div>
+              `).join('')}
+              <div class="cse-tips-box" style="margin-top:14px;">
+                <div style="font-family:var(--font-sans);font-size:13px;font-weight:800;color:var(--pa-blue-dark);margin-bottom:4px;">Quick Numbers</div>
+                <div style="font-family:var(--font-sans);font-size:13px;line-height:1.5;color:var(--pa-body);">
+                  ${(ed.p2Stats || []).map((s) => `• ${s}`).join('<br />')}
+                </div>
+              </div>
+            </aside>
           </div>
 
-          <!-- RIGHT COLUMN: VERIFIED SPECIAL REPORT + MOST READ + SOURCE POLICY -->
-          <div class="right-col-stack">
-            <aside class="interview-box article-clickable" data-article="p1-special-cse" id="p1-special-card" tabindex="0" role="button">
-              <h2 class="interview-box-hl hl-hover">${esc(p1Spec.headline)}</h2>
-              <div class="interview-inner-grid">
+          <div class="broadsheet-row-bottom">
+            <article class="article-clickable col-rule-right" data-article="p2-gas-wells" tabindex="0" role="button">
+              <span class="pa-blue-badge">${esc(p2Gas.badge || 'Energy')}</span>
+              <h3 class="hl-large hl-hover">${esc(p2Gas.headline)}</h3>
+              <div class="lead-2col" style="align-items:start;">
+                <figure class="hero-figure mid-img">
+                  <button type="button" class="photo-zoom-btn" data-zoom-src="${esc(p2Gas.imageBase)}.webp" data-zoom-caption="${esc(p2Gas.caption)}" aria-label="ছবি বড় করে দেখুন">⤢</button>
+                  ${renderPicture(p2Gas.imageBase, p2Gas.imageWidth, p2Gas.imageHeight, p2Gas.imageAlt, { sizes: '(max-width: 640px) 94vw, 300px' })}
+                  <figcaption class="photo-caption">${esc(p2Gas.caption.replace(/^দৃশ্য:\s*/, ''))}</figcaption>
+                </figure>
                 <div>
-                  <div class="interview-kicker-box">
-                    <span class="interview-kicker-label">বিশেষ প্রতিবেদন</span>
-                    <span class="interview-person-name">${esc(p1Spec.personFull)}</span>
+                  <div class="byline-line">${sourceTag(p2Gas)}</div>
+                  <p class="body-p first-p">${esc(p2Gas.paragraphs[0])}</p>
+                  <p class="body-p">${esc(p2Gas.paragraphs[1] || '')}</p>
+                  <span class="read-more-chip">সম্পূর্ণ পড়ুন →</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="article-clickable" data-article="p2-waste-energy" tabindex="0" role="button">
+              <span class="pa-red-badge">${esc(p2Waste.badge || 'Power')}</span>
+              <h3 class="hl-large hl-hover">${esc(p2Waste.headline)}</h3>
+              <div class="byline-line">${sourceTag(p2Waste)}</div>
+              <div class="lead-2col">
+                <div><p class="body-p first-p">${esc(p2Waste.paragraphs[0])}</p></div>
+                <div>
+                  <p class="body-p first-p">${esc(p2Waste.paragraphs[1] || '')}</p>
+                  <span class="read-more-chip">সম্পূর্ণ পড়ুন →</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <footer class="page-footer">
+            <span>${esc(meta.brand)} • পৃষ্ঠা ২: জাতীয় স্বার্থ • ${esc(d.fullDate)}</span>
+            <div class="page-footer-nav">
+              <button type="button" class="footer-flip-btn" data-jump-page="1">‹ প্রথম পাতা</button>
+              <button type="button" class="footer-flip-btn" data-jump-page="3">পরবর্তী পাতা: আন্তর্জাতিক ›</button>
+            </div>
+          </footer>
+        </section>
+      `;
+    }
+
+    if (pageNum === 3) {
+      const p3Lead = a['p3-russia-ukraine'];
+      const p3Cuba = a['p3-cuba-us'];
+      const p3Snow = a['p3-kashmir-snow'];
+      const p3Trade = a['p3-us-auto-ban'];
+      const p3Ny = a['p3-newyear-2027'];
+      return `
+        <section class="newspaper-page" data-page="3" aria-label="পৃষ্ঠা ৩: আন্তর্জাতিক">
+          <header class="inside-header">
+            <div class="inside-header-left">
+              <span class="page-folio-num">৩</span>
+              <h2 class="page-section-title">আন্তর্জাতিক</h2>
+              <span class="section-sub-pill">World Politics • Europe • Americas • South Asia</span>
+            </div>
+            <div class="inside-header-right">
+              <span class="inside-brand-mini">${esc(meta.brand)}</span>
+              <span>${esc(d.fullDate)}</span>
+            </div>
+          </header>
+
+          <div class="broadsheet-row-top">
+            <article class="article-clickable col-rule-right" data-article="p3-russia-ukraine" tabindex="0" role="button">
+              <figure class="hero-figure lead-img">
+                <button type="button" class="photo-zoom-btn" data-zoom-src="${esc(p3Lead.imageBase)}.webp" data-zoom-caption="${esc(p3Lead.caption)}" aria-label="ছবি বড় করে দেখুন">⤢</button>
+                ${renderPicture(p3Lead.imageBase, p3Lead.imageWidth, p3Lead.imageHeight, p3Lead.imageAlt, { sizes: '(max-width: 640px) 96vw, 820px' })}
+                <figcaption class="photo-caption"><span class="caption-drishyo">দৃশ্য</span> ${esc(p3Lead.caption.replace(/^দৃশ্য:\s*/, ''))}</figcaption>
+              </figure>
+              <h2 class="hl-mega hl-hover">${esc(p3Lead.headline)}</h2>
+              <div class="lead-3col">
+                <div>
+                  <span class="pa-red-badge">${esc(p3Lead.badge || 'Europe')}</span>
+                  <p class="sub-deck">${esc(p3Lead.deck)}</p>
+                  <div class="byline-line">${sourceTag(p3Lead)}</div>
+                  <p class="body-p first-p">${esc(p3Lead.paragraphs[0])}</p>
+                </div>
+                <div>
+                  <div class="pa-highlight-box">
+                    <h4>Key Updates</h4>
+                    <ul class="pa-bullet-list">${(p3Lead.highlights || []).map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
                   </div>
-                  <p class="interview-intro-text">${esc(p1Spec.deck)}</p>
-                  <div class="interview-credits">${sourceTag(p1Spec)}</div>
                 </div>
                 <div>
-                  <figure class="interview-portrait">
-                    <button type="button" class="photo-zoom-btn" data-zoom-src="${esc(p1Spec.imageBase)}.webp" data-zoom-caption="${esc(p1Spec.caption)}" aria-label="ছবি বড় করে দেখুন">⤢</button>
-                    ${renderPicture(p1Spec.imageBase, p1Spec.imageWidth, p1Spec.imageHeight, p1Spec.imageAlt, { eager: true, sizes: '(max-width: 640px) 92vw, 180px' })}
-                    <figcaption>${esc(p1Spec.caption)}</figcaption>
-                  </figure>
-                  <p class="qa-block">${esc(p1Spec.paragraphs[0])}</p>
-                  <button type="button" class="continue-link" data-jump-page="4" data-highlight="#p4-special-cont">এরপর পৃষ্ঠা ৪ »</button>
+                  <p class="body-p first-p">${esc(p3Lead.paragraphs[1] || '')}</p>
+                  <span class="read-more-chip">পূর্ণাঙ্গ প্রতিবেদন পড়ুন →</span>
                 </div>
               </div>
-            </aside>
-
-            <aside class="most-read-box">
-              <h4><span>🔥 Most Read (সর্বাধিক পঠিত)</span><span style="font-size:11px;color:var(--pa-muted);">All 4 Pages</span></h4>
-              <ol class="most-read-list" id="most-read-list"></ol>
-            </aside>
-
-            <aside class="mini-info-box">
-              <h4>${esc(ed.agendaBox.title)}</h4>
-              <ul class="mini-info-list">
-                ${ed.agendaBox.items.map((it) => `<li><strong>${esc(it.label)}:</strong> ${esc(it.text)}</li>`).join('')}
-              </ul>
-            </aside>
-          </div>
-        </div>
-
-        <footer class="page-footer">
-          <span>${esc(meta.brand)} • প্রথম পাতা (রাজনীতি) • ${esc(d.fullDate)}</span>
-          <div class="page-footer-nav">
-            <button type="button" class="footer-flip-btn" data-jump-page="2">পরবর্তী পাতা: জাতীয় স্বার্থ ›</button>
-          </div>
-        </footer>
-      </section>
-
-      <!-- ==================== PAGE 2: জাতীয় স্বার্থ ==================== -->
-      <section class="newspaper-page" data-page="2" aria-label="পৃষ্ঠা ২: জাতীয় স্বার্থ">
-        <header class="inside-header">
-          <div class="inside-header-left">
-            <span class="page-folio-num">২</span>
-            <h2 class="page-section-title">জাতীয় স্বার্থ</h2>
-            <span class="section-sub-pill">অর্থনীতি • জ্বালানি • অবকাঠামো</span>
-          </div>
-          <div class="inside-header-right">
-            <span class="inside-brand-mini">${esc(meta.brand)}</span>
-            <span>${esc(d.fullDate)}</span>
-          </div>
-        </header>
-
-        <div class="broadsheet-row-top">
-          <article class="article-clickable col-rule-right" data-article="p2-trillion-roadmap" tabindex="0" role="button">
-            <figure class="hero-figure lead-img">
-              <button type="button" class="photo-zoom-btn" data-zoom-src="${esc(p2Lead.imageBase)}.webp" data-zoom-caption="${esc(p2Lead.caption)}" aria-label="ছবি বড় করে দেখুন">⤢</button>
-              ${renderPicture(p2Lead.imageBase, p2Lead.imageWidth, p2Lead.imageHeight, p2Lead.imageAlt, { sizes: '(max-width: 640px) 96vw, 820px' })}
-              <figcaption class="photo-caption"><span class="caption-drishyo">দৃশ্য</span> ${esc(p2Lead.caption.replace(/^দৃশ্য:\s*/, ''))}</figcaption>
-            </figure>
-            <h2 class="hl-mega hl-hover">${esc(p2Lead.headline)}</h2>
-            <div class="lead-3col">
-              <div>
-                <span class="pa-red-badge">${esc(p2Lead.badge || 'অর্থনীতি')}</span>
-                <p class="sub-deck">${esc(p2Lead.deck)}</p>
-                <div class="byline-line"><span>${esc(p2Lead.byline)}</span></div>
-                <p class="body-p first-p">${esc(p2Lead.paragraphs[0])}</p>
-              </div>
-              <div>
-                <div class="pa-highlight-box">
-                  <h4>একনজরে মহাপরিকল্পনা</h4>
-                  <ul class="pa-bullet-list">${(p2Lead.highlights || []).map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
-                </div>
-              </div>
-              <div>
-                <p class="body-p first-p">${esc(p2Lead.paragraphs[1] || '')}</p>
-                <p class="body-p">${esc(p2Lead.paragraphs[2] || '')}</p>
-                <span class="read-more-chip">পূর্ণাঙ্গ প্রতিবেদন পড়ুন →</span>
-              </div>
-            </div>
-          </article>
-
-          <aside class="briefs-panel">
-            <div class="briefs-panel-title"><span>জাতীয় সংক্ষিপ্ত</span><span style="font-size:12px;color:var(--pa-muted);">দেশজুড়ে</span></div>
-            ${p2Briefs.map((k) => `
-              <div class="brief-item article-clickable" data-article="${esc(k)}" tabindex="0" role="button">
-                <h4 class="hl-hover">${esc(a[k].headline)}</h4>
-                <p>${esc(a[k].deck || a[k].paragraphs[0])}</p>
-                <span class="read-more-chip">বিস্তারিত →</span>
-              </div>
-            `).join('')}
-            <div class="cse-tips-box" style="margin-top:14px;">
-              <div style="font-family:var(--font-sans);font-size:13px;font-weight:800;color:var(--pa-blue-dark);margin-bottom:4px;">পরিসংখ্যান কোণ</div>
-              <div style="font-family:var(--font-sans);font-size:13px;line-height:1.5;color:var(--pa-body);">
-                ${(ed.p2Stats || []).map((s) => `• ${s}`).join('<br />')}
-              </div>
-            </div>
-          </aside>
-        </div>
-
-        <div class="broadsheet-row-bottom">
-          <article class="article-clickable col-rule-right" data-article="p2-gas-wells" tabindex="0" role="button">
-            <span class="pa-blue-badge">${esc(p2Gas.badge || 'জ্বালানি নিরাপত্তা')}</span>
-            <h3 class="hl-large hl-hover">${esc(p2Gas.headline)}</h3>
-            <div class="lead-2col" style="align-items:start;">
-              <figure class="hero-figure mid-img">
-                <button type="button" class="photo-zoom-btn" data-zoom-src="${esc(p2Gas.imageBase)}.webp" data-zoom-caption="${esc(p2Gas.caption)}" aria-label="ছবি বড় করে দেখুন">⤢</button>
-                ${renderPicture(p2Gas.imageBase, p2Gas.imageWidth, p2Gas.imageHeight, p2Gas.imageAlt, { sizes: '(max-width: 640px) 94vw, 300px' })}
-                <figcaption class="photo-caption">${esc(p2Gas.caption.replace(/^দৃশ্য:\s*/, ''))}</figcaption>
-              </figure>
-              <div>
-                <div class="byline-line"><span>${esc(p2Gas.byline)}</span></div>
-                <p class="body-p first-p">${esc(p2Gas.paragraphs[0])}</p>
-                <p class="body-p">${esc(p2Gas.paragraphs[1] || '')}</p>
-                <span class="read-more-chip">সম্পূর্ণ পড়ুন →</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="article-clickable" data-article="p2-waste-energy" tabindex="0" role="button">
-            <span class="pa-red-badge">${esc(p2Waste.badge || 'বিদ্যুৎ ও পরিবেশ')}</span>
-            <h3 class="hl-large hl-hover">${esc(p2Waste.headline)}</h3>
-            <div class="byline-line"><span>${esc(p2Waste.byline)}</span></div>
-            <div class="lead-2col">
-              <div><p class="body-p first-p">${esc(p2Waste.paragraphs[0])}</p></div>
-              <div>
-                <p class="body-p first-p">${esc(p2Waste.paragraphs[1] || '')}</p>
-                <span class="read-more-chip">সম্পূর্ণ পড়ুন →</span>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <footer class="page-footer">
-          <span>${esc(meta.brand)} • পৃষ্ঠা ২: জাতীয় স্বার্থ • ${esc(d.fullDate)}</span>
-          <div class="page-footer-nav">
-            <button type="button" class="footer-flip-btn" data-jump-page="1">‹ প্রথম পাতা</button>
-            <button type="button" class="footer-flip-btn" data-jump-page="3">পরবর্তী পাতা: আন্তর্জাতিক ›</button>
-          </div>
-        </footer>
-      </section>
-
-      <!-- ==================== PAGE 3: আন্তর্জাতিক ==================== -->
-      <section class="newspaper-page" data-page="3" aria-label="পৃষ্ঠা ৩: আন্তর্জাতিক">
-        <header class="inside-header">
-          <div class="inside-header-left">
-            <span class="page-folio-num">৩</span>
-            <h2 class="page-section-title">আন্তর্জাতিক</h2>
-            <span class="section-sub-pill">বিশ্ব রাজনীতি • ইউরোপ • দক্ষিণ এশিয়া • মধ্যপ্রাচ্য</span>
-          </div>
-          <div class="inside-header-right">
-            <span class="inside-brand-mini">${esc(meta.brand)}</span>
-            <span>${esc(d.fullDate)}</span>
-          </div>
-        </header>
-
-        <div class="broadsheet-row-top">
-          <article class="article-clickable col-rule-right" data-article="p3-russia-ukraine" tabindex="0" role="button">
-            <figure class="hero-figure lead-img">
-              <button type="button" class="photo-zoom-btn" data-zoom-src="${esc(p3Lead.imageBase)}.webp" data-zoom-caption="${esc(p3Lead.caption)}" aria-label="ছবি বড় করে দেখুন">⤢</button>
-              ${renderPicture(p3Lead.imageBase, p3Lead.imageWidth, p3Lead.imageHeight, p3Lead.imageAlt, { sizes: '(max-width: 640px) 96vw, 820px' })}
-              <figcaption class="photo-caption"><span class="caption-drishyo">দৃশ্য</span> ${esc(p3Lead.caption.replace(/^দৃশ্য:\s*/, ''))}</figcaption>
-            </figure>
-            <h2 class="hl-mega hl-hover">${esc(p3Lead.headline)}</h2>
-            <div class="lead-3col">
-              <div>
-                <span class="pa-red-badge">${esc(p3Lead.badge || 'ইউরোপ')}</span>
-                <p class="sub-deck">${esc(p3Lead.deck)}</p>
-                <div class="byline-line"><span>${esc(p3Lead.byline)}</span></div>
-                <p class="body-p first-p">${esc(p3Lead.paragraphs[0])}</p>
-              </div>
-              <div>
-                <div class="pa-highlight-box">
-                  <h4>গুরুত্বপূর্ণ দিক</h4>
-                  <ul class="pa-bullet-list">${(p3Lead.highlights || []).map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
-                </div>
-              </div>
-              <div>
-                <p class="body-p first-p">${esc(p3Lead.paragraphs[1] || '')}</p>
-                <p class="body-p">${esc(p3Lead.paragraphs[2] || '')}</p>
-                <span class="read-more-chip">পূর্ণাঙ্গ প্রতিবেদন পড়ুন →</span>
-              </div>
-            </div>
-          </article>
-
-          <div class="right-col-stack">
-            <aside class="analysis-box article-clickable" data-article="p3-cuba-us" tabindex="0" role="button">
-              <span class="pa-red-badge">${esc(p3Cuba.badge || 'আন্তর্জাতিক বিশ্লেষণ')}</span>
-              <h3 class="hl-large hl-hover">${esc(p3Cuba.headline)}</h3>
-              <div class="byline-line"><span>${esc(p3Cuba.byline)}</span></div>
-              <p class="body-p first-p">${esc(p3Cuba.paragraphs[0])}</p>
-              <p class="body-p">${esc(p3Cuba.paragraphs[1] || '')}</p>
-              <div class="pa-highlight-box" style="margin-top:10px;">
-                <ul class="pa-bullet-list">${(p3Cuba.highlights || []).slice(1).map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
-              </div>
-              <span class="read-more-chip">সম্পূর্ণ বিশ্লেষণ পড়ুন →</span>
-            </aside>
-
-            <aside class="mini-info-box">
-              <h4>বিশ্বজুড়ে একনজরে</h4>
-              <ul class="mini-info-list">
-                ${(ed.p3WorldSnapshot || []).map((it) => `<li><strong>${esc(it.label)}:</strong> ${esc(it.text)}</li>`).join('')}
-              </ul>
-            </aside>
-          </div>
-        </div>
-
-        <div class="broadsheet-row-bottom">
-          <article class="article-clickable col-rule-right" data-article="p3-kashmir-snow" tabindex="0" role="button">
-            <span class="pa-blue-badge">${esc(p3Snow.badge || 'দক্ষিণ এশিয়া')}</span>
-            <h3 class="hl-large hl-hover">${esc(p3Snow.headline)}</h3>
-            <div class="lead-2col" style="align-items:start;">
-              <figure class="hero-figure mid-img">
-                <button type="button" class="photo-zoom-btn" data-zoom-src="${esc(p3Snow.imageBase)}.webp" data-zoom-caption="${esc(p3Snow.caption)}" aria-label="ছবি বড় করে দেখুন">⤢</button>
-                ${renderPicture(p3Snow.imageBase, p3Snow.imageWidth, p3Snow.imageHeight, p3Snow.imageAlt, { sizes: '(max-width: 640px) 94vw, 300px' })}
-                <figcaption class="photo-caption">${esc(p3Snow.caption.replace(/^দৃশ্য:\s*/, ''))}</figcaption>
-              </figure>
-              <div>
-                <div class="byline-line"><span>${esc(p3Snow.byline)}</span></div>
-                <p class="body-p first-p">${esc(p3Snow.paragraphs[0])}</p>
-                <p class="body-p">${esc(p3Snow.paragraphs[1] || '')}</p>
-                <span class="read-more-chip">বিস্তারিত পড়ুন →</span>
-              </div>
-            </div>
-          </article>
-
-          <div>
-            <article class="article-clickable" data-article="p3-us-auto-ban" tabindex="0" role="button">
-              <span class="pa-red-badge">${esc(p3Trade.badge || 'বাণিজ্য নীতি')}</span>
-              <h3 class="hl-medium hl-hover">${esc(p3Trade.headline)}</h3>
-              <div class="byline-line">${sourceTag(p3Trade)}</div>
-              <p class="body-p first-p">${esc(p3Trade.paragraphs[0])}</p>
-              <span class="read-more-chip">সম্পূর্ণ পড়ুন →</span>
             </article>
-            <hr class="section-divider" />
-            <article class="article-clickable" data-article="p3-newyear-2027" tabindex="0" role="button">
-              <span class="pa-blue-badge">${esc(p3Ny.badge || 'নববর্ষ ২০২৭')}</span>
-              <h3 class="hl-medium hl-hover">${esc(p3Ny.headline)}</h3>
-              <div class="byline-line">${sourceTag(p3Ny)}</div>
-              <p class="body-p first-p">${esc(p3Ny.paragraphs[0])}</p>
-              <span class="read-more-chip">সম্পূর্ণ পড়ুন →</span>
+
+            <div class="right-col-stack">
+              <aside class="analysis-box article-clickable" data-article="p3-cuba-us" tabindex="0" role="button">
+                <span class="pa-red-badge">${esc(p3Cuba.badge || 'Global Analysis')}</span>
+                <h3 class="hl-large hl-hover">${esc(p3Cuba.headline)}</h3>
+                <div class="byline-line">${sourceTag(p3Cuba)}</div>
+                <p class="body-p first-p">${esc(p3Cuba.paragraphs[0])}</p>
+                <p class="body-p">${esc(p3Cuba.paragraphs[1] || '')}</p>
+                <div class="pa-highlight-box" style="margin-top:10px;">
+                  <ul class="pa-bullet-list">${(p3Cuba.highlights || []).slice(1).map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
+                </div>
+                <span class="read-more-chip">সম্পূর্ণ বিশ্লেষণ পড়ুন →</span>
+              </aside>
+
+              <aside class="mini-info-box">
+                <h4>World Snapshot</h4>
+                <ul class="mini-info-list">
+                  ${(ed.p3WorldSnapshot || []).map((it) => `<li><strong>${esc(it.label)}:</strong> ${esc(it.text)}</li>`).join('')}
+                </ul>
+              </aside>
+            </div>
+          </div>
+
+          <div class="broadsheet-row-bottom">
+            <article class="article-clickable col-rule-right" data-article="p3-kashmir-snow" tabindex="0" role="button">
+              <span class="pa-blue-badge">${esc(p3Snow.badge || 'South Asia')}</span>
+              <h3 class="hl-large hl-hover">${esc(p3Snow.headline)}</h3>
+              <div class="lead-2col" style="align-items:start;">
+                <figure class="hero-figure mid-img">
+                  <button type="button" class="photo-zoom-btn" data-zoom-src="${esc(p3Snow.imageBase)}.webp" data-zoom-caption="${esc(p3Snow.caption)}" aria-label="ছবি বড় করে দেখুন">⤢</button>
+                  ${renderPicture(p3Snow.imageBase, p3Snow.imageWidth, p3Snow.imageHeight, p3Snow.imageAlt, { sizes: '(max-width: 640px) 94vw, 300px' })}
+                  <figcaption class="photo-caption">${esc(p3Snow.caption.replace(/^দৃশ্য:\s*/, ''))}</figcaption>
+                </figure>
+                <div>
+                  <div class="byline-line">${sourceTag(p3Snow)}</div>
+                  <p class="body-p first-p">${esc(p3Snow.paragraphs[0])}</p>
+                  <p class="body-p">${esc(p3Snow.paragraphs[1] || '')}</p>
+                  <span class="read-more-chip">বিস্তারিত পড়ুন →</span>
+                </div>
+              </div>
             </article>
-          </div>
-        </div>
 
-        <footer class="page-footer">
-          <span>${esc(meta.brand)} • পৃষ্ঠা ৩: আন্তর্জাতিক • ${esc(d.fullDate)}</span>
-          <div class="page-footer-nav">
-            <button type="button" class="footer-flip-btn" data-jump-page="2">‹ জাতীয় স্বার্থ</button>
-            <button type="button" class="footer-flip-btn" data-jump-page="4">পরবর্তী পাতা: সিএসই ও প্রযুক্তি ›</button>
+            <div>
+              <article class="article-clickable" data-article="p3-us-auto-ban" tabindex="0" role="button">
+                <span class="pa-red-badge">${esc(p3Trade.badge || 'Trade Policy')}</span>
+                <h3 class="hl-medium hl-hover">${esc(p3Trade.headline)}</h3>
+                <div class="byline-line">${sourceTag(p3Trade)}</div>
+                <p class="body-p first-p">${esc(p3Trade.paragraphs[0])}</p>
+                <span class="read-more-chip">সম্পূর্ণ পড়ুন →</span>
+              </article>
+              <hr class="section-divider" />
+              <article class="article-clickable" data-article="p3-newyear-2027" tabindex="0" role="button">
+                <span class="pa-blue-badge">${esc(p3Ny.badge || 'New Year 2027')}</span>
+                <h3 class="hl-medium hl-hover">${esc(p3Ny.headline)}</h3>
+                <div class="byline-line">${sourceTag(p3Ny)}</div>
+                <p class="body-p first-p">${esc(p3Ny.paragraphs[0])}</p>
+                <span class="read-more-chip">সম্পূর্ণ পড়ুন →</span>
+              </article>
+            </div>
           </div>
-        </footer>
-      </section>
 
-      <!-- ==================== PAGE 4: সিএসই ও প্রযুক্তি ==================== -->
+          <footer class="page-footer">
+            <span>${esc(meta.brand)} • পৃষ্ঠা ৩: আন্তর্জাতিক • ${esc(d.fullDate)}</span>
+            <div class="page-footer-nav">
+              <button type="button" class="footer-flip-btn" data-jump-page="2">‹ জাতীয় স্বার্থ</button>
+              <button type="button" class="footer-flip-btn" data-jump-page="4">পরবর্তী পাতা: সিএসই ও প্রযুক্তি ›</button>
+            </div>
+          </footer>
+        </section>
+      `;
+    }
+
+    const p4Lead = a['p4-agentic-quantum'];
+    const p4Bd = a['p4-bd-cse-career'];
+    const p4Cyber = a['p4-cyber-hardware'];
+    const p1Spec = a['p1-special-cse'];
+    return `
       <section class="newspaper-page" data-page="4" aria-label="পৃষ্ঠা ৪: সিএসই ও প্রযুক্তি">
         <header class="inside-header">
           <div class="inside-header-left">
             <span class="page-folio-num">৪</span>
             <h2 class="page-section-title">সিএসই ও প্রযুক্তি</h2>
-            <span class="section-sub-pill">এজেন্টিক এআই • সফটওয়্যার খাত • সেমিকন্ডাক্টর • ক্যারিয়ার</span>
+            <span class="section-sub-pill">Agentic AI • BD Software • Semiconductors • Career</span>
           </div>
           <div class="inside-header-right">
             <span class="inside-brand-mini">${esc(meta.brand)}</span>
@@ -774,20 +760,20 @@
             <h2 class="hl-mega hl-hover">${esc(p4Lead.headline)}</h2>
             <div class="lead-3col">
               <div>
-                <span class="pa-red-badge">${esc(p4Lead.badge || 'এআই ও হার্ডওয়্যার')}</span>
+                <span class="pa-red-badge">${esc(p4Lead.badge || 'AI & Hardware')}</span>
                 <p class="sub-deck">${esc(p4Lead.deck)}</p>
-                <div class="byline-line"><span>${esc(p4Lead.byline)}</span></div>
+                <div class="byline-line">${sourceTag(p4Lead)}</div>
                 <p class="body-p first-p">${esc(p4Lead.paragraphs[0])}</p>
               </div>
               <div>
                 <div class="pa-highlight-box">
-                  <h4>প্রযুক্তি হাইলাইটস</h4>
+                  <h4>Tech Highlights</h4>
                   <ul class="pa-bullet-list">${(p4Lead.highlights || []).map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
                 </div>
               </div>
               <div>
-                <p class="body-p first-p">${esc(p4Lead.paragraphs[2] || '')}</p>
-                <p class="body-p">${esc(p4Lead.paragraphs[3] || '')}</p>
+                <p class="body-p first-p">${esc(p4Lead.paragraphs[1] || '')}</p>
+                <p class="body-p">${esc(p4Lead.paragraphs[2] || '')}</p>
                 <span class="read-more-chip">পূর্ণাঙ্গ প্রতিবেদন পড়ুন →</span>
               </div>
             </div>
@@ -796,19 +782,19 @@
           <div class="right-col-stack">
             <aside class="interview-box article-clickable" data-article="p1-special-cse" id="p4-special-cont" tabindex="0" role="button">
               <div class="interview-kicker-box" style="margin-bottom:8px;">
-                <span class="interview-kicker-label">পৃষ্ঠা ১-এর পর • বিশেষ প্রতিবেদন</span>
+                <span class="interview-kicker-label">Continued from Page 1 • Special Report</span>
                 <span class="interview-person-name">${esc(p1Spec.personFull)}</span>
               </div>
               <div class="byline-line">${sourceTag(p1Spec)}</div>
               ${p1Spec.paragraphs.slice(1, 4).map((p) => `<p class="qa-block">${esc(p)}</p>`).join('')}
               <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px;flex-wrap:wrap;gap:6px;">
                 <button type="button" class="continue-link" data-jump-page="1" data-highlight="#p1-special-card">« প্রথম পাতায় ফিরুন</button>
-                <span class="read-more-chip" style="margin:0;">সম্পূর্ণ প্রতিবেদন পড়ুন →</span>
+                <span class="read-more-chip" style="margin:0;">সম্পূর্ণ পড়ুন →</span>
               </div>
             </aside>
 
             <aside class="mini-info-box">
-              <h4>সিএসই ও টেক সূচক ২০২৭</h4>
+              <h4>CSE & Tech Index 2027</h4>
               <ul class="mini-info-list">
                 ${(ed.p4TechSnapshot || []).map((it) => `<li><strong>${esc(it.label)}:</strong> ${esc(it.text)}</li>`).join('')}
               </ul>
@@ -818,7 +804,7 @@
 
         <div class="broadsheet-row-bottom">
           <article class="article-clickable col-rule-right" data-article="p4-bd-cse-career" tabindex="0" role="button">
-            <span class="pa-blue-badge">${esc(p4Bd.badge || 'বাংলাদেশ আইটি ও ক্যারিয়ার')}</span>
+            <span class="pa-blue-badge">${esc(p4Bd.badge || 'BD IT & Career')}</span>
             <h3 class="hl-large hl-hover">${esc(p4Bd.headline)}</h3>
             <div class="lead-2col" style="align-items:start;">
               <figure class="hero-figure mid-img">
@@ -827,9 +813,9 @@
                 <figcaption class="photo-caption">${esc(p4Bd.caption.replace(/^দৃশ্য:\s*/, ''))}</figcaption>
               </figure>
               <div>
-                <div class="byline-line"><span>${esc(p4Bd.byline)}</span></div>
+                <div class="byline-line">${sourceTag(p4Bd)}</div>
                 <p class="body-p first-p">${esc(p4Bd.paragraphs[0])}</p>
-                <p class="body-p">${esc(p4Bd.paragraphs[2] || '')}</p>
+                <p class="body-p">${esc(p4Bd.paragraphs[1] || '')}</p>
                 <span class="read-more-chip">সম্পূর্ণ পড়ুন →</span>
               </div>
             </div>
@@ -837,11 +823,11 @@
 
           <div>
             <article class="article-clickable" data-article="p4-cyber-hardware" tabindex="0" role="button">
-              <span class="pa-red-badge">${esc(p4Cyber.badge || 'সাইবার নিরাপত্তা ও হার্ডওয়্যার')}</span>
+              <span class="pa-red-badge">${esc(p4Cyber.badge || 'Cyber & Hardware')}</span>
               <h3 class="hl-large hl-hover">${esc(p4Cyber.headline)}</h3>
-              <div class="byline-line"><span>${esc(p4Cyber.byline)}</span></div>
+              <div class="byline-line">${sourceTag(p4Cyber)}</div>
               <p class="body-p first-p">${esc(p4Cyber.paragraphs[0])}</p>
-              <p class="body-p">${esc(p4Cyber.paragraphs[2] || '')}</p>
+              <p class="body-p">${esc(p4Cyber.paragraphs[1] || '')}</p>
               <span class="read-more-chip">বিস্তারিত পড়ুন →</span>
             </article>
             <div class="cse-tips-box">
@@ -862,9 +848,45 @@
         </footer>
       </section>
     `;
+  }
 
-    wireImagesInStage();
-    renderMostReadBox();
+  function ensurePageRendered(pageNum) {
+    const p = Math.max(1, Math.min(TOTAL_PAGES, Number(pageNum) || 1));
+    if (renderedPages.has(p) || !editionData) return pageNodeCache[p];
+    const tpl = document.createElement('template');
+    tpl.innerHTML = buildPageMarkup(p, editionData).trim();
+    const node = tpl.content.firstElementChild;
+    stage.appendChild(node);
+    renderedPages.add(p);
+    pageNodeCache[p] = node;
+    wireImagesInNode(node);
+    if (p === 1) renderMostReadBox();
+    return node;
+  }
+
+  function renderEdition(ed) {
+    if (!ed || !ed.articles) return;
+    editionData = ed;
+    articlesMap = ed.articles;
+    articleIds = Object.keys(articlesMap);
+    activeEditionDate = ed.meta.date;
+    window.ROBIREKHA_ARTICLES = articlesMap;
+
+    const d = formatEditionDates(ed.meta.date);
+    const isArchive = editionsCatalog.latest && activeEditionDate !== editionsCatalog.latest;
+    if (archiveNoticeBar) {
+      archiveNoticeBar.hidden = !isArchive;
+      if (isArchive && archiveNoticeText) {
+        archiveNoticeText.textContent = `Archive Edition: ${d.fullDate} (${ed.meta.issueLabel})`;
+      }
+    }
+
+    renderedPages.clear();
+    pageNodeCache = {};
+    stage.setAttribute('aria-busy', 'false');
+    stage.innerHTML = '';
+
+    ensurePageRendered(currentPage);
     goToPage(currentPage, { skipHash: true, instant: true, skipScroll: true });
   }
 
@@ -1186,10 +1208,13 @@
     const changed = target !== currentPage;
     currentPage = target;
 
-    const pages = Array.from(stage.querySelectorAll('.newspaper-page'));
-    pages.forEach((p) => {
+    ensurePageRendered(currentPage);
+
+    Object.keys(pageNodeCache).forEach((k) => {
+      const p = pageNodeCache[k];
+      if (!p) return;
       p.classList.remove('active', 'anim-next', 'anim-prev');
-      if (Number(p.dataset.page) === currentPage) {
+      if (Number(k) === currentPage) {
         p.classList.add('active');
         if (changed && !opts.instant) {
           void p.offsetWidth;
@@ -1228,11 +1253,16 @@
   /* =========================================================
      Reader Modal (Progress, Reactions, Per-Article OG Share)
      ========================================================= */
+  let progRaf = 0;
   function updateReadingProgress() {
-    if (!modalBody || !progressFill) return;
-    const maxScroll = modalBody.scrollHeight - modalBody.clientHeight;
-    const pct = maxScroll > 0 ? Math.min(100, Math.round((modalBody.scrollTop / maxScroll) * 100)) : 100;
-    progressFill.style.width = pct + '%';
+    if (progRaf) return;
+    progRaf = requestAnimationFrame(() => {
+      progRaf = 0;
+      if (!modalBody || !progressFill) return;
+      const maxScroll = modalBody.scrollHeight - modalBody.clientHeight;
+      const pct = maxScroll > 0 ? Math.min(100, Math.round((modalBody.scrollTop / maxScroll) * 100)) : 100;
+      progressFill.style.width = pct + '%';
+    });
   }
   if (modalBody) modalBody.addEventListener('scroll', updateReadingProgress, { passive: true });
 
@@ -1554,10 +1584,20 @@
     modalSheet.addEventListener('touchend', endDrag, { passive: true });
   }
 
+  let scrollRaf = 0;
   window.addEventListener('scroll', () => {
-    if (backToTopBtn) backToTopBtn.classList.toggle('visible', window.scrollY > 380);
+    if (scrollRaf) return;
+    scrollRaf = requestAnimationFrame(() => {
+      scrollRaf = 0;
+      if (backToTopBtn) backToTopBtn.classList.toggle('visible', window.scrollY > 380);
+    });
   }, { passive: true });
   if (backToTopBtn) backToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // Ensure all 4 pages mount if the user prints from browser
+  window.addEventListener('beforeprint', () => {
+    [1, 2, 3, 4].forEach(ensurePageRendered);
+  });
 
   window.addEventListener('hashchange', syncFromHash);
 
@@ -1567,7 +1607,8 @@
   }
 
   /* =========================================================
-     Bootstrap Edition (Instant Bundle + Fresh JSON Hydration)
+     Instant Boot from Bundled Edition + Idle Background Check
+     (Zero competing boot-time fetch() calls!)
      ========================================================= */
   applyTheme(false);
   applyFontSize();
@@ -1575,23 +1616,23 @@
     renderEdition(editionData);
     updateSavedUI();
   }
+  if (window.location.hash) syncFromHash();
+  else goToPage(1, { replaceHash: true, instant: true, skipScroll: true });
 
-  // Refresh latest edition & archive catalog from JSON over HTTP/HTTPS
+  // Defer background freshness check until browser is idle
   if (window.location.protocol.startsWith('http')) {
-    Promise.all([
-      fetch('data/editions.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
-      fetch('data/latest.json').then((r) => (r.ok ? r.json() : null)).catch(() => null)
-    ]).then(([edList, latestJson]) => {
-      if (edList) editionsCatalog = edList;
-      if (latestJson && (!editionData || latestJson.meta.updatedAt !== editionData.meta.updatedAt)) {
-        renderEdition(latestJson);
-      }
-      updateSavedUI();
-      if (window.location.hash) syncFromHash();
-      else goToPage(1, { replaceHash: true, instant: true, skipScroll: true });
+    const scheduleIdle = window.requestIdleCallback || ((fn) => setTimeout(fn, 2500));
+    scheduleIdle(() => {
+      Promise.all([
+        fetch('data/editions.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+        fetch('data/latest.json').then((r) => (r.ok ? r.json() : null)).catch(() => null)
+      ]).then(([edList, latestJson]) => {
+        if (edList) editionsCatalog = edList;
+        if (latestJson && (!editionData || latestJson.meta.updatedAt !== editionData.meta.updatedAt)) {
+          renderEdition(latestJson);
+          updateSavedUI();
+        }
+      });
     });
-  } else {
-    if (window.location.hash) syncFromHash();
-    else goToPage(1, { replaceHash: true, instant: true, skipScroll: true });
   }
 })();

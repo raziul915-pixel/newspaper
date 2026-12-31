@@ -33,7 +33,7 @@ jobs:
         run: |
           git config user.name "robirekha-bot"
           git config user.email "robirekha-bot@users.noreply.github.com"
-          git add data/ articles/ articles.js sitemap.xml robots.txt
+          git add data/ articles/ articles.js articles.min.js styles.min.css app.min.js sitemap.xml robots.txt
           if git diff --cached --quiet; then
             echo "No new changes to commit."
           else

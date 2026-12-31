@@ -1,52 +1,27 @@
 /* =========================================================
-   রবিরেখা (Robirekha) — Offline-Ready Service Worker (PWA v7)
+   রবিরেখা (Robirekha) — Ultra-Fast Offline Service Worker (v10)
+   Precaches ONLY the lean critical shell (~440 KB); caches inside
+   page images & archived editions dynamically on-demand.
    ========================================================= */
 
-const CACHE_NAME = 'robirekha-v9';
+const CACHE_NAME = 'robirekha-v10';
 
 const CORE_ASSETS = [
   './',
   './index.html',
-  './fonts/fonts.css?v=9',
+  './fonts/fonts.css?v=10',
+  './fonts/noto-serif-bengali-var-bengali.woff2',
+  './fonts/noto-serif-bengali-var-latin.woff2',
   './fonts/hind-siliguri-500-bengali.woff2',
   './fonts/hind-siliguri-500-latin.woff2',
   './fonts/hind-siliguri-700-bengali.woff2',
   './fonts/hind-siliguri-700-latin.woff2',
-  './fonts/noto-serif-bengali-400-bengali.woff2',
-  './fonts/noto-serif-bengali-400-latin.woff2',
-  './fonts/noto-serif-bengali-700-bengali.woff2',
-  './fonts/noto-serif-bengali-700-latin.woff2',
-  './fonts/noto-serif-bengali-900-bengali.woff2',
-  './fonts/noto-serif-bengali-900-latin.woff2',
-  './styles.css?v=9',
-  './articles.js?v=9',
-  './app.js?v=9',
-  './data/latest.json',
-  './data/editions.json',
+  './styles.min.css?v=10',
+  './articles.min.js?v=10',
+  './app.min.js?v=10',
   './manifest.json',
   './icons/favicon.svg',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
-  './images/p1_hero.webp',
-  './images/p1_hero-sm.webp',
-  './images/p1_promo_left.webp',
-  './images/p1_promo_left-sm.webp',
-  './images/p1_promo_right.webp',
-  './images/p1_promo_right-sm.webp',
-  './images/p1_interview.webp',
-  './images/p1_interview-sm.webp',
-  './images/p2_national_lead.webp',
-  './images/p2_national_lead-sm.webp',
-  './images/p2_national_energy.webp',
-  './images/p2_national_energy-sm.webp',
-  './images/p3_intl_lead.webp',
-  './images/p3_intl_lead-sm.webp',
-  './images/p3_intl_winter.webp',
-  './images/p3_intl_winter-sm.webp',
-  './images/p4_cse_ai.webp',
-  './images/p4_cse_ai-sm.webp',
-  './images/p4_cse_bd.webp',
-  './images/p4_cse_bd-sm.webp'
+  './images/p1_hero-sm.webp'
 ];
 
 self.addEventListener('install', (event) => {
@@ -70,8 +45,8 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  const isStaticAsset = /\.(webp|jpg|jpeg|png|svg|woff2)$/i.test(url.pathname);
-  if (isStaticAsset) {
+  const isImmutable = /\.(webp|jpg|jpeg|png|svg|woff2)$/i.test(url.pathname);
+  if (isImmutable) {
     event.respondWith(
       caches.match(req).then((cached) =>
         cached || fetch(req).then((res) => {

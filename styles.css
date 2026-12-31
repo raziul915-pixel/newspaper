@@ -89,8 +89,6 @@ body {
   margin: 0;
   padding: 0;
   background: var(--pa-desk);
-  background-image: radial-gradient(rgba(128, 128, 128, 0.07) 1px, transparent 0);
-  background-size: 20px 20px;
   color: var(--pa-body);
   font-family: var(--font-serif);
   -webkit-font-smoothing: antialiased;
@@ -700,12 +698,16 @@ button {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 360px;
 }
 
 .right-col-stack {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 620px;
 }
 
 .mini-info-box {
@@ -2236,19 +2238,22 @@ html[data-theme="dark"] .modal-source-link {
   }
 
   .toolbar-inner {
-    padding: 6px 10px;
+    padding: 6px 8px;
+    gap: 6px;
     flex-wrap: nowrap;
   }
-  .toolbar-brand { font-size: 16px; }
+  .toolbar-brand { font-size: 14.5px; gap: 6px; }
   .toolbar-brand .epaper-pill { display: none; }
   .desktop-only-btn { display: none !important; }
   .desktop-page-tabs { display: none !important; }
   .epaper-mode-btn { display: inline-flex; }
+  .toolbar-actions { gap: 4px; }
   .tool-icon-btn {
-    min-height: 40px;
-    min-width: 40px;
-    padding: 6px 10px;
-    font-size: 13px;
+    min-height: 38px;
+    min-width: 36px;
+    padding: 5px 7px;
+    font-size: 12px;
+    gap: 4px;
   }
 
   /* Independent Fixed Bottom Thumb-Zone 4-Page Navigation Bar */
