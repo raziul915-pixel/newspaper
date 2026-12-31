@@ -2402,19 +2402,38 @@ html[data-theme="dark"] .modal-source-link {
   .page-tabs::-webkit-scrollbar { display: none; }
   .newspaper-page { padding: 18px 18px 22px; }
   .masthead-grid {
-    grid-template-columns: 1fr;
+    position: relative;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 10px;
     text-align: center;
-    gap: 8px;
     min-height: auto;
   }
-  .weather-pill-wrap { order: 0; align-items: flex-start; width: 100%; }
-  .masthead-center { order: 1; }
-  .masthead-date-block { order: 2; text-align: center; }
-  .weather-popover {
+  .masthead-center {
+    grid-column: 1 / -1;
+    order: 1;
+  }
+  .weather-pill-wrap {
+    grid-column: 1;
+    order: 2;
     position: static;
+    align-items: flex-start;
+    width: auto;
+  }
+  .masthead-date-block {
+    grid-column: 2;
+    order: 3;
+    text-align: right;
+  }
+  .weather-popover {
+    position: absolute;
+    top: calc(100% + 2px);
+    left: 0;
+    right: 0;
     width: 100%;
-    max-width: 346px;
-    margin-top: 8px;
+    max-width: 350px;
+    margin-top: 0;
   }
 
   /* Clean, unmistakable compact index list on Tablets & Phones (no confusing disconnected photos!) */
@@ -2703,10 +2722,29 @@ html[data-theme="dark"] .modal-source-link {
     grid-template-columns: 235px 1fr 235px;
     text-align: left;
   }
-  body.epaper-print-mode .weather-pill-wrap { order: 0; align-items: flex-start; }
-  body.epaper-print-mode .weather-popover { position: absolute; width: 312px; margin-top: 0; }
-  body.epaper-print-mode .masthead-center { order: 0; }
-  body.epaper-print-mode .masthead-date-block { order: 0; text-align: right; }
+  body.epaper-print-mode .weather-pill-wrap {
+    grid-column: auto;
+    order: 0;
+    position: relative;
+    align-items: flex-start;
+  }
+  body.epaper-print-mode .weather-popover {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: auto;
+    width: 312px;
+    margin-top: 0;
+  }
+  body.epaper-print-mode .masthead-center {
+    grid-column: auto;
+    order: 0;
+  }
+  body.epaper-print-mode .masthead-date-block {
+    grid-column: auto;
+    order: 0;
+    text-align: right;
+  }
   body.epaper-print-mode .masthead-title { font-size: 72px; }
   body.epaper-print-mode .masthead-title-row { flex-direction: column; }
   body.epaper-print-mode .edition-tag { position: static; order: 2; margin-top: 4px; }
