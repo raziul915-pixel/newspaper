@@ -24,7 +24,7 @@ def resolve_site_url() -> str:
         cname = cname_path.read_text(encoding="utf-8").strip().splitlines()[0].strip()
         if cname:
             return f"https://{cname.rstrip('/')}"
-    return "https://raziul915-pixel.github.io/newspaper"
+    return "https://robirekha.pages.dev"
 
 
 SITE_URL = resolve_site_url()

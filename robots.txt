@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://raziul915-pixel.github.io/newspaper/sitemap.xml
+Sitemap: https://robirekha.pages.dev/sitemap.xml
