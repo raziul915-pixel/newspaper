@@ -25,6 +25,13 @@
   --pa-analysis-border: #e3d6be;
   --pa-modal-bar: #f5f8fb;
   --pa-hover-tint: rgba(0, 149, 218, 0.05);
+  --w-temp-line: #d97706;
+  --w-temp-fill: rgba(217, 119, 6, 0.16);
+  --w-precip-line: #0284c7;
+  --w-precip-fill: rgba(2, 132, 199, 0.15);
+  --w-wind-line: #0d9488;
+  --w-wind-fill: rgba(13, 148, 136, 0.15);
+  --w-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
   --font-serif: 'Noto Serif Bengali', 'SolaimanLipi', 'Kalpurush', Georgia, serif;
   --font-sans: 'Hind Siliguri', 'Noto Sans Bengali', system-ui, sans-serif;
   --reader-font-size: 19px;
@@ -49,6 +56,13 @@ html[data-theme="sepia"] {
   --pa-analysis-border: #d4be98;
   --pa-modal-bar: #f0e6d4;
   --pa-hover-tint: rgba(180, 120, 40, 0.08);
+  --w-temp-line: #c26d14;
+  --w-temp-fill: rgba(194, 109, 20, 0.17);
+  --w-precip-line: #0369a1;
+  --w-precip-fill: rgba(3, 105, 161, 0.15);
+  --w-wind-line: #0f766e;
+  --w-wind-fill: rgba(15, 118, 110, 0.15);
+  --w-shadow: 0 12px 32px rgba(45, 30, 12, 0.18);
 }
 
 /* Dark Night Theme (রাত) */
@@ -74,6 +88,13 @@ html[data-theme="dark"] {
   --pa-analysis-border: #4a3d28;
   --pa-modal-bar: #1b232c;
   --pa-hover-tint: rgba(34, 168, 232, 0.09);
+  --w-temp-line: #f4c430;
+  --w-temp-fill: rgba(244, 196, 48, 0.22);
+  --w-precip-line: #4aa8ff;
+  --w-precip-fill: rgba(74, 168, 255, 0.22);
+  --w-wind-line: #38d9a9;
+  --w-wind-fill: rgba(56, 217, 169, 0.2);
+  --w-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
 }
 
 *, *::before, *::after {
@@ -476,13 +497,14 @@ button {
   left: 0;
   width: 312px;
   z-index: 80;
-  background: #1c2026;
-  color: #e8eaed;
-  border: 1px solid #353c47;
+  background: var(--pa-paper);
+  color: var(--pa-ink);
+  border: 1px solid var(--pa-rule);
   border-radius: 12px;
   padding: 11px 13px 9px;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.36);
+  box-shadow: var(--w-shadow);
   text-align: left;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .weather-popover.open {
@@ -499,9 +521,9 @@ button {
 
 .weather-pop-close {
   appearance: none;
-  border: 1px solid #353c47;
-  background: rgba(255, 255, 255, 0.06);
-  color: #cbd5e1;
+  border: 1px solid var(--pa-rule);
+  background: var(--pa-card-bg);
+  color: var(--pa-muted);
   width: 22px;
   height: 22px;
   border-radius: 50%;
@@ -511,11 +533,13 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .weather-pop-close:hover {
-  background: rgba(255, 255, 255, 0.16);
-  color: #ffffff;
+  background: var(--pa-highlight-bg);
+  border-color: var(--pa-blue);
+  color: var(--pa-ink);
 }
 
 .weather-top-row {
@@ -523,6 +547,7 @@ button {
   align-items: flex-start;
   justify-content: space-between;
   gap: 8px;
+  flex-wrap: wrap;
 }
 
 .weather-main-left {
@@ -547,7 +572,7 @@ button {
 .weather-temp-val {
   font-size: 30px;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--pa-ink);
   letter-spacing: -0.6px;
 }
 
@@ -557,14 +582,14 @@ button {
   gap: 3px;
   margin-top: 2px;
   font-size: 11px;
-  color: #9aa0a6;
+  color: var(--pa-muted);
 }
 
 .weather-unit-btn {
   appearance: none;
   border: none;
   background: transparent;
-  color: #9aa0a6;
+  color: var(--pa-muted);
   font-family: var(--font-sans);
   font-size: 11.5px;
   font-weight: 600;
@@ -573,8 +598,8 @@ button {
 }
 
 .weather-unit-btn.active {
-  color: #ffffff;
-  font-weight: 700;
+  color: var(--pa-ink);
+  font-weight: 800;
 }
 
 .weather-meta-right {
@@ -585,21 +610,21 @@ button {
 .weather-city-title {
   font-size: 13px;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--pa-ink);
 }
 
 .weather-sub-line {
   font-size: 10.5px;
-  color: #9aa0a6;
+  color: var(--pa-muted);
 }
 
 .weather-stats-row {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 6px 10px;
   margin: 5px 0 6px;
   font-size: 10.5px;
-  color: #b4bcc4;
+  color: var(--pa-body);
   flex-wrap: wrap;
 }
 
@@ -607,8 +632,9 @@ button {
   display: flex;
   align-items: center;
   gap: 10px;
-  border-bottom: 1px solid #2e343d;
+  border-bottom: 1px solid var(--pa-rule);
   margin-bottom: 6px;
+  flex-wrap: wrap;
 }
 
 .weather-tab-btn {
@@ -616,7 +642,7 @@ button {
   border: none;
   border-bottom: 2px solid transparent;
   background: transparent;
-  color: #9aa0a6;
+  color: var(--pa-muted);
   font-family: var(--font-sans);
   font-size: 11px;
   font-weight: 600;
@@ -626,20 +652,21 @@ button {
 }
 
 .weather-tab-btn:hover {
-  color: #e8eaed;
+  color: var(--pa-ink);
 }
 
 .weather-tab-btn.active {
-  color: #ffffff;
-  border-bottom-color: #f4c430;
+  color: var(--pa-ink);
+  font-weight: 700;
+  border-bottom-color: var(--w-temp-line);
 }
 
 .weather-tab-btn.active[data-wtab="precip"] {
-  border-bottom-color: #4aa8ff;
+  border-bottom-color: var(--w-precip-line);
 }
 
 .weather-tab-btn.active[data-wtab="wind"] {
-  border-bottom-color: #38d9a9;
+  border-bottom-color: var(--w-wind-line);
 }
 
 .weather-chart-svg {
@@ -649,12 +676,42 @@ button {
   overflow: visible;
 }
 
+.weather-chart-svg .weather-curve-line {
+  stroke: var(--w-temp-line);
+}
+
+.weather-chart-svg .weather-curve-area {
+  fill: var(--w-temp-fill);
+}
+
+.weather-chart-svg[data-metric="precip"] .weather-curve-line {
+  stroke: var(--w-precip-line);
+}
+
+.weather-chart-svg[data-metric="precip"] .weather-curve-area {
+  fill: var(--w-precip-fill);
+}
+
+.weather-chart-svg[data-metric="wind"] .weather-curve-line {
+  stroke: var(--w-wind-line);
+}
+
+.weather-chart-svg[data-metric="wind"] .weather-curve-area {
+  fill: var(--w-wind-fill);
+}
+
+.weather-chart-label {
+  fill: var(--pa-ink);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
 .weather-timeline-labels {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   text-align: center;
   font-size: 10px;
-  color: #9aa0a6;
+  color: var(--pa-muted);
   margin-top: 2px;
 }
 
@@ -931,7 +988,8 @@ button {
   color: var(--pa-muted);
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 4px 10px;
+  flex-wrap: wrap;
 }
 
 .inside-brand-mini {
@@ -1102,6 +1160,8 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 4px 10px;
+  flex-wrap: wrap;
 }
 
 .body-p {
@@ -1429,6 +1489,8 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 6px 10px;
+  flex-wrap: wrap;
   border-bottom: 1px solid var(--pa-card-border);
   padding-bottom: 5px;
 }
@@ -1709,6 +1771,8 @@ img.fade-img.img-loaded {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 6px 10px;
+  flex-wrap: wrap;
 }
 
 .most-read-list {
@@ -2165,6 +2229,7 @@ html[data-theme="dark"] .modal-source-link {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 10px;
   margin-top: 22px;
   padding-top: 14px;
@@ -2220,6 +2285,7 @@ html[data-theme="dark"] .modal-source-link {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
   padding: 12px 16px;
   background: var(--pa-modal-bar);
   border-bottom: 1px solid var(--pa-rule);
@@ -2443,6 +2509,8 @@ html[data-theme="dark"] .modal-source-link {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
     font-family: var(--font-sans);
     font-size: 12px;
     font-weight: 700;
@@ -2686,9 +2754,10 @@ html[data-theme="dark"] .modal-source-link {
     flex-direction: column;
     align-items: stretch;
     text-align: center;
+    gap: 8px;
   }
-  .page-footer-nav { justify-content: center; }
-  .footer-flip-btn { flex: 1; min-height: 42px; }
+  .page-footer-nav { justify-content: center; flex-wrap: wrap; gap: 8px; }
+  .footer-flip-btn { flex: 1 1 120px; min-height: 42px; }
 
   /* Full-Screen Mobile Reader & Utility Sheets */
   .modal-backdrop {
@@ -2704,9 +2773,12 @@ html[data-theme="dark"] .modal-source-link {
   }
   .modal-drag-handle { display: flex; }
   .archive-notice-bar { margin: 8px 6px 0; font-size: 12.5px; }
-  .reader-modal-bar { padding: 9px 11px; gap: 6px; }
-  .modal-read-time { display: none; }
-  .font-btn, .modal-close-btn { min-width: 38px; height: 38px; }
+  .reader-modal-bar { padding: 9px 11px; gap: 6px; flex-wrap: nowrap; }
+  .modal-read-time,
+  .font-size-indicator { display: none; }
+  .font-size-controls { gap: 4px; flex-shrink: 0; }
+  .font-btn, .modal-close-btn { min-width: 36px; height: 36px; }
+  .modal-story-btn { flex: 1 1 130px; text-align: center; }
   .reader-modal-body { padding: 15px 15px 28px; }
   .modal-headline { font-size: 22.5px; }
   .modal-deck { font-size: 15px; }

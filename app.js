@@ -372,9 +372,6 @@
     const xs = [26, 88, 150, 212, 274];
     const ys = vals.map((v) => Number((44 - ((v - minV) / span) * 22).toFixed(1)));
 
-    const strokeColor = weatherMetric === 'precip' ? '#4aa8ff' : (weatherMetric === 'wind' ? '#38d9a9' : '#f4c430');
-    const fillColor = weatherMetric === 'precip' ? 'rgba(74,168,255,0.22)' : (weatherMetric === 'wind' ? 'rgba(56,217,169,0.20)' : 'rgba(244,196,48,0.22)');
-
     // Smooth cubic curve path across the 5 points (spanning 8 hours!)
     let dLine = `M ${xs[0]} ${ys[0]}`;
     for (let i = 0; i < xs.length - 1; i++) {
@@ -385,7 +382,7 @@
     const unitSuffix = weatherMetric === 'precip' ? '%' : (weatherMetric === 'wind' ? '' : '°');
 
     const labelsSvg = xs.map((x, i) =>
-      `<text x="${x}" y="${(ys[i] - 7).toFixed(1)}" text-anchor="middle" fill="#e8eaed" font-size="10.5" font-weight="700">${vals[i]}${unitSuffix}</text>`
+      `<text class="weather-chart-label" x="${x}" y="${(ys[i] - 7).toFixed(1)}" text-anchor="middle">${vals[i]}${unitSuffix}</text>`
     ).join('');
 
     const slotName = w.slotName || '8h';
@@ -436,9 +433,9 @@
             <button type="button" class="weather-tab-btn ${weatherMetric === 'wind' ? 'active' : ''}" data-wtab="wind">Wind</button>
           </div>
 
-          <svg class="weather-chart-svg" viewBox="0 0 300 58" preserveAspectRatio="none" aria-hidden="true">
-            <path d="${dArea}" fill="${fillColor}" />
-            <path d="${dLine}" fill="none" stroke="${strokeColor}" stroke-width="2.2" stroke-linecap="round" />
+          <svg class="weather-chart-svg" data-metric="${weatherMetric}" viewBox="0 0 300 58" preserveAspectRatio="none" aria-hidden="true">
+            <path class="weather-curve-area" d="${dArea}" />
+            <path class="weather-curve-line" d="${dLine}" fill="none" stroke-width="2.2" stroke-linecap="round" />
             ${labelsSvg}
           </svg>
 
@@ -1611,7 +1608,7 @@
       refreshWeatherWidgetDom();
       return;
     }
-    if (weatherOpen && !e.target.closest('#weather-widget')) {
+    if (weatherOpen && !e.target.closest('#weather-widget, #btn-cycle-theme')) {
       weatherOpen = false;
       refreshWeatherWidgetDom();
     }
