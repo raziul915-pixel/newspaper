@@ -1,9 +1,10 @@
-name: Daily Edition Auto-Update (Robirekha)
+name: Auto-Update News Every 8 Hours (Robirekha)
 
 on:
   schedule:
-    # Runs every day at 06:00 AM Bangladesh Standard Time (00:00 UTC)
-    - cron: '0 0 * * *'
+    # Runs automatically every 8 hours:
+    # 00:00 UTC (6:00 AM BST), 08:00 UTC (2:00 PM BST), 16:00 UTC (10:00 PM BST)
+    - cron: '0 */8 * * *'
   workflow_dispatch:
 
 permissions:
@@ -21,22 +22,23 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Fetch daily RSS news, archive previous edition & rebuild SEO pages
+      - name: Fetch verified RSS news & rebuild edition
         run: python3 scripts/update_daily_news.py
 
-      - name: Validate JSON and generated SEO files
+      - name: Validate JSON and generated SEO/minified bundles
         run: |
           python3 -c "import json; json.load(open('data/latest.json')); json.load(open('data/editions.json')); print('JSON valid')"
-          test -f sitemap.xml && test -f robots.txt && ls articles/*.html | wc -l
+          test -f sitemap.xml && test -f robots.txt && test -f styles.min.css && test -f app.min.js && test -f articles.min.js
+          ls articles/*.html | wc -l
 
-      - name: Commit and push updated daily edition
+      - name: Commit and push updated 8-hour edition
         run: |
           git config user.name "robirekha-bot"
           git config user.email "robirekha-bot@users.noreply.github.com"
-          git add data/ articles/ articles.js articles.min.js styles.min.css app.min.js sitemap.xml robots.txt
+          git add index.html sw.js data/ articles/ articles.js articles.min.js styles.min.css app.min.js sitemap.xml robots.txt
           if git diff --cached --quiet; then
             echo "No new changes to commit."
           else
-            git commit -m "chore(edition): auto-update daily edition $(date -u +%Y-%m-%d)"
+            git commit -m "chore(news): auto 8-hour verified update $(date -u +%Y-%m-%dT%H:%MZ)"
             git push origin main
           fi

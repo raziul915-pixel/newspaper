@@ -191,8 +191,22 @@ def main():
     js_min = "\n".join(out_lines) + "\n"
     (ROOT / "app.min.js").write_text(js_min, encoding="utf-8")
 
+    # Auto-stamp cache-busting token in index.html & sw.js so every 8-hour update refreshes cleanly on phones!
+    updated_at = latest.get("meta", {}).get("updatedAt") or edition_date
+    ver_token = re.sub(r"[^0-9]", "", updated_at)[:12] or "10"
+    idx_path = ROOT / "index.html"
+    idx_txt = idx_path.read_text(encoding="utf-8")
+    idx_txt = re.sub(r"(fonts/fonts\.css|styles\.min\.css|articles\.min\.js|app\.min\.js)\?v=[A-Za-z0-9_-]+", rf"\1?v={ver_token}", idx_txt)
+    idx_path.write_text(idx_txt, encoding="utf-8")
+
+    sw_path = ROOT / "sw.js"
+    sw_txt = sw_path.read_text(encoding="utf-8")
+    sw_txt = re.sub(r"const CACHE_NAME = 'robirekha-[^']+';", f"const CACHE_NAME = 'robirekha-{ver_token}';", sw_txt)
+    sw_txt = re.sub(r"(fonts/fonts\.css|styles\.min\.css|articles\.min\.js|app\.min\.js)\?v=[A-Za-z0-9_-]+", rf"\1?v={ver_token}", sw_txt)
+    sw_path.write_text(sw_txt, encoding="utf-8")
+
     print(
-        f"Built {len(articles)} share pages + minified assets: "
+        f"Built {len(articles)} share pages + minified assets (v={ver_token}): "
         f"styles.min.css={len(css_min)//1024}KB, "
         f"articles.min.js={len(compact_js)//1024}KB, "
         f"app.min.js={len(js_min)//1024}KB"

@@ -386,7 +386,7 @@
 
             <div class="pa-blue-bar">
               <span class="bar-url">${esc(meta.domain)}</span>
-              <span>${esc(meta.issueLabel)}</span>
+              <span>${esc(meta.lastUpdatedLabel ? `${meta.issueLabel} • ${meta.lastUpdatedLabel}` : meta.issueLabel)}</span>
             </div>
           </header>
 
