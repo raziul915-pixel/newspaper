@@ -130,6 +130,68 @@ def apply_item(article: dict, item: dict, date_label: str):
     article["date"] = date_label
 
 
+WMO_CONDITIONS = {
+    0: "Clear sky", 1: "Mostly clear", 2: "Partly cloudy", 3: "Overcast",
+    45: "Foggy", 48: "Dense fog", 51: "Light drizzle", 53: "Drizzle", 55: "Heavy drizzle",
+    61: "Light rain", 63: "Rain", 65: "Heavy rain", 80: "Rain showers", 81: "Showers",
+    82: "Heavy showers", 95: "Thunderstorm",
+}
+
+
+def fetch_dhaka_weather_8h():
+    """Fetch real 8-hour Dhaka forecast from Open-Meteo (NOAA/ECMWF/DWD open meteorological data)."""
+    url = (
+        "https://api.open-meteo.com/v1/forecast"
+        "?latitude=23.8103&longitude=90.4125"
+        "&current=temperature_2m,relative_humidity_2m,precipitation_probability,weather_code,wind_speed_10m,is_day"
+        "&hourly=temperature_2m,precipitation_probability,wind_speed_10m,weather_code"
+        "&timezone=Asia%2FDhaka&forecast_hours=9"
+    )
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "RobirekhaVerifiedBot/3.0"})
+        raw = json.loads(urllib.request.urlopen(req, timeout=14).read().decode("utf-8"))
+        cur = raw.get("current") or {}
+        hr = raw.get("hourly") or {}
+        times = (hr.get("time") or [])[:9]
+        temps = (hr.get("temperature_2m") or [])[:9]
+        precips = (hr.get("precipitation_probability") or [])[:9]
+        winds = (hr.get("wind_speed_10m") or [])[:9]
+        codes = (hr.get("weather_code") or [])[:9]
+        if not times:
+            return None
+
+        points = []
+        for i in range(len(times)):
+            t_str = times[i]
+            hh = int(t_str.split("T")[1].split(":")[0]) if "T" in t_str else i
+            h12 = hh % 12 or 12
+            ampm = "AM" if hh < 12 else "PM"
+            points.append({
+                "time": f"{h12} {ampm}",
+                "tempC": round(float(temps[i])) if i < len(temps) and temps[i] is not None else 20,
+                "precip": int(round(float(precips[i]))) if i < len(precips) and precips[i] is not None else 0,
+                "wind": int(round(float(winds[i]))) if i < len(winds) and winds[i] is not None else 5,
+                "code": int(codes[i]) if i < len(codes) and codes[i] is not None else 1,
+            })
+
+        wcode = int(cur.get("weather_code", 1))
+        return {
+            "city": "Dhaka",
+            "tempC": round(float(cur.get("temperature_2m", points[0]["tempC"]))),
+            "humidity": int(round(float(cur.get("relative_humidity_2m", 75)))),
+            "precip": int(round(float(cur.get("precipitation_probability", points[0]["precip"])))),
+            "wind": int(round(float(cur.get("wind_speed_10m", points[0]["wind"])))),
+            "code": wcode,
+            "isDay": int(cur.get("is_day", 1)),
+            "condition": WMO_CONDITIONS.get(wcode, "Partly cloudy"),
+            "observedAt": cur.get("time", ""),
+            "hourly8h": points,
+        }
+    except Exception as exc:
+        print(f"[warn] Weather fetch skipped: {exc}", file=sys.stderr)
+        return None
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true", help="Verify allowlisted RSS feeds without writing files")
@@ -221,6 +283,10 @@ def main():
             {"label": item["sourceName"], "text": item["title"]}
             for item in cse_items[:3]
         ]
+
+    weather_8h = fetch_dhaka_weather_8h()
+    if weather_8h:
+        latest["weather"] = weather_8h
 
     latest_path.write_text(json.dumps(latest, ensure_ascii=False, indent=2), encoding="utf-8")
 

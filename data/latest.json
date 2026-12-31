@@ -6,8 +6,8 @@
     "date": "2027-01-01",
     "issueNumber": 1,
     "issueLabel": "Vol. 27, Issue 01",
-    "updatedAt": "2027-01-01T02:24:49+06:00",
-    "lastUpdatedLabel": "Night Update • 2:24 AM BST"
+    "updatedAt": "2027-01-01T02:31:25+06:00",
+    "lastUpdatedLabel": "Night Update • 2:31 AM BST"
   },
   "skybox": {
     "leftPhoto": {
@@ -572,5 +572,81 @@
         "অন্যদিকে Bangladesh Monitor-এর report অনুযায়ী, global AI data center-গুলোর massive demand-এর effect সরাসরি পড়েছে ঢাকার IDB Bhaban ও Multiplan Centre-এ। High-performance RAM, NVMe SSD আর GPU-র দাম অনেক বেড়ে যাওয়ায় personal workstation build করতে গিয়ে বিপাকে পড়েছেন CSE students ও local developers।"
       ]
     }
+  },
+  "weather": {
+    "city": "Dhaka",
+    "tempC": 15,
+    "humidity": 82,
+    "precip": 0,
+    "wind": 4,
+    "code": 1,
+    "isDay": 0,
+    "condition": "Mostly clear",
+    "observedAt": "2027-01-01T02:30",
+    "hourly8h": [
+      {
+        "time": "2 AM",
+        "tempC": 15,
+        "precip": 0,
+        "wind": 5,
+        "code": 2
+      },
+      {
+        "time": "3 AM",
+        "tempC": 15,
+        "precip": 0,
+        "wind": 4,
+        "code": 0
+      },
+      {
+        "time": "4 AM",
+        "tempC": 15,
+        "precip": 0,
+        "wind": 4,
+        "code": 1
+      },
+      {
+        "time": "5 AM",
+        "tempC": 14,
+        "precip": 0,
+        "wind": 4,
+        "code": 0
+      },
+      {
+        "time": "6 AM",
+        "tempC": 14,
+        "precip": 0,
+        "wind": 4,
+        "code": 0
+      },
+      {
+        "time": "7 AM",
+        "tempC": 14,
+        "precip": 0,
+        "wind": 6,
+        "code": 1
+      },
+      {
+        "time": "8 AM",
+        "tempC": 15,
+        "precip": 0,
+        "wind": 5,
+        "code": 1
+      },
+      {
+        "time": "9 AM",
+        "tempC": 17,
+        "precip": 0,
+        "wind": 4,
+        "code": 0
+      },
+      {
+        "time": "10 AM",
+        "tempC": 18,
+        "precip": 0,
+        "wind": 4,
+        "code": 1
+      }
+    ]
   }
 }
