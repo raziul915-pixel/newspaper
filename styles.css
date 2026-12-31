@@ -1,5 +1,5 @@
 /* =========================================================
-   প্রভাতী আলো — Prothom Alo-Inspired Bengali Broadsheet CSS
+   রবিরেখা (Robirekha) — Broadsheet CSS (Laptop & Phone Ready)
    ========================================================= */
 
 :root {
@@ -15,12 +15,11 @@
   --pa-body: #222629;
   --pa-muted: #5a636a;
   --pa-rule: #c5ccd2;
-  --pa-rule-dark: #7d868e;
   --pa-paper: #ffffff;
   --pa-desk: #dde2e7;
   --font-serif: 'Noto Serif Bengali', 'SolaimanLipi', 'Kalpurush', Georgia, serif;
   --font-sans: 'Hind Siliguri', 'Noto Sans Bengali', system-ui, sans-serif;
-  --reader-font-size: 18px;
+  --reader-font-size: 19px;
 }
 
 *, *::before, *::after {
@@ -29,6 +28,7 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -41,6 +41,26 @@ body {
   font-family: var(--font-serif);
   -webkit-font-smoothing: antialiased;
   line-height: 1.55;
+  overflow-x: clip;
+}
+
+/* Visually hidden live region for screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Focus visibility for keyboard users */
+:focus-visible {
+  outline: 2px solid var(--pa-blue);
+  outline-offset: 2px;
 }
 
 /* =========================================================
@@ -53,7 +73,7 @@ body {
   background: #141a21;
   color: #f2f5f8;
   border-bottom: 3px solid var(--pa-blue);
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
   font-family: var(--font-sans);
 }
 
@@ -64,8 +84,11 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.toolbar-top-row {
+  display: contents;
 }
 
 .toolbar-brand {
@@ -73,9 +96,10 @@ body {
   align-items: center;
   gap: 9px;
   font-weight: 700;
-  font-size: 16px;
+  font-size: 16.5px;
   letter-spacing: 0.2px;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .brand-sun-dot {
@@ -85,6 +109,7 @@ body {
   background: var(--pa-red);
   box-shadow: 0 0 0 3px rgba(217, 35, 46, 0.28);
   display: inline-block;
+  flex-shrink: 0;
 }
 
 .toolbar-brand .epaper-pill {
@@ -101,7 +126,14 @@ body {
   display: flex;
   align-items: center;
   gap: 6px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.page-tabs::-webkit-scrollbar {
+  display: none;
 }
 
 .page-tab {
@@ -112,13 +144,16 @@ body {
   font-family: var(--font-sans);
   font-size: 13.5px;
   font-weight: 500;
-  padding: 6px 12px;
+  padding: 7px 12px;
   border-radius: 5px;
   cursor: pointer;
-  transition: all 0.18s ease;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-height: 36px;
 }
 
 .page-tab:hover {
@@ -141,7 +176,7 @@ body {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: rgba(0, 0, 0, 0.22);
+  background: rgba(0, 0, 0, 0.24);
   font-size: 12px;
   font-weight: 700;
 }
@@ -149,7 +184,17 @@ body {
 .toolbar-controls {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.mobile-page-counter {
+  display: none;
+  font-size: 13px;
+  font-weight: 700;
+  color: #e2e8f0;
+  min-width: 34px;
+  text-align: center;
 }
 
 .nav-btn {
@@ -161,9 +206,11 @@ body {
   font-size: 13px;
   font-weight: 600;
   padding: 6px 11px;
+  min-height: 36px;
   border-radius: 5px;
   cursor: pointer;
-  transition: all 0.16s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+  white-space: nowrap;
 }
 
 .nav-btn:hover:not(:disabled) {
@@ -196,25 +243,25 @@ body {
 }
 
 /* =========================================================
-   Broadsheet Stage & Page-Turn Transitions
+   Broadsheet Stage & Lightweight GPU Page-Turn Transitions
    ========================================================= */
 .broadsheet-stage {
   max-width: 1250px;
-  margin: 22px auto 48px;
+  margin: 20px auto 44px;
   padding: 0 14px;
-  perspective: 1800px;
+  overflow-x: clip;
 }
 
 .newspaper-page {
   display: none;
   background: var(--pa-paper);
-  padding: 22px 28px 26px;
+  padding: 22px 26px 26px;
   box-shadow:
     0 1px 3px rgba(0, 0, 0, 0.08),
-    0 14px 40px rgba(15, 23, 42, 0.14);
+    0 14px 38px rgba(15, 23, 42, 0.13);
   border: 1px solid #cbd2d9;
   position: relative;
-  transform-origin: center left;
+  contain: layout style;
 }
 
 .newspaper-page.active {
@@ -222,37 +269,47 @@ body {
 }
 
 .newspaper-page.anim-next {
-  animation: pageTurnNext 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: pageTurnNext 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .newspaper-page.anim-prev {
-  animation: pageTurnPrev 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: pageTurnPrev 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes pageTurnNext {
   0% {
     opacity: 0;
-    transform: translateX(28px) rotateY(-4deg);
+    transform: translate3d(22px, 0, 0);
   }
   100% {
     opacity: 1;
-    transform: translateX(0) rotateY(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 
 @keyframes pageTurnPrev {
   0% {
     opacity: 0;
-    transform: translateX(-28px) rotateY(4deg);
+    transform: translate3d(-22px, 0, 0);
   }
   100% {
     opacity: 1;
-    transform: translateX(0) rotateY(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .newspaper-page.anim-next,
+  .newspaper-page.anim-prev,
+  .modal-backdrop.open,
+  .jump-highlighted {
+    animation: none !important;
+  }
+  html { scroll-behavior: auto; }
+}
+
 /* =========================================================
-   Page 1: Prothom Alo Iconic Masthead & Skybox Promo Strip
+   Page 1: Robirekha Iconic Masthead & Skybox Promo Strip
    ========================================================= */
 .p1-header-wrap {
   position: relative;
@@ -265,7 +322,7 @@ body {
   align-items: end;
   gap: 10px;
   padding-bottom: 6px;
-  min-height: 112px;
+  min-height: 110px;
 }
 
 .masthead-left-spacer {
@@ -303,12 +360,11 @@ body {
 .masthead-title {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 74px;
+  font-size: 76px;
   font-weight: 900;
   line-height: 1.02;
   color: #0b0d0e;
   letter-spacing: -1.5px;
-  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.06);
   user-select: none;
 }
 
@@ -320,7 +376,6 @@ body {
   font-size: 11px;
   font-weight: 600;
   color: #5b6670;
-  letter-spacing: 0.2px;
 }
 
 .masthead-date-block {
@@ -369,7 +424,7 @@ body {
 
 .skybox-photo-left {
   position: relative;
-  margin-top: -54px; /* subtle editorial portrait rise beside masthead */
+  margin-top: -54px;
   z-index: 3;
   display: flex;
   align-items: flex-end;
@@ -392,7 +447,8 @@ body {
   position: relative;
   overflow: hidden;
   background: #f5efe6;
-  border-radius: 1px;
+  border: 1px solid #d2d9e0;
+  border-radius: 2px;
   display: flex;
   align-items: stretch;
 }
@@ -412,7 +468,7 @@ body {
   flex-direction: column;
   justify-content: space-between;
   cursor: pointer;
-  transition: background-color 0.18s ease, transform 0.15s ease;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
   border-top: 2px solid transparent;
   min-height: 110px;
 }
@@ -425,7 +481,7 @@ body {
 .skybox-card-title {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 16.5px;
+  font-size: 16px;
   font-weight: 700;
   line-height: 1.32;
   color: #162432;
@@ -462,7 +518,7 @@ body {
   font-family: var(--font-sans);
   font-size: 13px;
   font-weight: 600;
-  padding: 3px 12px;
+  padding: 4px 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -473,6 +529,18 @@ body {
   font-family: 'Segoe UI', system-ui, sans-serif;
   font-weight: 600;
   letter-spacing: 0.3px;
+}
+
+.mobile-swipe-hint {
+  display: none;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--pa-muted);
+  background: #f3f7fa;
+  border-bottom: 1px solid #d9e3ec;
+  padding: 5px 10px;
+  margin-bottom: 12px;
 }
 
 /* =========================================================
@@ -487,12 +555,15 @@ body {
   padding: 8px 0 7px;
   margin-bottom: 16px;
   font-family: var(--font-sans);
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 .inside-header-left {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 .page-folio-num {
@@ -506,6 +577,7 @@ body {
   font-size: 20px;
   font-weight: 800;
   border-radius: 2px;
+  flex-shrink: 0;
 }
 
 .page-section-title {
@@ -514,7 +586,7 @@ body {
   font-size: 28px;
   font-weight: 800;
   color: var(--pa-ink);
-  line-height: 1;
+  line-height: 1.05;
 }
 
 .section-sub-pill {
@@ -533,7 +605,7 @@ body {
   color: var(--pa-muted);
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .inside-brand-mini {
@@ -548,7 +620,7 @@ body {
    ========================================================= */
 .p1-main-grid {
   display: grid;
-  grid-template-columns: 205px 1fr 345px;
+  grid-template-columns: 205px minmax(0, 1fr) 340px;
   gap: 16px;
   align-items: start;
 }
@@ -563,15 +635,20 @@ body {
   padding-left: 16px;
 }
 
-/* Inside pages 6-col flexible grid */
 .broadsheet-row-top {
   display: grid;
-  grid-template-columns: 1fr 330px;
+  grid-template-columns: minmax(0, 1fr) 330px;
   gap: 18px;
   align-items: start;
   padding-bottom: 18px;
   border-bottom: 2px solid var(--pa-ink);
   margin-bottom: 18px;
+}
+
+.broadsheet-row-bottom {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
 }
 
 .right-col-stack {
@@ -616,12 +693,6 @@ body {
   padding-bottom: 0;
 }
 
-.broadsheet-row-bottom {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-}
-
 /* =========================================================
    Editorial Typography & Interactive Article Blocks
    ========================================================= */
@@ -643,7 +714,7 @@ body {
 .hl-mega {
   margin: 10px 0 8px;
   font-family: var(--font-serif);
-  font-size: 38px;
+  font-size: 37px;
   font-weight: 900;
   line-height: 1.18;
   color: var(--pa-ink);
@@ -654,7 +725,7 @@ body {
 .hl-large {
   margin: 0 0 7px;
   font-family: var(--font-serif);
-  font-size: 27px;
+  font-size: 26px;
   font-weight: 800;
   line-height: 1.24;
   color: var(--pa-ink);
@@ -664,7 +735,7 @@ body {
 .hl-medium {
   margin: 0 0 6px;
   font-family: var(--font-serif);
-  font-size: 21px;
+  font-size: 20.5px;
   font-weight: 800;
   line-height: 1.28;
   color: var(--pa-ink);
@@ -687,7 +758,7 @@ body {
   font-size: 15px;
   font-weight: 600;
   color: #465058;
-  line-height: 1.4;
+  line-height: 1.42;
 }
 
 .byline-line {
@@ -716,7 +787,6 @@ body {
   text-indent: 0;
 }
 
-/* Red Kicker Badge (like বিআরটিএ in reference) */
 .pa-red-badge {
   display: inline-block;
   background: var(--pa-red);
@@ -752,6 +822,7 @@ body {
   display: block;
   border: 1px solid #d3d9de;
   object-fit: cover;
+  background: #edf1f5;
 }
 
 .hero-figure.lead-img img {
@@ -784,22 +855,20 @@ body {
   font-style: italic;
 }
 
-/* Lead Story 3-Column Internal Grid (Prothom Alo exact center pattern) */
 .lead-3col {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
   margin-top: 6px;
 }
 
 .lead-2col {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
   margin-top: 8px;
 }
 
-/* Signature Prothom Alo Light-Blue Highlight Box */
 .pa-highlight-box {
   background: var(--pa-highlight-bg);
   border-top: 2px solid var(--pa-blue);
@@ -859,7 +928,7 @@ body {
 .interview-box-hl {
   margin: 0 0 11px;
   font-family: var(--font-serif);
-  font-size: 27px;
+  font-size: 26px;
   font-weight: 800;
   line-height: 1.24;
   color: var(--pa-ink);
@@ -918,10 +987,12 @@ body {
 
 .interview-portrait img {
   width: 100%;
+  height: auto;
   aspect-ratio: 4 / 3;
   object-fit: cover;
   display: block;
   border: 1px solid #d2d8dd;
+  background: #edf1f5;
 }
 
 .interview-portrait figcaption {
@@ -961,11 +1032,12 @@ body {
   color: var(--pa-red);
   text-decoration: none;
   background: rgba(217, 35, 46, 0.07);
-  padding: 3px 9px;
-  border-radius: 3px;
+  padding: 5px 11px;
+  min-height: 36px;
+  border-radius: 4px;
   border: 1px solid rgba(217, 35, 46, 0.25);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .continue-link:hover {
@@ -973,7 +1045,6 @@ body {
   color: #ffffff;
 }
 
-/* Secondary Story Strips & Briefs Boxes */
 .section-divider {
   border: none;
   border-top: 1px solid var(--pa-rule);
@@ -1030,7 +1101,7 @@ body {
   display: inline-block;
   margin-top: 4px;
   font-family: var(--font-sans);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--pa-blue-dark);
 }
@@ -1050,7 +1121,6 @@ body {
   margin-top: 12px;
 }
 
-/* Broadsheet Page Footer */
 .page-footer {
   margin-top: 18px;
   padding-top: 10px;
@@ -1058,8 +1128,10 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--pa-muted);
 }
 
@@ -1067,6 +1139,7 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-wrap: wrap;
 }
 
 .footer-flip-btn {
@@ -1077,10 +1150,11 @@ body {
   font-family: var(--font-sans);
   font-size: 12.5px;
   font-weight: 700;
-  padding: 4px 11px;
-  border-radius: 3px;
+  padding: 6px 12px;
+  min-height: 36px;
+  border-radius: 4px;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .footer-flip-btn:hover {
@@ -1089,7 +1163,6 @@ body {
   color: #ffffff;
 }
 
-/* Highlight pulse when jumping via continuation link */
 @keyframes pulseHighlight {
   0% { box-shadow: 0 0 0 0 rgba(0, 149, 218, 0.55); }
   50% { box-shadow: 0 0 0 10px rgba(0, 149, 218, 0.14); }
@@ -1097,18 +1170,17 @@ body {
 }
 
 .jump-highlighted {
-  animation: pulseHighlight 1.2s ease-out 2;
+  animation: pulseHighlight 1.1s ease-out 2;
 }
 
 /* =========================================================
-   Full Article Reader Modal with Adjustable Text Size
+   Full Article Reader Modal (Laptop + Full-Screen Phone Sheet)
    ========================================================= */
 .modal-backdrop {
   position: fixed;
   inset: 0;
   z-index: 500;
-  background: rgba(15, 23, 34, 0.72);
-  backdrop-filter: blur(4px);
+  background: rgba(15, 23, 34, 0.74);
   display: none;
   align-items: center;
   justify-content: center;
@@ -1117,7 +1189,7 @@ body {
 
 .modal-backdrop.open {
   display: flex;
-  animation: fadeIn 0.2s ease both;
+  animation: fadeIn 0.18s ease both;
 }
 
 @keyframes fadeIn {
@@ -1142,11 +1214,11 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 20px;
+  padding: 10px 18px;
   background: #f5f8fb;
   border-bottom: 1px solid #d9e2ea;
   font-family: var(--font-sans);
-  gap: 12px;
+  gap: 10px;
   flex-wrap: wrap;
 }
 
@@ -1183,13 +1255,13 @@ body {
   background: #ffffff;
   color: var(--pa-ink);
   font-family: var(--font-sans);
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 700;
-  min-width: 34px;
-  height: 30px;
+  min-width: 36px;
+  height: 36px;
   border-radius: 4px;
   cursor: pointer;
-  transition: all 0.14s ease;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
 }
 
 .font-btn:hover {
@@ -1202,7 +1274,7 @@ body {
   font-size: 12px;
   font-weight: 700;
   color: var(--pa-blue-dark);
-  min-width: 40px;
+  min-width: 44px;
   text-align: center;
 }
 
@@ -1211,17 +1283,17 @@ body {
   border: 1px solid #ced7df;
   background: #ffffff;
   color: #2c353d;
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
-  font-size: 20px;
+  font-size: 22px;
   line-height: 1;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-left: 6px;
-  transition: all 0.15s ease;
+  margin-left: 4px;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .modal-close-btn:hover {
@@ -1231,15 +1303,16 @@ body {
 }
 
 .reader-modal-body {
-  padding: 26px 34px 32px;
+  padding: 24px 32px 28px;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   flex: 1;
 }
 
 .modal-headline {
   margin: 0 0 10px;
   font-family: var(--font-serif);
-  font-size: 32px;
+  font-size: 31px;
   font-weight: 900;
   line-height: 1.24;
   color: var(--pa-ink);
@@ -1300,16 +1373,6 @@ body {
   text-align: justify;
 }
 
-.modal-article-content h3 {
-  margin: 20px 0 8px;
-  font-family: var(--font-serif);
-  font-size: calc(var(--reader-font-size) + 4px);
-  font-weight: 800;
-  color: var(--pa-ink);
-  border-left: 3px solid var(--pa-blue);
-  padding-left: 10px;
-}
-
 .modal-article-content .qa-q {
   font-weight: 800;
   color: var(--pa-blue-dark);
@@ -1345,39 +1408,263 @@ body {
   margin-bottom: 4px;
 }
 
-/* =========================================================
-   Responsive Broadsheet Adjustments
-   ========================================================= */
-@media (max-width: 1120px) {
-  .masthead-title { font-size: 56px; }
-  .masthead-grid { grid-template-columns: 110px 1fr 200px; }
-  .skybox-strip { grid-template-columns: 100px repeat(4, 1fr) 115px; }
-  .skybox-photo-left { margin-top: -54px; }
-  .skybox-photo-left img { height: 158px; }
-  .p1-main-grid { grid-template-columns: 180px 1fr 295px; }
-  .hl-mega { font-size: 31px; }
+.modal-story-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid #d9e2ea;
+  font-family: var(--font-sans);
 }
 
-@media (max-width: 920px) {
-  .newspaper-page { padding: 16px; }
-  .masthead-grid { grid-template-columns: 1fr; text-align: center; gap: 6px; min-height: auto; }
+.modal-story-btn {
+  appearance: none;
+  border: 1px solid #c3ced8;
+  background: #f6f9fc;
+  color: var(--pa-ink);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 8px 14px;
+  min-height: 40px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.modal-story-btn:hover {
+  background: var(--pa-blue);
+  border-color: var(--pa-blue);
+  color: #ffffff;
+}
+
+/* =========================================================
+   Responsive Breakpoints: Compact Laptops (<= 1180px)
+   ========================================================= */
+@media (max-width: 1180px) {
+  .toolbar-inner { padding: 8px 14px; }
+  .kbd-hint { display: none; }
+  .masthead-title { font-size: 62px; }
+  .masthead-grid { grid-template-columns: 120px 1fr 205px; min-height: 98px; }
+  .skybox-strip { grid-template-columns: 112px repeat(4, 1fr) 122px; }
+  .skybox-photo-left { margin-top: -40px; }
+  .skybox-photo-left img { height: 150px; }
+  .p1-main-grid { grid-template-columns: 185px minmax(0, 1fr) 305px; gap: 14px; }
+  .hl-mega { font-size: 31px; }
+  .lead-3col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* =========================================================
+   Tablets & Split-Screen Laptops (<= 980px)
+   ========================================================= */
+@media (max-width: 980px) {
+  .toolbar-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
+    padding: 8px 12px;
+  }
+  .toolbar-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .page-tabs {
+    width: 100%;
+    padding-bottom: 2px;
+  }
+  .newspaper-page { padding: 18px 18px 22px; }
+  .masthead-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 6px;
+    min-height: auto;
+  }
   .masthead-left-spacer { display: none; }
   .masthead-date-block { text-align: center; }
-  .skybox-strip { grid-template-columns: repeat(2, 1fr); }
-  .skybox-photo-left, .skybox-photo-right { display: none; }
+  .skybox-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .skybox-photo-left {
+    margin-top: 0;
+  }
+  .skybox-photo-left img,
+  .skybox-photo-right img {
+    height: 140px;
+  }
   .p1-main-grid,
   .broadsheet-row-top,
-  .broadsheet-row-bottom,
+  .broadsheet-row-bottom {
+    grid-template-columns: 1fr;
+  }
+  .col-rule-right {
+    border-right: none;
+    padding-right: 0;
+    border-bottom: 1px solid var(--pa-rule);
+    padding-bottom: 16px;
+  }
+  .col-rule-left {
+    border-left: none;
+    padding-left: 0;
+  }
+}
+
+/* =========================================================
+   Smartphones (<= 640px) — Ergonomic Native-Feel Mobile UI
+   ========================================================= */
+@media (max-width: 640px) {
+  .broadsheet-stage {
+    margin: 8px auto 24px;
+    padding: 0 6px;
+  }
+  .newspaper-page {
+    padding: 12px 13px 18px;
+    border-radius: 4px;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.1);
+  }
+  .toolbar-brand { font-size: 15px; }
+  .toolbar-brand .epaper-pill { display: none; }
+  .nav-btn {
+    padding: 6px 10px;
+    font-size: 13px;
+    min-height: 38px;
+  }
+  .mobile-page-counter { display: inline-block; }
+  .page-tab {
+    padding: 6px 11px;
+    font-size: 13px;
+    min-height: 38px;
+    scroll-snap-align: center;
+  }
+  .page-tabs {
+    scroll-snap-type: x proximity;
+  }
+  .mobile-swipe-hint { display: block; }
+
+  .masthead-sun-svg {
+    width: 84px;
+    height: 34px;
+    margin-bottom: -11px;
+  }
+  .masthead-title {
+    font-size: 46px;
+    letter-spacing: -0.8px;
+  }
+  .edition-tag {
+    position: static;
+    order: 2;
+    display: block;
+    margin-top: 3px;
+    margin-bottom: 0;
+  }
+  .masthead-title-row {
+    flex-direction: column;
+    align-items: center;
+  }
+  .masthead-day { font-size: 21px; }
+  .masthead-gregorian,
+  .masthead-bengali-hijri,
+  .masthead-meta-price { font-size: 12px; }
+
+  .skybox-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .skybox-photo-left img,
+  .skybox-photo-right img {
+    height: 118px;
+  }
+  .skybox-card {
+    padding: 9px 10px 8px;
+    min-height: 92px;
+  }
+  .skybox-card-title { font-size: 14px; }
+  .skybox-card-footer { font-size: 12px; margin-top: 6px; }
+
+  .pa-blue-bar {
+    font-size: 12px;
+    padding: 4px 9px;
+  }
+
+  .inside-header { padding: 6px 0; margin-bottom: 12px; }
+  .page-folio-num { width: 30px; height: 30px; font-size: 17px; }
+  .page-section-title { font-size: 22px; }
+  .inside-header-right { font-size: 12px; width: 100%; justify-content: space-between; }
+
+  .hl-mega { font-size: 25px; line-height: 1.24; }
+  .hl-large { font-size: 21px; }
+  .hl-medium { font-size: 18.5px; }
+  .hl-small { font-size: 16.5px; }
+  .interview-box-hl { font-size: 22px; }
+
   .lead-3col,
   .lead-2col,
   .interview-inner-grid {
     grid-template-columns: 1fr;
+    gap: 10px;
   }
-  .col-rule-right { border-right: none; padding-right: 0; border-bottom: 1px solid var(--pa-rule); padding-bottom: 14px; }
-  .col-rule-left { border-left: none; padding-left: 0; }
-  .kbd-hint { display: none; }
-  .reader-modal-body { padding: 20px; }
-  .modal-headline { font-size: 25px; }
+
+  /* Left-align Bengali body copy on narrow phones to prevent word-spacing rivers */
+  .body-p,
+  .interview-intro-text,
+  .qa-block,
+  .modal-article-content p {
+    text-align: left;
+    text-indent: 0;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .page-footer {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+  .page-footer-nav {
+    justify-content: center;
+  }
+  .footer-flip-btn {
+    flex: 1;
+    min-height: 42px;
+  }
+
+  /* Full-Screen Native Sheet Reader Modal on Phones */
+  .modal-backdrop {
+    padding: 0;
+    align-items: stretch;
+  }
+  .reader-modal {
+    max-width: 100%;
+    max-height: 100dvh;
+    height: 100dvh;
+    border-radius: 0;
+  }
+  .reader-modal-bar {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .font-size-label,
+  .modal-read-time {
+    display: none;
+  }
+  .font-btn,
+  .modal-close-btn {
+    min-width: 40px;
+    height: 40px;
+  }
+  .reader-modal-body {
+    padding: 16px 16px 28px;
+  }
+  .modal-headline { font-size: 23px; }
+  .modal-deck { font-size: 15.5px; }
+  .modal-article-content p {
+    font-size: var(--reader-font-size);
+    line-height: 1.78;
+  }
 }
 
 /* =========================================================
@@ -1385,7 +1672,7 @@ body {
    ========================================================= */
 @media print {
   body { background: #fff; }
-  .epaper-toolbar, .modal-backdrop, .page-footer-nav, .read-more-chip { display: none !important; }
+  .epaper-toolbar, .modal-backdrop, .page-footer-nav, .read-more-chip, .mobile-swipe-hint { display: none !important; }
   .broadsheet-stage { margin: 0; padding: 0; max-width: none; }
   .newspaper-page {
     display: block !important;
