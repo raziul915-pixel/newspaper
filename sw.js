@@ -4,21 +4,21 @@
    page images & archived editions dynamically on-demand.
    ========================================================= */
 
-const CACHE_NAME = 'robirekha-202701010240-e74532';
+const CACHE_NAME = 'robirekha-202701010240-191853';
 
 const CORE_ASSETS = [
   './',
   './index.html',
-  './fonts/fonts.css?v=202701010240-e74532',
+  './fonts/fonts.css?v=202701010240-191853',
   './fonts/noto-serif-bengali-var-bengali.woff2',
   './fonts/noto-serif-bengali-var-latin.woff2',
   './fonts/hind-siliguri-500-bengali.woff2',
   './fonts/hind-siliguri-500-latin.woff2',
   './fonts/hind-siliguri-700-bengali.woff2',
   './fonts/hind-siliguri-700-latin.woff2',
-  './styles.min.css?v=202701010240-e74532',
-  './articles.min.js?v=202701010240-e74532',
-  './app.min.js?v=202701010240-e74532',
+  './styles.min.css?v=202701010240-191853',
+  './articles.min.js?v=202701010240-191853',
+  './app.min.js?v=202701010240-191853',
   './manifest.json',
   './icons/favicon.svg',
   './images/p1_hero-sm.webp'

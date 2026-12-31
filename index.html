@@ -58,8 +58,8 @@
   <link rel="preload" as="image" type="image/webp" imagesrcset="images/p1_hero-sm.webp 480w, images/p1_hero.webp 1100w" imagesizes="(max-width: 640px) 96vw, 600px" fetchpriority="high" />
 
   <!-- 100% Self-Hosted Offline Bengali WOFF2 Fonts + Minified CSS -->
-  <link rel="stylesheet" href="fonts/fonts.css?v=202701010240-e74532" />
-  <link rel="stylesheet" href="styles.min.css?v=202701010240-e74532" />
+  <link rel="stylesheet" href="fonts/fonts.css?v=202701010240-191853" />
+  <link rel="stylesheet" href="styles.min.css?v=202701010240-191853" />
 </head>
 <body>
 
@@ -71,7 +71,25 @@
   <header class="epaper-toolbar" id="epaper-toolbar">
     <div class="toolbar-inner">
       <div class="toolbar-brand">
-        <span class="brand-sun-dot" aria-hidden="true"></span>
+        <svg class="brand-sun-icon" viewBox="0 0 36 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="tb-ray" x1="18" y1="20" x2="18" y2="1" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ff6200"/>
+              <stop offset="60%" stop-color="#ff9f1c"/>
+              <stop offset="100%" stop-color="#ffd166" stop-opacity="0.45"/>
+            </linearGradient>
+          </defs>
+          <g fill="url(#tb-ray)">
+            <polygon points="18,20 16,1 20,1"/>
+            <polygon points="18,20 9,3 13,2"/>
+            <polygon points="18,20 23,2 27,3"/>
+            <polygon points="18,20 3,9 6,6"/>
+            <polygon points="18,20 30,6 33,9"/>
+            <polygon points="18,20 1,16 3,13"/>
+            <polygon points="18,20 33,13 35,16"/>
+          </g>
+          <path d="M11 20 A7 7 0 0 1 25 20 Z" fill="#ff9f1c"/>
+        </svg>
         <span>রবিরেখা</span>
         <span class="epaper-pill">ই-পেপার</span>
       </div>
@@ -283,7 +301,7 @@
     <div class="lightbox-caption" id="lightbox-caption"></div>
   </div>
 
-  <script defer src="articles.min.js?v=202701010240-e74532"></script>
-  <script defer src="app.min.js?v=202701010240-e74532"></script>
+  <script defer src="articles.min.js?v=202701010240-191853"></script>
+  <script defer src="app.min.js?v=202701010240-191853"></script>
 </body>
 </html>
