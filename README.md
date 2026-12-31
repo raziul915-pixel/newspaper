@@ -9,9 +9,8 @@ A fast, offline-ready, 4-page Bengali broadsheet web newspaper (**রবির�
 4. **সিএসই ও প্রযুক্তি** — Agentic AI, High-NA EUV & quantum computing breakthroughs, Bangladesh software/CSE career shifts, cybersecurity & hardware market trends, and Page 1 interview continuation.
 
 ## Key Phone & Laptop Capabilities
-- **Hero-First Mobile Layout & Bottom Thumb Bar:** On phones (`<= 640px`), all 4 page tabs fit in a fixed bottom thumb bar with zero clipping, the compact top bar auto-hides while scrolling down, the skybox becomes a compact horizontal swipe carousel, and the Page 1 Hero Story renders first.
+- **Hero-First Mobile Layout & Bottom Thumb Bar:** On phones (`<= 640px`), all 4 page tabs sit in an independent fixed bottom thumb bar with zero clipping, Page 1 shows a clean "ভেতরের পাতায় আজ" index list, and the Hero Story renders first.
 - **3 Reading Themes (`সাদা / কাগজ / রাত`):** Light, Warm Sepia Newsprint, and Dark Night modes saved in `localStorage`.
 - **Dual Phone View (`মোবাইল ভিউ | ই-পেপার`):** Toggle between clean Mobile Reader mode and pinch/scroll full Print E-Paper broadsheet mode on smartphones.
 - **Native-Feel Reader Modal:** Live reading progress bar, 5-level adjustable Bengali text size (`অ-`/`অ`/`অ+`), 1-tap native Share (`navigator.share` + clipboard fallback), Bookmarks (`🔖 সংরক্ষিত সংবাদ`), Web Speech Audio Read-Aloud (`🔊 শুনুন`), tap-to-zoom Photo Lightbox (`⤢`), and horizontal swipe between stories.
-- **Live Bengali Search (`🔍` or `/`):** Instant search across headlines, decks, highlights, and full text of all 4 pages.
 - **Offline Installable Mobile PWA + Ultra-Fast Images:** `manifest.json`, custom icons, Service Worker (`sw.js`) for offline reading, WebP + `480w` responsive mobile images (`342 KB` total across all 10 mobile photos), trimmed Google Font weights, and Open Graph social preview meta tags.

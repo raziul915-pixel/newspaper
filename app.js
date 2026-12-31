@@ -86,13 +86,7 @@
   const modalShareBtn = document.getElementById('btn-modal-share');
   const modalSpeakBtn = document.getElementById('btn-modal-speak');
 
-  // Search & Saved Modals
-  const openSearchBtn = document.getElementById('btn-open-search');
-  const searchBackdrop = document.getElementById('search-modal-backdrop');
-  const searchCloseBtn = document.getElementById('search-close-btn');
-  const searchInput = document.getElementById('search-input');
-  const searchResultsList = document.getElementById('search-results-list');
-
+  // Saved Modal
   const openSavedBtn = document.getElementById('btn-open-saved');
   const savedCountBadge = document.getElementById('saved-count-badge');
   const savedBackdrop = document.getElementById('saved-modal-backdrop');
@@ -128,7 +122,6 @@
   function anyOverlayOpen() {
     return (
       modalBackdrop.classList.contains('open') ||
-      searchBackdrop.classList.contains('open') ||
       savedBackdrop.classList.contains('open') ||
       lightbox.classList.contains('open')
     );
@@ -257,69 +250,6 @@
   function closeSavedModal() {
     savedBackdrop.classList.remove('open');
     savedBackdrop.setAttribute('aria-hidden', 'true');
-    syncBodyLock();
-  }
-
-  /* =========================================================
-     Live Search Across All 4 Pages
-     ========================================================= */
-  function renderSearchResults(query) {
-    if (!searchResultsList) return;
-    const q = (query || '').trim().toLowerCase();
-    searchResultsList.innerHTML = '';
-
-    const matches = articleIds.filter((id) => {
-      const a = articlesMap[id];
-      if (!q) return true;
-      const haystack = [
-        a.headline,
-        a.deck,
-        a.section,
-        ...(a.highlights || []),
-        ...(a.paragraphs || []),
-        ...((a.qa || []).map((p) => p.q + ' ' + p.a))
-      ].join(' ').toLowerCase();
-      return haystack.includes(q);
-    });
-
-    if (!matches.length) {
-      searchResultsList.innerHTML = `<div class="utility-empty">“${query}” দিয়ে কোনো সংবাদ পাওয়া যায়নি।</div>`;
-      return;
-    }
-
-    matches.forEach((id) => {
-      const a = articlesMap[id];
-      const item = document.createElement('div');
-      item.className = 'utility-result-item';
-      item.innerHTML = `
-        <div>
-          <div class="utility-result-sec">${a.section} • পৃষ্ঠা ${toBnNum(a.page || 1)}</div>
-          <h4 class="utility-result-hl">${a.headline}</h4>
-          <p class="utility-result-deck">${a.deck || ''}</p>
-        </div>
-      `;
-      item.addEventListener('click', () => {
-        closeSearchModal();
-        if (a.page && a.page !== currentPage) {
-          goToPage(a.page, { skipHash: true, instant: true, skipScroll: true });
-        }
-        openArticleModal(id);
-      });
-      searchResultsList.appendChild(item);
-    });
-  }
-
-  function openSearchModal() {
-    searchBackdrop.classList.add('open');
-    searchBackdrop.setAttribute('aria-hidden', 'false');
-    syncBodyLock();
-    renderSearchResults(searchInput ? searchInput.value : '');
-    if (searchInput) setTimeout(() => searchInput.focus(), 40);
-  }
-
-  function closeSearchModal() {
-    searchBackdrop.classList.remove('open');
-    searchBackdrop.setAttribute('aria-hidden', 'true');
     syncBodyLock();
   }
 
@@ -656,11 +586,6 @@
   if (prevBtn) prevBtn.addEventListener('click', () => { if (currentPage > 1) goToPage(currentPage - 1); });
   if (nextBtn) nextBtn.addEventListener('click', () => { if (currentPage < TOTAL_PAGES) goToPage(currentPage + 1); });
 
-  if (openSearchBtn) openSearchBtn.addEventListener('click', openSearchModal);
-  if (searchCloseBtn) searchCloseBtn.addEventListener('click', closeSearchModal);
-  if (searchBackdrop) searchBackdrop.addEventListener('click', (e) => { if (e.target === searchBackdrop) closeSearchModal(); });
-  if (searchInput) searchInput.addEventListener('input', (e) => renderSearchResults(e.target.value));
-
   if (openSavedBtn) openSavedBtn.addEventListener('click', openSavedModal);
   if (savedCloseBtn) savedCloseBtn.addEventListener('click', closeSavedModal);
   if (savedBackdrop) savedBackdrop.addEventListener('click', (e) => { if (e.target === savedBackdrop) closeSavedModal(); });
@@ -707,13 +632,12 @@
 
     if (e.key === 'Escape') {
       if (lightbox.classList.contains('open')) { closePhotoLightbox(); return; }
-      if (searchBackdrop.classList.contains('open')) { closeSearchModal(); return; }
       if (savedBackdrop.classList.contains('open')) { closeSavedModal(); return; }
       if (modalBackdrop.classList.contains('open')) { closeArticleModal(); return; }
       return;
     }
 
-    if (searchBackdrop.classList.contains('open') || savedBackdrop.classList.contains('open')) return;
+    if (savedBackdrop.classList.contains('open')) return;
 
     if (modalBackdrop.classList.contains('open')) {
       if (e.key === '+' || e.key === '=') {
@@ -721,12 +645,6 @@
       } else if (e.key === '-') {
         if (fontIdx > 0) { fontIdx--; applyFontSize(); }
       }
-      return;
-    }
-
-    if (e.key === '/' && !e.target.matches('input, textarea')) {
-      e.preventDefault();
-      openSearchModal();
       return;
     }
 
@@ -810,23 +728,10 @@
   );
 
   /* =========================================================
-     Auto-Hide Mobile Top Bar on Scroll Down + Back-to-Top Btn
+     Floating Back-to-Top Button (Toolbar stays stably accessible)
      ========================================================= */
-  let lastScrollY = window.scrollY;
   window.addEventListener('scroll', () => {
-    const y = window.scrollY;
-    if (backToTopBtn) backToTopBtn.classList.toggle('visible', y > 380);
-
-    if (toolbar && window.innerWidth <= 640 && !anyOverlayOpen()) {
-      if (y > 90 && y > lastScrollY + 8) {
-        toolbar.classList.add('toolbar-hidden');
-      } else if (y < lastScrollY - 8 || y <= 40) {
-        toolbar.classList.remove('toolbar-hidden');
-      }
-    } else if (toolbar) {
-      toolbar.classList.remove('toolbar-hidden');
-    }
-    lastScrollY = y;
+    if (backToTopBtn) backToTopBtn.classList.toggle('visible', window.scrollY > 380);
   }, { passive: true });
 
   if (backToTopBtn) {

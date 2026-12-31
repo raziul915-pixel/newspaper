@@ -119,6 +119,15 @@ body {
 /* =========================================================
    Interactive E-Paper Top Navigation Toolbar
    ========================================================= */
+button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-bottom-tabs {
+  display: none;
+}
+
 .epaper-toolbar {
   position: sticky;
   top: 0;
@@ -128,11 +137,6 @@ body {
   border-bottom: 3px solid var(--pa-blue);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.24);
   font-family: var(--font-sans);
-  transition: transform 0.24s ease;
-}
-
-.epaper-toolbar.toolbar-hidden {
-  transform: translateY(-105%);
 }
 
 .toolbar-inner {
@@ -266,6 +270,10 @@ body {
   background: rgba(0, 149, 218, 0.35);
   border-color: var(--pa-blue);
   color: #ffffff;
+}
+
+.tool-icon-btn:active:not(:disabled) {
+  transform: scale(0.94);
 }
 
 .tool-icon-btn:disabled {
@@ -1948,14 +1956,20 @@ body {
     padding: 6px 10px;
     flex-wrap: nowrap;
   }
-  .toolbar-brand { font-size: 15.5px; }
+  .toolbar-brand { font-size: 16px; }
   .toolbar-brand .epaper-pill { display: none; }
   .desktop-only-btn { display: none !important; }
+  .desktop-page-tabs { display: none !important; }
   .epaper-mode-btn { display: inline-flex; }
-  .tool-label-desktop { display: none; }
+  .tool-icon-btn {
+    min-height: 40px;
+    min-width: 40px;
+    padding: 6px 10px;
+    font-size: 13px;
+  }
 
-  /* Fixed Bottom Thumb-Zone 4-Page Navigation Bar */
-  .page-tabs {
+  /* Independent Fixed Bottom Thumb-Zone 4-Page Navigation Bar */
+  .mobile-bottom-tabs {
     position: fixed;
     left: 0;
     right: 0;
@@ -1969,19 +1983,15 @@ body {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 5px;
-    overflow: visible;
   }
 
-  .page-tab {
+  .mobile-bottom-tabs .page-tab {
     padding: 7px 4px;
     font-size: 12.5px;
     min-height: 42px;
     flex-direction: row;
     gap: 4px;
   }
-
-  .tab-label-full { display: none; }
-  .tab-label-short { display: inline; }
 
   .back-to-top-btn {
     right: 12px;
@@ -2176,7 +2186,7 @@ body {
    ========================================================= */
 @media print {
   body { background: #fff !important; color: #111 !important; padding-bottom: 0 !important; }
-  .epaper-toolbar, .page-tabs, .modal-backdrop, .lightbox-backdrop, .page-footer-nav, .read-more-chip, .back-to-top-btn, .toast-banner, .photo-zoom-btn { display: none !important; }
+  .epaper-toolbar, .page-tabs, .mobile-bottom-tabs, .modal-backdrop, .lightbox-backdrop, .page-footer-nav, .read-more-chip, .back-to-top-btn, .toast-banner, .photo-zoom-btn { display: none !important; }
   .broadsheet-stage { margin: 0; padding: 0; max-width: none; }
   .newspaper-page {
     display: block !important;

@@ -29,14 +29,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;700&family=Noto+Serif+Bengali:wght@400;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
 
   <div id="epaper-live-region" class="sr-only" aria-live="polite"></div>
 
   <!-- =======================================================
-       INTERACTIVE E-PAPER TOOLBAR (AUTO-HIDES ON PHONE SCROLL)
+       INTERACTIVE E-PAPER TOOLBAR
        ======================================================= -->
   <header class="epaper-toolbar" id="epaper-toolbar">
     <div class="toolbar-inner">
@@ -46,37 +46,28 @@
         <span class="epaper-pill">ই-পেপার</span>
       </div>
 
-      <!-- Page Tabs: Inline on Laptop, Fixed Bottom Thumb Bar on Phone -->
-      <nav class="page-tabs" role="tablist" aria-label="পত্রিকার পৃষ্ঠা নেভিগেশন">
+      <!-- Desktop/Laptop Inline Page Tabs (hidden on phones <= 640px, replaced by independent bottom bar) -->
+      <nav class="page-tabs desktop-page-tabs" role="tablist" aria-label="পত্রিকার পৃষ্ঠা নেভিগেশন">
         <button class="page-tab active" role="tab" aria-selected="true" data-target-page="1" type="button">
           <span class="tab-num">১</span>
-          <span class="tab-label-full">প্রথম পাতা (রাজনীতি)</span>
-          <span class="tab-label-short">প্রথম</span>
+          <span>প্রথম পাতা (রাজনীতি)</span>
         </button>
         <button class="page-tab" role="tab" aria-selected="false" data-target-page="2" type="button">
           <span class="tab-num">২</span>
-          <span class="tab-label-full">জাতীয় স্বার্থ</span>
-          <span class="tab-label-short">জাতীয়</span>
+          <span>জাতীয় স্বার্থ</span>
         </button>
         <button class="page-tab" role="tab" aria-selected="false" data-target-page="3" type="button">
           <span class="tab-num">৩</span>
-          <span class="tab-label-full">আন্তর্জাতিক</span>
-          <span class="tab-label-short">বিশ্ব</span>
+          <span>আন্তর্জাতিক</span>
         </button>
         <button class="page-tab" role="tab" aria-selected="false" data-target-page="4" type="button">
           <span class="tab-num">৪</span>
-          <span class="tab-label-full">সিএসই ও প্রযুক্তি</span>
-          <span class="tab-label-short">সিএসই</span>
+          <span>সিএসই ও প্রযুক্তি</span>
         </button>
       </nav>
 
-      <!-- Utility Actions: Search, Bookmarks, Theme, Mobile E-Paper View, Prev/Next -->
+      <!-- Utility Actions: Bookmarks, Theme, Mobile E-Paper View, Prev/Next -->
       <div class="toolbar-actions">
-        <button class="tool-icon-btn" id="btn-open-search" type="button" title="সংবাদ খুঁজুন (/)" aria-label="সংবাদ খুঁজুন">
-          <span aria-hidden="true">🔍</span>
-          <span class="tool-label-desktop">খুঁজুন</span>
-        </button>
-
         <button class="tool-icon-btn" id="btn-open-saved" type="button" title="সংরক্ষিত সংবাদ" aria-label="সংরক্ষিত সংবাদ">
           <span aria-hidden="true">🔖</span>
           <span class="saved-badge" id="saved-count-badge">০</span>
@@ -84,7 +75,7 @@
 
         <button class="tool-icon-btn" id="btn-cycle-theme" type="button" title="থিম পরিবর্তন (সাদা / কাগজ / রাত)" aria-label="থিম পরিবর্তন">
           <span id="theme-icon" aria-hidden="true">☀</span>
-          <span id="theme-label" class="tool-label-desktop">সাদা</span>
+          <span id="theme-label">সাদা</span>
         </button>
 
         <button class="tool-icon-btn epaper-mode-btn" id="btn-epaper-mode" type="button" title="ই-পেপার প্রিন্ট ভিউ" aria-label="ই-পেপার প্রিন্ট ভিউ">
@@ -96,6 +87,26 @@
       </div>
     </div>
   </header>
+
+  <!-- Independent Fixed Mobile Bottom 4-Tab Bar (outside header so scroll never affects it!) -->
+  <nav class="mobile-bottom-tabs" role="tablist" aria-label="মোবাইল পৃষ্ঠা নেভিগেশন">
+    <button class="page-tab active" role="tab" aria-selected="true" data-target-page="1" type="button">
+      <span class="tab-num">১</span>
+      <span>প্রথম</span>
+    </button>
+    <button class="page-tab" role="tab" aria-selected="false" data-target-page="2" type="button">
+      <span class="tab-num">২</span>
+      <span>জাতীয়</span>
+    </button>
+    <button class="page-tab" role="tab" aria-selected="false" data-target-page="3" type="button">
+      <span class="tab-num">৩</span>
+      <span>বিশ্ব</span>
+    </button>
+    <button class="page-tab" role="tab" aria-selected="false" data-target-page="4" type="button">
+      <span class="tab-num">৪</span>
+      <span>সিএসই</span>
+    </button>
+  </nav>
 
   <!-- =======================================================
        4-PAGE BROADSHEET STAGE
@@ -838,22 +849,6 @@
   </div>
 
   <!-- =======================================================
-       LIVE SEARCH MODAL
-       ======================================================= -->
-  <div class="modal-backdrop" id="search-modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-label="সংবাদ অনুসন্ধান">
-    <div class="utility-modal">
-      <div class="utility-modal-header">
-        <h3>🔍 সংবাদ অনুসন্ধান (সব ৪ পৃষ্ঠা)</h3>
-        <button type="button" class="modal-close-btn" id="search-close-btn" aria-label="বন্ধ করুন">×</button>
-      </div>
-      <div class="search-input-wrap">
-        <input type="search" id="search-input" class="search-input" placeholder="যেমন: এআই, রাজনীতি, গ্যাস, ইউক্রেন, সিএসই..." autocomplete="off" />
-      </div>
-      <div class="utility-list" id="search-results-list"></div>
-    </div>
-  </div>
-
-  <!-- =======================================================
        SAVED ARTICLES (BOOKMARKS) MODAL
        ======================================================= -->
   <div class="modal-backdrop" id="saved-modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-label="সংরক্ষিত সংবাদ">
@@ -880,7 +875,7 @@
     <div class="lightbox-caption" id="lightbox-caption"></div>
   </div>
 
-  <script src="articles.js"></script>
-  <script src="app.js"></script>
+  <script src="articles.js?v=4"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
