@@ -1,0 +1,31 @@
+{
+  "name": "রবিরেখা — ডিজিটাল বাংলা দৈনিক",
+  "short_name": "রবিরেখা",
+  "description": "৪ পৃষ্ঠার ইন্টারেক্টিভ বাংলা দৈনিক সংবাদপত্র: রাজনীতি, জাতীয় স্বার্থ, আন্তর্জাতিক এবং সিএসই ও প্রযুক্তি।",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#141a21",
+  "background_color": "#ffffff",
+  "lang": "bn",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

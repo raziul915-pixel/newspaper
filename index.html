@@ -1,14 +1,34 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="bn" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#141a21" />
-  <meta name="description" content="রবিরেখা — ৪ পৃষ্ঠার ডিজিটাল বাংলা দৈনিক: রাজনীতি, জাতীয় স্বার্থ, আন্তর্জাতিক এবং সিএসই ও প্রযুক্তি।" />
+  <meta name="description" content="রবিরেখা — ৪ পৃষ্ঠার ইন্টারেক্টিভ বাংলা দৈনিক সংবাদপত্র: রাজনীতি, জাতীয় স্বার্থ, আন্তর্জাতিক এবং সিএসই ও প্রযুক্তি।" />
+
+  <!-- Open Graph & Social Sharing Preview Cards (WhatsApp / Facebook / X) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="রবিরেখা" />
+  <meta property="og:title" content="রবিরেখা — ডিজিটাল বাংলা দৈনিক (৪ পৃষ্ঠার সংস্করণ)" />
+  <meta property="og:description" content="রাজনীতি, জাতীয় স্বার্থ, আন্তর্জাতিক এবং সিএসই ও প্রযুক্তির সর্বশেষ সংবাদ নিয়ে ইন্টারেক্টিভ বাংলা দৈনিক।" />
+  <meta property="og:url" content="https://raziul915-pixel.github.io/newspaper/" />
+  <meta property="og:image" content="https://raziul915-pixel.github.io/newspaper/images/p1_hero.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="রবিরেখা — ডিজিটাল বাংলা দৈনিক" />
+  <meta name="twitter:description" content="৪ পৃষ্ঠার ইন্টারেক্টিভ বাংলা দৈনিক: রাজনীতি, জাতীয় স্বার্থ, আন্তর্জাতিক ও সিএসই।" />
+  <meta name="twitter:image" content="https://raziul915-pixel.github.io/newspaper/images/p1_hero.jpg" />
+
+  <!-- PWA Manifest & Icons -->
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icons/favicon.svg" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+
   <title>রবিরেখা — ডিজিটাল বাংলা দৈনিক (৪ পৃষ্ঠার সংস্করণ)</title>
+
+  <!-- Trimmed Google Font Weights for Faster Mobile FCP -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;700&family=Noto+Serif+Bengali:wght@400;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -16,41 +36,66 @@
   <div id="epaper-live-region" class="sr-only" aria-live="polite"></div>
 
   <!-- =======================================================
-       INTERACTIVE E-PAPER NAVIGATION TOOLBAR (LAPTOP + PHONE)
+       INTERACTIVE E-PAPER TOOLBAR (AUTO-HIDES ON PHONE SCROLL)
        ======================================================= -->
-  <nav class="epaper-toolbar" aria-label="পত্রিকার পৃষ্ঠা নেভিগেশন">
+  <header class="epaper-toolbar" id="epaper-toolbar">
     <div class="toolbar-inner">
-      <div class="toolbar-top-row">
-        <div class="toolbar-brand">
-          <span class="brand-sun-dot" aria-hidden="true"></span>
-          <span>রবিরেখা</span>
-          <span class="epaper-pill">ই-পেপার</span>
-        </div>
-
-        <div class="toolbar-controls">
-          <button class="nav-btn" id="btn-prev-page" type="button" disabled aria-label="পূর্ববর্তী পৃষ্ঠা">‹ পূর্ববর্তী</button>
-          <span class="mobile-page-counter" id="mobile-page-counter" aria-hidden="true">১/৪</span>
-          <button class="nav-btn" id="btn-next-page" type="button" aria-label="পরবর্তী পৃষ্ঠা">পরবর্তী ›</button>
-          <span class="kbd-hint" title="কিবোর্ড শর্টকাট"><kbd>←</kbd><kbd>→</kbd> বা <kbd>1</kbd>–<kbd>4</kbd></span>
-        </div>
+      <div class="toolbar-brand">
+        <span class="brand-sun-dot" aria-hidden="true"></span>
+        <span>রবিরেখা</span>
+        <span class="epaper-pill">ই-পেপার</span>
       </div>
 
-      <div class="page-tabs" role="tablist">
+      <!-- Page Tabs: Inline on Laptop, Fixed Bottom Thumb Bar on Phone -->
+      <nav class="page-tabs" role="tablist" aria-label="পত্রিকার পৃষ্ঠা নেভিগেশন">
         <button class="page-tab active" role="tab" aria-selected="true" data-target-page="1" type="button">
-          <span class="tab-num">১</span> প্রথম পাতা (রাজনীতি)
+          <span class="tab-num">১</span>
+          <span class="tab-label-full">প্রথম পাতা (রাজনীতি)</span>
+          <span class="tab-label-short">প্রথম</span>
         </button>
         <button class="page-tab" role="tab" aria-selected="false" data-target-page="2" type="button">
-          <span class="tab-num">২</span> জাতীয় স্বার্থ
+          <span class="tab-num">২</span>
+          <span class="tab-label-full">জাতীয় স্বার্থ</span>
+          <span class="tab-label-short">জাতীয়</span>
         </button>
         <button class="page-tab" role="tab" aria-selected="false" data-target-page="3" type="button">
-          <span class="tab-num">৩</span> আন্তর্জাতিক
+          <span class="tab-num">৩</span>
+          <span class="tab-label-full">আন্তর্জাতিক</span>
+          <span class="tab-label-short">বিশ্ব</span>
         </button>
         <button class="page-tab" role="tab" aria-selected="false" data-target-page="4" type="button">
-          <span class="tab-num">৪</span> সিএসই ও প্রযুক্তি
+          <span class="tab-num">৪</span>
+          <span class="tab-label-full">সিএসই ও প্রযুক্তি</span>
+          <span class="tab-label-short">সিএসই</span>
         </button>
+      </nav>
+
+      <!-- Utility Actions: Search, Bookmarks, Theme, Mobile E-Paper View, Prev/Next -->
+      <div class="toolbar-actions">
+        <button class="tool-icon-btn" id="btn-open-search" type="button" title="সংবাদ খুঁজুন (/)" aria-label="সংবাদ খুঁজুন">
+          <span aria-hidden="true">🔍</span>
+          <span class="tool-label-desktop">খুঁজুন</span>
+        </button>
+
+        <button class="tool-icon-btn" id="btn-open-saved" type="button" title="সংরক্ষিত সংবাদ" aria-label="সংরক্ষিত সংবাদ">
+          <span aria-hidden="true">🔖</span>
+          <span class="saved-badge" id="saved-count-badge">০</span>
+        </button>
+
+        <button class="tool-icon-btn" id="btn-cycle-theme" type="button" title="থিম পরিবর্তন (সাদা / কাগজ / রাত)" aria-label="থিম পরিবর্তন">
+          <span id="theme-icon" aria-hidden="true">☀</span>
+          <span id="theme-label" class="tool-label-desktop">সাদা</span>
+        </button>
+
+        <button class="tool-icon-btn epaper-mode-btn" id="btn-epaper-mode" type="button" title="ই-পেপার প্রিন্ট ভিউ" aria-label="ই-পেপার প্রিন্ট ভিউ">
+          <span>ই-পেপার</span>
+        </button>
+
+        <button class="tool-icon-btn desktop-only-btn" id="btn-prev-page" type="button" disabled aria-label="পূর্ববর্তী পৃষ্ঠা" title="পূর্ববর্তী পৃষ্ঠা (←)">‹</button>
+        <button class="tool-icon-btn desktop-only-btn" id="btn-next-page" type="button" aria-label="পরবর্তী পৃষ্ঠা" title="পরবর্তী পৃষ্ঠা (→)">›</button>
       </div>
     </div>
-  </nav>
+  </header>
 
   <!-- =======================================================
        4-PAGE BROADSHEET STAGE
@@ -66,7 +111,6 @@
           <div class="masthead-left-spacer"></div>
 
           <div class="masthead-center">
-            <!-- Rising Red Sun SVG Emblem matching রবিরেখা -->
             <svg class="masthead-sun-svg" viewBox="0 0 140 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <g stroke="#d9232e" stroke-width="2.6" stroke-linecap="round">
                 <line x1="70" y1="4" x2="70" y2="14" />
@@ -93,10 +137,13 @@
           </div>
         </div>
 
-        <!-- 4-Panel Light-Blue Skybox Promo Strip with Flanking Photos -->
-        <div class="skybox-strip">
+        <!-- 4-Panel Skybox Promo Strip (Horizontal Carousel on Phones!) -->
+        <div class="skybox-strip" aria-label="আজকের প্রধান আকর্ষণ">
           <div class="skybox-photo-left">
-            <img src="images/p1_promo_left.jpg" width="514" height="690" decoding="async" alt="প্রধানমন্ত্রী তারেক রহমান" title="প্রধানমন্ত্রী তারেক রহমান (ছবি: উইকিমিডিয়া কমন্স)" />
+            <picture>
+              <source type="image/webp" srcset="images/p1_promo_left-sm.webp 480w, images/p1_promo_left.webp 514w" sizes="(max-width: 640px) 120px, 145px" />
+              <img src="images/p1_promo_left.jpg" width="514" height="690" decoding="async" alt="প্রধানমন্ত্রী তারেক রহমান" title="প্রধানমন্ত্রী তারেক রহমান (ছবি: উইকিমিডিয়া কমন্স)" />
+            </picture>
           </div>
 
           <div class="skybox-card" data-go-page="2" title="জাতীয় স্বার্থ পাতায় যান">
@@ -136,7 +183,10 @@
           </div>
 
           <div class="skybox-photo-right">
-            <img src="images/p1_promo_right.jpg" width="640" height="426" decoding="async" alt="আন্তর্জাতিক হ্যাকাথন ও সফটওয়্যার উদ্ভাবন" title="হ্যাকাথন ও তরুণ প্রোগ্রামার (ছবি: উইকিমিডিয়া কমন্স)" />
+            <picture>
+              <source type="image/webp" srcset="images/p1_promo_right-sm.webp 480w, images/p1_promo_right.webp 640w" sizes="(max-width: 640px) 120px, 155px" />
+              <img src="images/p1_promo_right.jpg" width="640" height="426" decoding="async" alt="আন্তর্জাতিক হ্যাকাথন ও সফটওয়্যার উদ্ভাবন" title="হ্যাকাথন ও তরুণ প্রোগ্রামার (ছবি: উইকিমিডিয়া কমন্স)" />
+            </picture>
           </div>
         </div>
 
@@ -144,10 +194,9 @@
           <span class="bar-url">www.robirekha.com</span>
           <span>বর্ষ ২৭, সংখ্যা ০১</span>
         </div>
-        <div class="mobile-swipe-hint">যেকোনো সংবাদে ট্যাপ করে পূর্ণাঙ্গ পড়ুন • বামে/ডানে সোয়াইপ করে পাতা উল্টান</div>
       </header>
 
-      <!-- Page 1 Main 6-Column Broadsheet Body -->
+      <!-- Page 1 Main Broadsheet Body (Center Hero appears FIRST on phones!) -->
       <div class="p1-main-grid">
 
         <!-- LEFT COLUMN (Hard Political News) -->
@@ -173,11 +222,15 @@
           </article>
         </div>
 
-        <!-- CENTER 3 COLUMNS (Dominant Hero Photo + Lead Political Package) -->
-        <div>
+        <!-- CENTER 3 COLUMNS (Hero Lead Story — Rendered FIRST on Mobile!) -->
+        <div class="p1-center-col">
           <article class="article-clickable" data-article="p1-lead-unity">
             <figure class="hero-figure lead-img">
-              <img src="images/p1_hero.jpg" width="1100" height="681" fetchpriority="high" decoding="async" alt="জাতীয় সংসদ ভবন, ঢাকা" />
+              <button type="button" class="photo-zoom-btn" data-zoom-src="images/p1_hero.webp" data-zoom-caption="জাতীয় সংসদ ভবন, ঢাকা। ফাইল ছবি: উইকিমিডিয়া কমন্স" aria-label="ছবি বড় করে দেখুন" title="ছবি বড় করে দেখুন">⤢</button>
+              <picture>
+                <source type="image/webp" srcset="images/p1_hero-sm.webp 480w, images/p1_hero.webp 1100w" sizes="(max-width: 640px) 96vw, 600px" />
+                <img src="images/p1_hero.jpg" width="1100" height="681" fetchpriority="high" decoding="async" alt="জাতীয় সংসদ ভবন, ঢাকা" />
+              </picture>
               <figcaption class="photo-caption">
                 <span class="caption-drishyo">দৃশ্য</span>
                 জাতীয় সংসদ ভবন, ঢাকা। সমসাময়িক রাজনৈতিক পরিস্থিতি ও জাতীয় ঐক্য সুসংহত করতে যমুনায় সর্বদলীয় জরুরি বৈঠকের পর নতুন সংসদীয় সমীকরণ নিয়ে আলোচনা জোরদার। <span class="photo-credit">ফাইল ছবি: উইকিমিডিয়া কমন্স</span>
@@ -227,7 +280,7 @@
           </div>
         </div>
 
-        <!-- RIGHT 2 COLUMNS (Boxed Special Interview + Political Agenda Box) -->
+        <!-- RIGHT 2 COLUMNS (Boxed Special Interview + Political Agenda) -->
         <div class="right-col-stack">
           <aside class="interview-box article-clickable" data-article="p1-interview-cse" id="p1-interview-card">
             <h2 class="interview-box-hl hl-hover">শুধু কোড লেখা নয়, সমস্যার সমাধানই ভবিষ্যতের সিএসই</h2>
@@ -248,7 +301,11 @@
 
               <div>
                 <figure class="interview-portrait">
-                  <img src="images/p1_interview.jpg" width="760" height="1014" decoding="async" alt="আধুনিক কোয়ান্টাম ও কম্পিউটিং প্রযুক্তি প্রদর্শনী" />
+                  <button type="button" class="photo-zoom-btn" data-zoom-src="images/p1_interview.webp" data-zoom-caption="এআই ও কোয়ান্টাম কম্পিউটিং প্রদর্শনী। ফাইল ছবি: উইকিমিডিয়া কমন্স" aria-label="ছবি বড় করে দেখুন">⤢</button>
+                  <picture>
+                    <source type="image/webp" srcset="images/p1_interview-sm.webp 480w, images/p1_interview.webp 760w" sizes="(max-width: 640px) 92vw, 180px" />
+                    <img src="images/p1_interview.jpg" width="760" height="1014" decoding="async" alt="আধুনিক কোয়ান্টাম ও কম্পিউটিং প্রযুক্তি প্রদর্শনী" />
+                  </picture>
                   <figcaption>এআই ও কোয়ান্টাম কম্পিউটিং প্রদর্শনী। ফাইল ছবি: উইকিমিডিয়া কমন্স</figcaption>
                 </figure>
 
@@ -306,7 +363,11 @@
       <div class="broadsheet-row-top">
         <article class="article-clickable col-rule-right" data-article="p2-trillion-roadmap">
           <figure class="hero-figure lead-img">
-            <img src="images/p2_national_lead.jpg" width="1100" height="619" loading="lazy" decoding="async" alt="ঢাকা মেট্রোরেল, উত্তরা উত্তর স্টেশন" />
+            <button type="button" class="photo-zoom-btn" data-zoom-src="images/p2_national_lead.webp" data-zoom-caption="ঢাকা মেট্রোরেলের উত্তরা উত্তর স্টেশন। ফাইল ছবি: উইকিমিডিয়া কমন্স" aria-label="ছবি বড় করে দেখুন">⤢</button>
+            <picture>
+              <source type="image/webp" srcset="images/p2_national_lead-sm.webp 480w, images/p2_national_lead.webp 1100w" sizes="(max-width: 640px) 96vw, 820px" />
+              <img src="images/p2_national_lead.jpg" width="1100" height="619" loading="lazy" decoding="async" alt="ঢাকা মেট্রোরেল, উত্তরা উত্তর স্টেশন" />
+            </picture>
             <figcaption class="photo-caption">
               <span class="caption-drishyo">দৃশ্য</span>
               ঢাকা মেট্রোরেলের উত্তরা উত্তর স্টেশন। আধুনিক গণপরিবহন, বন্দর অটোমেশন ও লজিস্টিকস অবকাঠামো আগামী দশকে দেশের ট্রিলিয়ন ডলার অর্থনীতির মূল ভিত্তি হয়ে উঠছে। <span class="photo-credit">ফাইল ছবি: উইকিমিডিয়া কমন্স</span>
@@ -344,7 +405,7 @@
         <aside class="briefs-panel">
           <div class="briefs-panel-title">
             <span>জাতীয় সংক্ষিপ্ত</span>
-            <span style="font-size:12px;color:#5a636a;">দেশজুড়ে</span>
+            <span style="font-size:12px;color:var(--pa-muted);">দেশজুড়ে</span>
           </div>
 
           <div class="brief-item article-clickable" data-article="p2-brief-1">
@@ -367,7 +428,7 @@
 
           <div class="cse-tips-box" style="margin-top:14px;">
             <div style="font-family:var(--font-sans);font-size:13px;font-weight:800;color:var(--pa-blue-dark);margin-bottom:4px;">পরিসংখ্যান কোণ</div>
-            <div style="font-family:var(--font-sans);font-size:13px;line-height:1.5;color:#22303c;">
+            <div style="font-family:var(--font-sans);font-size:13px;line-height:1.5;color:var(--pa-body);">
               • নতুন গ্যাসকূপ প্রকল্প ব্যয়: <strong>৩৭৯ কোটি টাকা</strong><br />
               • ঢাকার বর্জ্য থেকে বিদ্যুৎ লক্ষ্য: <strong>১৬০+ মেগাওয়াট</strong><br />
               • লজিস্টিকস ব্যয় কমানোর লক্ষ্য: <strong>১৪% → &lt;৯%</strong>
@@ -382,7 +443,11 @@
           <h3 class="hl-large hl-hover">জ্বালানি নিরাপত্তা জোরদারে ৩৭৯ কোটি টাকায় নতুন তিন গ্যাসকূপ খনন</h3>
           <div class="lead-2col" style="align-items:start;">
             <figure class="hero-figure mid-img">
-              <img src="images/p2_national_energy.jpg" width="840" height="630" loading="lazy" decoding="async" alt="গ্যাসকূপ খনন ও ড্রিলিং রিগ" />
+              <button type="button" class="photo-zoom-btn" data-zoom-src="images/p2_national_energy.webp" data-zoom-caption="বাপেক্সের তত্ত্বাবধানে তিনটি নতুন গ্যাসকূপ খননের অনুমোদন। প্রতীকী ছবি: উইকিমিডিয়া কমন্স" aria-label="ছবি বড় করে দেখুন">⤢</button>
+              <picture>
+                <source type="image/webp" srcset="images/p2_national_energy-sm.webp 480w, images/p2_national_energy.webp 840w" sizes="(max-width: 640px) 94vw, 300px" />
+                <img src="images/p2_national_energy.jpg" width="840" height="630" loading="lazy" decoding="async" alt="গ্যাসকূপ খনন ও ড্রিলিং রিগ" />
+              </picture>
               <figcaption class="photo-caption">বাপেক্সের তত্ত্বাবধানে তিনটি নতুন গ্যাসকূপ খননের অনুমোদন। <span class="photo-credit">প্রতীকী ছবি: উইকিমিডিয়া কমন্স</span></figcaption>
             </figure>
             <div>
@@ -438,7 +503,11 @@
       <div class="broadsheet-row-top">
         <article class="article-clickable col-rule-right" data-article="p3-russia-ukraine">
           <figure class="hero-figure lead-img">
-            <img src="images/p3_intl_lead.jpg" width="1100" height="825" loading="lazy" decoding="async" alt="জাতিসংঘ সাধারণ পরিষদ অধিবেশন" />
+            <button type="button" class="photo-zoom-btn" data-zoom-src="images/p3_intl_lead.webp" data-zoom-caption="জাতিসংঘ সাধারণ পরিষদের অধিবেশন কক্ষ। ছবি: উইকিমিডিয়া কমন্স" aria-label="ছবি বড় করে দেখুন">⤢</button>
+            <picture>
+              <source type="image/webp" srcset="images/p3_intl_lead-sm.webp 480w, images/p3_intl_lead.webp 1100w" sizes="(max-width: 640px) 96vw, 820px" />
+              <img src="images/p3_intl_lead.jpg" width="1100" height="825" loading="lazy" decoding="async" alt="জাতিসংঘ সাধারণ পরিষদ অধিবেশন" />
+            </picture>
             <figcaption class="photo-caption">
               <span class="caption-drishyo">দৃশ্য</span>
               জাতিসংঘ সাধারণ পরিষদের অধিবেশন কক্ষ। রাশিয়া-ইউক্রেন নববর্ষের অস্থায়ী যুদ্ধবিরতি ও বন্দি বিনিময়ের পর আন্তর্জাতিক কূটনৈতিক মহলে নিবিড় পর্যবেক্ষণ চলছে। <span class="photo-credit">ছবি: উইকিমিডিয়া কমন্স</span>
@@ -505,7 +574,11 @@
           <h3 class="hl-large hl-hover">কাশ্মীরে দশকের ভয়াবহতম তুষারপাত ও তুষারধসে ব্যাপক প্রাণহানি</h3>
           <div class="lead-2col" style="align-items:start;">
             <figure class="hero-figure mid-img">
-              <img src="images/p3_intl_winter.jpg" width="840" height="630" loading="lazy" decoding="async" alt="হিমালয় অঞ্চলে ভয়াবহ তুষারধস" />
+              <button type="button" class="photo-zoom-btn" data-zoom-src="images/p3_intl_winter.webp" data-zoom-caption="হিমালয় পার্বত্য অঞ্চলে প্রবল তুষারপাত ও তুষারধস। ফাইল ছবি: উইকিমিডিয়া কমন্স" aria-label="ছবি বড় করে দেখুন">⤢</button>
+              <picture>
+                <source type="image/webp" srcset="images/p3_intl_winter-sm.webp 480w, images/p3_intl_winter.webp 840w" sizes="(max-width: 640px) 94vw, 300px" />
+                <img src="images/p3_intl_winter.jpg" width="840" height="630" loading="lazy" decoding="async" alt="হিমালয় অঞ্চলে ভয়াবহ তুষারধস" />
+              </picture>
               <figcaption class="photo-caption">হিমালয় পার্বত্য অঞ্চলে প্রবল তুষারপাত ও তুষারধস। <span class="photo-credit">ফাইল ছবি: উইকিমিডিয়া কমন্স</span></figcaption>
             </figure>
             <div>
@@ -564,7 +637,11 @@
       <div class="broadsheet-row-top">
         <article class="article-clickable col-rule-right" data-article="p4-agentic-quantum">
           <figure class="hero-figure lead-img">
-            <img src="images/p4_cse_ai.jpg" width="1100" height="902" loading="lazy" decoding="async" alt="ফ্রন্টিয়ার এক্সাস্কেল সুপারকম্পিউটার" />
+            <button type="button" class="photo-zoom-btn" data-zoom-src="images/p4_cse_ai.webp" data-zoom-caption="আধুনিক এক্সাস্কেল সুপারকম্পিউটার অবকাঠামো (ফ্রন্টিয়ার)। ছবি: উইকিমিডিয়া কমন্স" aria-label="ছবি বড় করে দেখুন">⤢</button>
+            <picture>
+              <source type="image/webp" srcset="images/p4_cse_ai-sm.webp 480w, images/p4_cse_ai.webp 1100w" sizes="(max-width: 640px) 96vw, 820px" />
+              <img src="images/p4_cse_ai.jpg" width="1100" height="902" loading="lazy" decoding="async" alt="ফ্রন্টিয়ার এক্সাস্কেল সুপারকম্পিউটার" />
+            </picture>
             <figcaption class="photo-caption">
               <span class="caption-drishyo">দৃশ্য</span>
               আধুনিক এক্সাস্কেল সুপারকম্পিউটার অবকাঠামো (ফ্রন্টিয়ার)। এজেন্টিক এআই, হাই-এনএ ইইউভি চিপ ও কোয়ান্টাম সমন্বয় বদলে দিচ্ছে কম্পিউটার সায়েন্সের গতিপথ। <span class="photo-credit">ছবি: উইকিমিডিয়া কমন্স</span>
@@ -644,7 +721,11 @@
           <h3 class="hl-large hl-hover">এজেন্টিক এআইয়ের প্রভাবে বদলে যাচ্ছে দেশের সফটওয়্যার খাত ও সিএসই ক্যারিয়ার</h3>
           <div class="lead-2col" style="align-items:start;">
             <figure class="hero-figure mid-img">
-              <img src="images/p4_cse_bd.jpg" width="840" height="630" loading="lazy" decoding="async" alt="বাংলাদেশি সিএসই শিক্ষার্থীদের প্রোগ্রামিং প্রতিযোগিতা" />
+              <button type="button" class="photo-zoom-btn" data-zoom-src="images/p4_cse_bd.webp" data-zoom-caption="বাংলাদেশে বিশ্ববিদ্যালয়ের সিএসই শিক্ষার্থীদের প্রোগ্রামিং প্রতিযোগিতা। ছবি: কাজী রিফাত মোর্শেদ / উইকিমিডিয়া কমন্স" aria-label="ছবি বড় করে দেখুন">⤢</button>
+              <picture>
+                <source type="image/webp" srcset="images/p4_cse_bd-sm.webp 480w, images/p4_cse_bd.webp 840w" sizes="(max-width: 640px) 94vw, 300px" />
+                <img src="images/p4_cse_bd.jpg" width="840" height="630" loading="lazy" decoding="async" alt="বাংলাদেশি সিএসই শিক্ষার্থীদের প্রোগ্রামিং প্রতিযোগিতা" />
+              </picture>
               <figcaption class="photo-caption">বাংলাদেশে বিশ্ববিদ্যালয়ের সিএসই শিক্ষার্থীদের প্রোগ্রামিং প্রতিযোগিতা। <span class="photo-credit">ছবি: কাজী রিফাত মোর্শেদ / উইকিমিডিয়া কমন্স</span></figcaption>
             </figure>
             <div>
@@ -689,8 +770,14 @@
 
   </main>
 
+  <!-- Floating Back-to-Top Button -->
+  <button type="button" class="back-to-top-btn" id="btn-back-to-top" aria-label="উপরে যান" title="উপরে যান">↑</button>
+
+  <!-- Toast Feedback Banner -->
+  <div class="toast-banner" id="toast-banner" role="status" aria-live="polite"></div>
+
   <!-- =======================================================
-       FULL ARTICLE READER MODAL (LAPTOP + FULL-SCREEN PHONE)
+       FULL ARTICLE READER MODAL (PROGRESS, SHARE, BOOKMARK, SWIPE)
        ======================================================= -->
   <div class="modal-backdrop" id="reader-modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-headline">
     <div class="reader-modal">
@@ -701,7 +788,6 @@
         </div>
 
         <div class="font-size-controls" aria-label="লেখার আকার পরিবর্তন">
-          <span class="font-size-label">লেখার আকার:</span>
           <button type="button" class="font-btn" id="btn-font-dec" title="ছোট করুন">অ-</button>
           <button type="button" class="font-btn" id="btn-font-reset" title="স্বাভাবিক আকার">অ</button>
           <button type="button" class="font-btn" id="btn-font-inc" title="বড় করুন">অ+</button>
@@ -710,7 +796,12 @@
         </div>
       </div>
 
-      <div class="reader-modal-body">
+      <!-- Live Reading Progress Bar -->
+      <div class="reading-progress-track" aria-hidden="true">
+        <div class="reading-progress-fill" id="reading-progress-fill"></div>
+      </div>
+
+      <div class="reader-modal-body" id="reader-modal-body">
         <h2 class="modal-headline" id="modal-headline"></h2>
         <p class="modal-deck" id="modal-deck"></p>
 
@@ -719,8 +810,14 @@
           <span id="modal-date"></span>
         </div>
 
+        <div class="modal-action-row">
+          <button type="button" class="modal-action-btn" id="btn-modal-bookmark">🔖 সংরক্ষণ করুন</button>
+          <button type="button" class="modal-action-btn" id="btn-modal-share">↗ শেয়ার করুন</button>
+          <button type="button" class="modal-action-btn" id="btn-modal-speak">🔊 শুনুন</button>
+        </div>
+
         <figure class="modal-figure" id="modal-figure">
-          <img id="modal-img" src="" alt="" />
+          <img id="modal-img" alt="" title="বড় করে দেখতে ক্লিক করুন" />
           <figcaption id="modal-caption"></figcaption>
         </figure>
 
@@ -737,6 +834,49 @@
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- =======================================================
+       LIVE SEARCH MODAL
+       ======================================================= -->
+  <div class="modal-backdrop" id="search-modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-label="সংবাদ অনুসন্ধান">
+    <div class="utility-modal">
+      <div class="utility-modal-header">
+        <h3>🔍 সংবাদ অনুসন্ধান (সব ৪ পৃষ্ঠা)</h3>
+        <button type="button" class="modal-close-btn" id="search-close-btn" aria-label="বন্ধ করুন">×</button>
+      </div>
+      <div class="search-input-wrap">
+        <input type="search" id="search-input" class="search-input" placeholder="যেমন: এআই, রাজনীতি, গ্যাস, ইউক্রেন, সিএসই..." autocomplete="off" />
+      </div>
+      <div class="utility-list" id="search-results-list"></div>
+    </div>
+  </div>
+
+  <!-- =======================================================
+       SAVED ARTICLES (BOOKMARKS) MODAL
+       ======================================================= -->
+  <div class="modal-backdrop" id="saved-modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-label="সংরক্ষিত সংবাদ">
+    <div class="utility-modal">
+      <div class="utility-modal-header">
+        <h3>🔖 সংরক্ষিত সংবাদ</h3>
+        <button type="button" class="modal-close-btn" id="saved-close-btn" aria-label="বন্ধ করুন">×</button>
+      </div>
+      <div class="utility-list" id="saved-articles-list"></div>
+    </div>
+  </div>
+
+  <!-- =======================================================
+       FULL-SCREEN PHOTO ZOOM LIGHTBOX
+       ======================================================= -->
+  <div class="lightbox-backdrop" id="photo-lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="ছবি জুম">
+    <div class="lightbox-controls">
+      <button type="button" class="tool-icon-btn" id="lightbox-zoom-toggle" title="জুম পরিবর্তন">🔍 ২×</button>
+      <button type="button" class="modal-close-btn" id="lightbox-close-btn" aria-label="বন্ধ করুন">×</button>
+    </div>
+    <div class="lightbox-img-wrap">
+      <img id="lightbox-img" alt="" />
+    </div>
+    <div class="lightbox-caption" id="lightbox-caption"></div>
   </div>
 
   <script src="articles.js"></script>
