@@ -2,12 +2,12 @@
    রবিরেখা (Robirekha) — Offline-Ready Service Worker (PWA v7)
    ========================================================= */
 
-const CACHE_NAME = 'robirekha-v8';
+const CACHE_NAME = 'robirekha-v9';
 
 const CORE_ASSETS = [
   './',
   './index.html',
-  './fonts/fonts.css?v=8',
+  './fonts/fonts.css?v=9',
   './fonts/hind-siliguri-500-bengali.woff2',
   './fonts/hind-siliguri-500-latin.woff2',
   './fonts/hind-siliguri-700-bengali.woff2',
@@ -18,9 +18,9 @@ const CORE_ASSETS = [
   './fonts/noto-serif-bengali-700-latin.woff2',
   './fonts/noto-serif-bengali-900-bengali.woff2',
   './fonts/noto-serif-bengali-900-latin.woff2',
-  './styles.css?v=8',
-  './articles.js?v=8',
-  './app.js?v=8',
+  './styles.css?v=9',
+  './articles.js?v=9',
+  './app.js?v=9',
   './data/latest.json',
   './data/editions.json',
   './manifest.json',

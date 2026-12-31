@@ -27,9 +27,9 @@
     4: 'সিএসই ও প্রযুক্তি'
   };
   const THEMES = [
-    { id: 'light', icon: '☀', label: 'সাদা', toast: 'সাদা মোড চালু হয়েছে', color: '#141a21' },
-    { id: 'sepia', icon: '📜', label: 'কাগজ', toast: 'উষ্ণ কাগজ মোড চালু হয়েছে', color: '#2b221a' },
-    { id: 'dark', icon: '🌙', label: 'রাত', toast: 'রাতের ডার্ক মোড চালু হয়েছে', color: '#0d1117' }
+    { id: 'light', icon: '☀', label: 'Light', toast: 'Light Mode চালু হয়েছে', color: '#141a21' },
+    { id: 'sepia', icon: '📜', label: 'Paper', toast: 'Warm Paper Mode চালু হয়েছে', color: '#2b221a' },
+    { id: 'dark', icon: '🌙', label: 'Dark', toast: 'Dark Mode চালু হয়েছে', color: '#0d1117' }
   ];
   const FONT_SIZES = [15, 17, 19, 21, 24];
   const FONT_LABELS = ['ছোট', 'মাঝারি', 'স্বাভাবিক', 'বড়', 'অতি বড়'];
@@ -404,7 +404,7 @@
             </div>
           </div>
 
-          <div class="skybox-mobile-heading" aria-hidden="true">ভেতরের পাতায় আজ <span>ট্যাপ করে পড়ুন</span></div>
+          <div class="skybox-mobile-heading" aria-hidden="true">আজকের Top Highlights <span>Tap to read</span></div>
           <div class="skybox-strip" aria-label="আজকের প্রধান আকর্ষণ">
             <div class="skybox-photo-left">
               ${renderPicture(sky.leftPhoto.base, sky.leftPhoto.width, sky.leftPhoto.height, sky.leftPhoto.alt, { eager: true, sizes: '(max-width: 640px) 120px, 145px', title: sky.leftPhoto.title })}
@@ -514,7 +514,7 @@
             </aside>
 
             <aside class="most-read-box">
-              <h4><span>🔥 সর্বাধিক পঠিত</span><span style="font-size:11px;color:var(--pa-muted);">সব ৪ পাতা</span></h4>
+              <h4><span>🔥 Most Read (সর্বাধিক পঠিত)</span><span style="font-size:11px;color:var(--pa-muted);">All 4 Pages</span></h4>
               <ol class="most-read-list" id="most-read-list"></ol>
             </aside>
 
@@ -845,7 +845,7 @@
               <span class="read-more-chip">বিস্তারিত পড়ুন →</span>
             </article>
             <div class="cse-tips-box">
-              <div style="font-family:var(--font-sans);font-size:13.5px;font-weight:800;color:var(--pa-blue-dark);margin-bottom:5px;">২০২৭-এ সিএসই শিক্ষার্থীদের ৪টি মূল দক্ষতা</div>
+              <div style="font-family:var(--font-sans);font-size:13.5px;font-weight:800;color:var(--pa-blue-dark);margin-bottom:5px;">2027-এ CSE Students-দের Must-Have 4 Skills</div>
               <ul class="pa-bullet-list">
                 ${(ed.p4CseSkills || []).map((sk) => `<li><strong>${esc(sk.label)}:</strong> ${esc(sk.text)}</li>`).join('')}
               </ul>
@@ -969,10 +969,10 @@
     epaperModeBtn.addEventListener('click', () => {
       const enabled = document.body.classList.toggle('epaper-print-mode');
       epaperModeBtn.classList.toggle('active-toggle', enabled);
-      epaperModeBtn.textContent = enabled ? 'মোবাইল ভিউ' : 'ই-পেপার';
-      epaperModeBtn.setAttribute('aria-label', enabled ? 'মোবাইল ভিউতে ফিরুন' : 'ই-পেপার প্রিন্ট ভিউ');
-      epaperModeBtn.setAttribute('title', enabled ? 'মোবাইল ভিউতে ফিরুন' : 'ই-পেপার প্রিন্ট ভিউ');
-      showToast(enabled ? 'প্রিন্ট ই-পেপার ভিউ চালু — বামে/ডানে স্ক্রল করুন' : 'মোবাইল রিডার ভিউতে ফিরেছেন');
+      epaperModeBtn.textContent = enabled ? 'Mobile View' : 'E-Paper';
+      epaperModeBtn.setAttribute('aria-label', enabled ? 'Switch to Mobile View' : 'Switch to E-Paper View');
+      epaperModeBtn.setAttribute('title', enabled ? 'Switch to Mobile View' : 'Switch to E-Paper View');
+      showToast(enabled ? 'E-Paper Print View চালু — বামে/ডানে scroll করুন' : 'Mobile Reader View-তে ফিরেছেন');
     });
   }
 
@@ -1036,7 +1036,7 @@
     if (modalBookmarkBtn && currentArticleId) {
       const isSaved = savedIds.includes(currentArticleId);
       modalBookmarkBtn.classList.toggle('saved-active', isSaved);
-      modalBookmarkBtn.textContent = isSaved ? '🔖 সংরক্ষিত' : '🔖 সংরক্ষণ করুন';
+      modalBookmarkBtn.textContent = isSaved ? '🔖 Saved' : '🔖 Save';
     }
     try { localStorage.setItem('robirekha_saved', JSON.stringify(savedIds)); } catch (_) {}
   }

@@ -26,8 +26,8 @@
   <title>রবিরেখা — ডিজিটাল বাংলা দৈনিক (৪ পৃষ্ঠার সংস্করণ)</title>
 
   <!-- 100% Self-Hosted Offline Bengali WOFF2 Fonts -->
-  <link rel="stylesheet" href="fonts/fonts.css?v=8" />
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="fonts/fonts.css?v=9" />
+  <link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body>
 
@@ -66,23 +66,23 @@
 
       <!-- Utility Actions: Archive, Bookmarks, Theme, Mobile E-Paper View, Prev/Next -->
       <div class="toolbar-actions">
-        <button class="tool-icon-btn" id="btn-open-archive" type="button" title="পুরোনো সংখ্যা দেখুন" aria-label="পুরোনো সংখ্যা">
+        <button class="tool-icon-btn" id="btn-open-archive" type="button" title="Edition Archive" aria-label="Edition Archive">
           <span aria-hidden="true">📅</span>
-          <span class="tool-label-desktop">সংখ্যা</span>
+          <span class="tool-label-desktop">Edition</span>
         </button>
 
-        <button class="tool-icon-btn" id="btn-open-saved" type="button" title="সংরক্ষিত সংবাদ" aria-label="সংরক্ষিত সংবাদ">
+        <button class="tool-icon-btn" id="btn-open-saved" type="button" title="Saved News" aria-label="Saved News">
           <span aria-hidden="true">🔖</span>
           <span class="saved-badge" id="saved-count-badge">০</span>
         </button>
 
-        <button class="tool-icon-btn" id="btn-cycle-theme" type="button" title="থিম পরিবর্তন (সাদা / কাগজ / রাত)" aria-label="থিম পরিবর্তন">
+        <button class="tool-icon-btn" id="btn-cycle-theme" type="button" title="Switch Theme (Light / Paper / Dark)" aria-label="Switch Theme">
           <span id="theme-icon" aria-hidden="true">☀</span>
-          <span id="theme-label">সাদা</span>
+          <span id="theme-label">Light</span>
         </button>
 
-        <button class="tool-icon-btn epaper-mode-btn" id="btn-epaper-mode" type="button" title="ই-পেপার প্রিন্ট ভিউ" aria-label="ই-পেপার প্রিন্ট ভিউ">
-          <span>ই-পেপার</span>
+        <button class="tool-icon-btn epaper-mode-btn" id="btn-epaper-mode" type="button" title="E-Paper Print View" aria-label="E-Paper Print View">
+          <span>E-Paper</span>
         </button>
 
         <button class="tool-icon-btn desktop-only-btn" id="btn-prev-page" type="button" disabled aria-label="পূর্ববর্তী পৃষ্ঠা" title="পূর্ববর্তী পৃষ্ঠা (←)">‹</button>
@@ -175,37 +175,37 @@
         </div>
 
         <div class="modal-action-row">
-          <button type="button" class="modal-action-btn" id="btn-modal-bookmark">🔖 সংরক্ষণ করুন</button>
-          <button type="button" class="modal-action-btn" id="btn-modal-share">↗ শেয়ার করুন</button>
-          <button type="button" class="modal-action-btn" id="btn-modal-speak">🔊 শুনুন</button>
-          <a class="modal-action-btn modal-source-link" id="modal-source-link" href="#" target="_blank" rel="noopener noreferrer">✓ মূল সূত্র ↗</a>
+          <button type="button" class="modal-action-btn" id="btn-modal-bookmark">🔖 Save</button>
+          <button type="button" class="modal-action-btn" id="btn-modal-share">↗ Share</button>
+          <button type="button" class="modal-action-btn" id="btn-modal-speak">🔊 Listen</button>
+          <a class="modal-action-btn modal-source-link" id="modal-source-link" href="#" target="_blank" rel="noopener noreferrer">✓ Source ↗</a>
         </div>
 
         <figure class="modal-figure" id="modal-figure">
-          <img id="modal-img" alt="" title="বড় করে দেখতে ক্লিক করুন" />
+          <img id="modal-img" alt="" title="Tap to zoom" />
           <figcaption id="modal-caption"></figcaption>
         </figure>
 
         <div class="modal-highlights" id="modal-highlights">
-          <h4>সংক্ষেপে মূল কথা</h4>
+          <h4>TL;DR • Key Takeaways</h4>
           <ul id="modal-highlights-list"></ul>
         </div>
 
         <div class="modal-article-content" id="modal-article-content"></div>
 
         <!-- Reader Story Reactions -->
-        <div class="reactions-bar" id="reactions-bar" aria-label="পাঠকের প্রতিক্রিয়া">
-          <span class="reactions-label">এই সংবাদে আপনার প্রতিক্রিয়া:</span>
+        <div class="reactions-bar" id="reactions-bar" aria-label="Your Reaction">
+          <span class="reactions-label">এই নিউজটা কেমন লাগলো? (React)</span>
           <div class="reactions-btns">
-            <button type="button" class="reaction-btn" data-reaction="important">👍 গুরুত্বপূর্ণ <span class="reaction-count">০</span></button>
-            <button type="button" class="reaction-btn" data-reaction="concern">⚠️ উদ্বেগজনক <span class="reaction-count">০</span></button>
-            <button type="button" class="reaction-btn" data-reaction="positive">👏 ভালো উদ্যোগ <span class="reaction-count">০</span></button>
+            <button type="button" class="reaction-btn" data-reaction="important">👍 Important <span class="reaction-count">০</span></button>
+            <button type="button" class="reaction-btn" data-reaction="concern">⚠️ Concerning <span class="reaction-count">০</span></button>
+            <button type="button" class="reaction-btn" data-reaction="positive">👏 Good Move <span class="reaction-count">০</span></button>
           </div>
         </div>
 
         <div class="modal-story-nav">
-          <button type="button" class="modal-story-btn" id="btn-modal-prev-story">‹ আগের সংবাদ</button>
-          <button type="button" class="modal-story-btn" id="btn-modal-next-story">পরের সংবাদ ›</button>
+          <button type="button" class="modal-story-btn" id="btn-modal-prev-story">‹ Prev Story</button>
+          <button type="button" class="modal-story-btn" id="btn-modal-next-story">Next Story ›</button>
         </div>
       </div>
     </div>
@@ -251,7 +251,7 @@
     <div class="lightbox-caption" id="lightbox-caption"></div>
   </div>
 
-  <script src="articles.js?v=8"></script>
-  <script src="app.js?v=8"></script>
+  <script src="articles.js?v=9"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

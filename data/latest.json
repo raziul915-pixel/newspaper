@@ -2,10 +2,10 @@
   "meta": {
     "brand": "রবিরেখা",
     "domain": "www.robirekha.com",
-    "editionTag": "নগর সংস্করণ • যাচাইকৃত সংবাদ",
+    "editionTag": "Dhaka Edition • Verified News",
     "date": "2027-01-01",
     "issueNumber": 1,
-    "issueLabel": "বর্ষ ২৭, সংখ্যা ০১",
+    "issueLabel": "Vol. 27, Issue 01",
     "updatedAt": "2027-01-01T06:00:00+06:00"
   },
   "skybox": {
@@ -13,72 +13,72 @@
       "base": "images/p1_promo_left",
       "width": 514,
       "height": 690,
-      "alt": "প্রধানমন্ত্রী তারেক রহমান",
-      "title": "প্রধানমন্ত্রী তারেক রহমান (ছবি: উইকিমিডিয়া কমন্স)"
+      "alt": "PM Tarique Rahman",
+      "title": "PM Tarique Rahman (Photo: Wikimedia Commons)"
     },
     "rightPhoto": {
       "base": "images/p1_promo_right",
       "width": 640,
       "height": 426,
-      "alt": "আন্তর্জাতিক হ্যাকাথন ও সফটওয়্যার উদ্ভাবন",
-      "title": "হ্যাকাথন ও তরুণ প্রোগ্রামার (ছবি: উইকিমিডিয়া কমন্স)"
+      "alt": "International Hackathon & Young Developers",
+      "title": "Hackathon & Tech Builders (Photo: Wikimedia Commons)"
     },
     "cards": [
       {
-        "title": "২০৩৪ সালের মধ্যে ট্রিলিয়ন ডলার অর্থনীতির রোডম্যাপ",
-        "section": "জাতীয় স্বার্থ",
+        "title": "2034-এর মধ্যে $1 Trillion Economy-র 10-Year Roadmap",
+        "section": "National",
         "pageRef": "২",
         "goPage": 2
       },
       {
-        "title": "রাশিয়া-ইউক্রেন নববর্ষের যুদ্ধবিরতি ও বন্দি বিনিময়",
-        "section": "আন্তর্জাতিক",
+        "title": "Russia-Ukraine New Year Ceasefire ও শত শত Prisoner Swap",
+        "section": "World",
         "pageRef": "৩",
         "goPage": 3
       },
       {
-        "title": "এজেন্টিক এআই যুগে বদলে যাচ্ছে সিএসই ও সফটওয়্যার খাত",
-        "section": "সিএসই ও প্রযুক্তি",
+        "title": "Agentic AI যুগে বদলে যাচ্ছে BD Software Industry ও CSE Career",
+        "section": "CSE & Tech",
         "pageRef": "৪",
         "goPage": 4
       },
       {
-        "title": "বাংলাদেশের সেমিকন্ডাক্টর ও স্থানীয় এআই অবকাঠামো উদ্যোগ",
-        "section": "বিশেষ প্রতিবেদন",
+        "title": "Semiconductor Chip Design ও Local AI Infra-তে বাংলাদেশের নতুন Move",
+        "section": "Special Report",
         "pageRef": "১ ও ৪",
         "openArticle": "p1-special-cse"
       }
     ]
   },
   "agendaBox": {
-    "title": "যাচাইকৃত সূত্র নীতিমালা",
+    "title": "Verified Source Policy (আমাদের মানদণ্ড)",
     "items": [
-      { "label": "জাতীয় ও রাজনীতি", "text": "বাসস (BSS), প্রথম আলো, দ্য ডেইলি স্টার, বিডিনিউজ২৪, টিবিএস, নিউ এজ ও বণিক বার্তা।" },
-      { "label": "আন্তর্জাতিক", "text": "অ্যাসোসিয়েটেড প্রেস (AP), বিবিসি ওয়ার্ল্ড, দ্য গার্ডিয়ান ও সিবিসি নিউজ।" },
-      { "label": "সিএসই ও প্রযুক্তি", "text": "এমআইটি টেকনোলজি রিভিউ, আইইইই স্পেকট্রাম, মাইক্রোসফট, কম্পিউটার উইকলি ও বিবিসি টেক।" },
-      { "label": "মানদণ্ড", "text": "কোনো যাচাইবিহীন ব্লগ, গুজব বা কাল্পনিক সাক্ষাৎকার প্রকাশ করা হয় না।" }
+      { "label": "National & Politics", "text": "BSS (বাসস), Prothom Alo, The Daily Star, bdnews24, TBS, New Age ও Bonik Barta।" },
+      { "label": "International", "text": "Associated Press (AP), BBC World, The Guardian ও CBC News।" },
+      { "label": "CSE & Tech", "text": "MIT Tech Review, IEEE Spectrum, Microsoft, Computer Weekly ও BBC Tech।" },
+      { "label": "Zero Fake Policy", "text": "কোনো unverified blog, rumor বা fake interview এখানে publish হয় না।" }
     ]
   },
   "p2Stats": [
-    "নতুন গ্যাসকূপ প্রকল্প ব্যয় (একনেক / বাসস): <strong>৩৭৯ কোটি টাকা</strong>",
-    "ঢাকার বর্জ্য থেকে বিদ্যুৎ লক্ষ্য: <strong>১৬০+ মেগাওয়াট</strong>",
-    "লজিস্টিকস ব্যয় কমানোর লক্ষ্য: <strong>১৪% → এক অঙ্কে</strong>"
+    "নতুন ৩টা gas well project (ECNEC / BSS): <strong>৩৭৯ কোটি টাকা</strong>",
+    "Dhaka waste-to-energy target: <strong>160+ MW বিদ্যুৎ</strong>",
+    "Logistics cost কমানোর target: <strong>14% → Single Digit</strong>"
   ],
   "p3WorldSnapshot": [
-    { "label": "পূর্ব ইউরোপ (সিবিসি)", "text": "রাশিয়া-ইউক্রেন নববর্ষের অস্থায়ী যুদ্ধবিরতি ও শত শত বন্দি বিনিময়।" },
-    { "label": "আমেরিকা (এপি / গার্ডিয়ান)", "text": "কিউবায় মার্কিন সামরিক পদক্ষেপ ঘিরে কূটনৈতিক প্রতিক্রিয়া ও বাণিজ্য নীতিতে কড়াকড়ি।" },
-    { "label": "দক্ষিণ এশিয়া (সিবিসি)", "text": "কাশ্মীরে দশকের ভয়াবহতম তুষারপাত ও তুষারধসে উদ্ধার অভিযান।" }
+    { "label": "Eastern Europe (CBC)", "text": "Russia-Ukraine New Year temporary ceasefire ও শত শত prisoner swap।" },
+    { "label": "Americas (AP / Guardian)", "text": "Cuba-তে US military action নিয়ে global backlash ও US-এ Chinese car ban।" },
+    { "label": "South Asia (CBC)", "text": "Kashmir-এ দশকের সবচেয়ে ভয়াবহ snowfall ও avalanche-এ rescue ops।" }
   ],
   "p4TechSnapshot": [
-    { "label": "গিটহাব প্রবৃদ্ধি", "text": "নতুন ডেভেলপার অ্যাকাউন্ট বৃদ্ধিতে বিশ্বের দ্রুততম বর্ধনশীল দেশগুলোর তালিকায় বাংলাদেশ।" },
-    { "label": "সেমিকন্ডাক্টর (বাসস)", "text": "সফটওয়্যারের পাশাপাশি চিপ ডিজাইন ও ভেরিফিকেশনে জোর দিচ্ছে বিএসআইএ ও সরকার।" },
-    { "label": "গবেষণা (এমআইটি)", "text": "স্বয়ংক্রিয় এজেন্ট ও ফর্মাল প্রুফ অ্যাসিস্ট্যান্ট লিন (Lean)-এ জটিল গাণিতিক প্রমাণ।" }
+    { "label": "GitHub Boom", "text": "নতুন GitHub developer growth-এ বিশ্বের fastest-growing দেশগুলোর তালিকায় বাংলাদেশ।" },
+    { "label": "Semiconductors (BSS)", "text": "শুধু software না, chip design ও verification-এও focus করছে BSIA ও govt।" },
+    { "label": "CS Research (MIT)", "text": "AI agents এখন Lean proof assistant-এ complex math theorem prove করছে।" }
   ],
   "p4CseSkills": [
-    { "label": "যুক্তিনির্ভর সিস্টেম ডিজাইন", "text": "সাধারণ সিনট্যাক্সের বদলে অ্যালগরিদমিক যুক্তি ও আর্কিটেকচার বোঝা (টিবিএস / নিউ এজ)।" },
-    { "label": "এআই এজেন্ট ভেরিফিকেশন", "text": "স্বয়ংক্রিয় এআই কোড যাচাই, টেস্টিং ও সাইবার নিরাপত্তা নিশ্চিত করা।" },
-    { "label": "চিপ ডিজাইন ও ডেটা ইঞ্জিনিয়ারিং", "text": "সেমিকন্ডাক্টর ভেরিফিকেশন ও স্থানীয় ক্লাউড-নেটিভ এআই দক্ষতা।" },
-    { "label": "ইংরেজি ও ওপেন-সোর্স", "text": "স্পষ্ট প্রযুক্তিগত ইংরেজি যোগাযোগ ও গিটহাবে বাস্তব প্রজেক্টে অবদান।" }
+    { "label": "System Design & Logic", "text": "শুধু syntax মুখস্থ না করে algorithmic reasoning আর scalable architecture বোঝা (TBS / New Age)।" },
+    { "label": "AI Agent Verification", "text": "AI-generated code audit করা, automated testing আর security check জানা।" },
+    { "label": "Chip Design & Local Cloud", "text": "Semiconductor verification, data engineering আর cloud-native AI deployment।" },
+    { "label": "Open-Source & English", "text": "GitHub-এ real project contribution আর clear technical English communication।" }
   ],
   "seedReads": {
     "p1-lead-unity": 48,
@@ -90,443 +90,443 @@
   },
   "articles": {
     "p1-lead-unity": {
-      "section": "প্রথম পাতা • রাজনীতি",
-      "badge": "রাজনীতি",
+      "section": "Front Page • Politics",
+      "badge": "Politics",
       "page": 1,
-      "readTime": "৪ মিনিট",
-      "sourceName": "প্রথম আলো, টিবিএস ও বিডিনিউজ২৪",
+      "readTime": "৩ min read",
+      "sourceName": "Prothom Alo, TBS & bdnews24",
       "sourceUrl": "https://www.prothomalo.com/politics",
-      "headline": "যমুনায় সর্বদলীয় জরুরি বৈঠক: জাতীয় ঐক্যে অটুট থাকার ঘোষণা",
-      "deck": "প্রধানমন্ত্রী তারেক রহমানের আহ্বানে বিএনপি, জামায়াতে ইসলামী, এনসিপি ও সমমনা দলগুলোর শীর্ষ নেতাদের বৈঠকে শর্তহীন রাজনৈতিক ঐক্যের সিদ্ধান্ত",
-      "byline": "সূত্র: প্রথম আলো, টিবিএস ও বিডিনিউজ২৪",
-      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "headline": "Jamuna-তে All-Party Emergency Meeting: National Unity-তে একসাথে থাকার ঘোষণা",
+      "deck": "PM Tarique Rahman-এর ডাকে BNP, Jamaat, NCP ও allied দলগুলোর top leader-দের বৈঠকে unconditional political unity-র decision",
+      "byline": "Source: Prothom Alo, TBS & bdnews24",
+      "date": "Friday, 1 Jan 2027",
       "image": "images/p1_hero.jpg",
       "imageBase": "images/p1_hero",
       "imageWidth": 1100,
       "imageHeight": 681,
-      "imageAlt": "জাতীয় সংসদ ভবন, ঢাকা",
-      "caption": "দৃশ্য: জাতীয় সংসদ ভবন, ঢাকা। যমুনায় সর্বদলীয় জরুরি বৈঠক ও সংসদীয় রাজনীতি ঘিরে শীর্ষ দলগুলোর তৎপরতা। ফাইল ছবি: উইকিমিডিয়া কমন্স",
+      "imageAlt": "Jatiya Sangsad Bhaban, Dhaka",
+      "caption": "দৃশ্য: জাতীয় সংসদ ভবন, ঢাকা। Jamuna-তে all-party emergency meeting ও parliamentary politics ঘিরে শীর্ষ দলগুলোর তৎপরতা। File Photo: Wikimedia Commons",
       "highlights": [
-        "রাষ্ট্রীয় অতিথি ভবন যমুনায় প্রধানমন্ত্রী তারেক রহমানের সভাপতিত্বে সর্বদলীয় জরুরি বৈঠক।",
-        "বিএনপি, প্রধান বিরোধী দল জামায়াতে ইসলামী ও জাতীয় নাগরিক পার্টি (এনসিপি)-র শীর্ষ নেতারা অংশ নেন।",
-        "সীমান্তবর্তী উত্তেজনা ও নিরাপত্তা উদ্বেগের প্রেক্ষাপটে শর্তহীন রাজনৈতিক ঐক্য বজায় রাখার ঘোষণা।"
+        "State Guest House Jamuna-তে PM Tarique Rahman-এর সভাপতিত্বে emergency all-party meeting।",
+        "BNP, main opposition Jamaat-e-Islami এবং National Citizen Party (NCP)-এর top leader-রা অংশ নেন।",
+        "Border tension ও security concern-এর মধ্যে unconditional unity ও joint positioning ধরে রাখার ঘোষণা।"
       ],
       "paragraphs": [
-        "দেশের সমসাময়িক রাজনৈতিক পরিস্থিতি ও নিরাপত্তা উদ্বেগের প্রেক্ষাপটে রাষ্ট্রীয় অতিথি ভবন যমুনায় জরুরি সর্বদলীয় বৈঠক আহ্বান করেন প্রধানমন্ত্রী ও বিএনপি চেয়ারম্যান তারেক রহমান। বৈঠকে সংসদের প্রধান বিরোধী দল বাংলাদেশ জামায়াতে ইসলামী, জুলাই অভ্যুত্থান থেকে উঠে আসা জাতীয় নাগরিক পার্টি (এনসিপি) এবং সমমনা ফ্যাসিবাদবিরোধী দলগুলোর শীর্ষ নেতারা অংশ নেন।",
-        "প্রথম আলো ও দ্য বিজনেস স্ট্যান্ডার্ডের প্রতিবেদন অনুযায়ী, সাবেক প্রধানমন্ত্রী শেখ হাসিনার ভারত থেকে দেশে ফেরার ঘোষণা ও সীমান্তবর্তী তৎপরতাকে কেন্দ্র করে সৃষ্ট উত্তেজনার পরিপ্রেক্ষিতে বৈঠকে দলগুলো শর্তহীন রাজনৈতিক ঐক্য ও যৌথ অবস্থান বজায় রাখার বিষয়ে একমত হয়।",
-        "জাতীয় সংসদ নির্বাচনে বিএনপির নিরঙ্কুশ সংখ্যাগরিষ্ঠতা অর্জনের পর গঠিত সরকারে তারেক রহমান প্রধানমন্ত্রীর দায়িত্ব পালন করছেন; সংসদে প্রধান বিরোধী দলের অবস্থানে রয়েছে জামায়াতে ইসলামী এবং সংসদ ও রাজপথে গুরুত্বপূর্ণ ভূমিকা রাখছে এনসিপি।"
+        "দেশের বর্তমান political situation আর security concern নিয়ে State Guest House Jamuna-তে একটা high-stakes all-party emergency meeting ডাকেন Prime Minister এবং BNP Chairman Tarique Rahman। এই meeting-এ Parliament-এর main opposition দল Bangladesh Jamaat-e-Islami, July uprising থেকে উঠে আসা National Citizen Party (NCP) এবং allied anti-fascist দলগুলোর top leader-রা উপস্থিত ছিলেন।",
+        "Prothom Alo আর The Business Standard (TBS)-এর report অনুযায়ী, former PM Sheikh Hasina-র India থেকে return করার announcement আর border area-র tension-কে ঘিরে তৈরি হওয়া security concern-এর কারণে দলগুলো unconditional political unity আর joint street positioning বজায় রাখার সিদ্ধান্ত নিয়েছে।",
+        "13th National Parliamentary Election-এ BNP landslide majority নিয়ে government form করার পর Tarique Rahman PM হিসেবে দায়িত্ব নিয়েছেন; Parliament-এ principal opposition role-এ আছে Jamaat-e-Islami এবং legislature ও রাজপথে key political player হিসেবে কাজ করছে NCP।"
       ]
     },
     "p1-border-diplomacy": {
-      "section": "প্রথম পাতা • রাজনীতি ও কূটনীতি",
+      "section": "Front Page • Diplomacy",
       "page": 1,
-      "readTime": "৩ মিনিট",
-      "sourceName": "দ্য ডেইলি স্টার ও টিবিএস",
+      "readTime": "২ min read",
+      "sourceName": "The Daily Star & TBS",
       "sourceUrl": "https://www.thedailystar.net/news/bangladesh",
-      "headline": "সীমান্ত উত্তেজনা ও কূটনৈতিক প্রতিবাদে ভারতীয় দূতকে তলব",
-      "deck": "পেট্রাপোল সীমান্তে উত্তেজনাকর পরিস্থিতির জেরে ঢাকার আনুষ্ঠানিক প্রতিবাদ; সীমান্তে যৌথ বাহিনীর কঠোর নিরাপত্তা ব্যবস্থা",
-      "byline": "সূত্র: দ্য ডেইলি স্টার ও টিবিএস",
-      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "headline": "Border tension-এর জেরে Indian envoy-কে তলব, Dhaka-র strong protest",
+      "deck": "Petrapole border-এ উত্তেজনার পর Bangladesh government-এর formal diplomatic protest; border-এ joint forces-এর strict security",
+      "byline": "Source: The Daily Star & TBS",
+      "date": "Friday, 1 Jan 2027",
       "image": "",
       "caption": "",
       "highlights": [
-        "পেট্রাপোল সীমান্তে শেখ হাসিনার প্রকাশ্য উপস্থিতি ও দেশে ফেরার চেষ্টার ঘটনায় ভারতীয় দূতকে তলব।",
-        "বাংলাদেশ সরকারের পক্ষ থেকে আনুষ্ঠানিক কূটনৈতিক প্রতিবাদ জানানো হয়েছে।",
-        "সীমান্তবর্তী এলাকায় বিচ্ছিন্ন সংঘর্ষের পর যৌথ বাহিনীর কঠোর নিরাপত্তা ব্যবস্থা জোরদার।"
+        "Petrapole border-এ Sheikh Hasina-র public appearance ও return attempt ঘিরে tension।",
+        "Dhaka-য় Indian envoy-কে তলব করে formal diplomatic protest জানিয়েছে সরকার।",
+        "Localized clashes-এর পর border area-তে joint forces-এর strict security measures।"
       ],
       "paragraphs": [
-        "পেট্রাপোল সীমান্তসংলগ্ন এলাকায় সাবেক প্রধানমন্ত্রী শেখ হাসিনার প্রকাশ্য উপস্থিতি এবং দেশে ফেরার চেষ্টাকে কেন্দ্র করে সৃষ্ট উত্তেজনার ঘটনায় ভারতীয় দূতকে তলব করে আনুষ্ঠানিক কূটনৈতিক প্রতিবাদ জানিয়েছে বাংলাদেশ সরকার।",
-        "দ্য ডেইলি স্টার ও দ্য বিজনেস স্ট্যান্ডার্ডের খবরে বলা হয়, সীমান্তবর্তী এলাকায় স্থানীয় পর্যায়ের বিচ্ছিন্ন সংঘর্ষের ঘটনার পর আইনশৃঙ্খলা পরিস্থিতি নিয়ন্ত্রণে রাখতে যৌথ বাহিনীর পক্ষ থেকে কঠোর নিরাপত্তা ব্যবস্থা গ্রহণ করা হয়েছে।"
+        "Petrapole border-এর ওপারে former PM Sheikh Hasina-র public appearance এবং দেশে return করার attempt-কে কেন্দ্র করে তৈরি হওয়া border tension-এর ঘটনায় Indian envoy-কে তলব করে strong diplomatic protest জানিয়েছে Bangladesh government।",
+        "The Daily Star ও TBS-এর report অনুযায়ী, border area-য় localized clashes-এর পর law and order পুরোপুরি control-এ রাখতে joint forces strict security measures নিয়েছে।"
       ]
     },
     "p1-parliament-bill": {
-      "section": "প্রথম পাতা • সংসদ ও আইন",
+      "section": "Front Page • Parliament",
       "page": 1,
-      "readTime": "৩ মিনিট",
-      "sourceName": "ইন্টারন্যাশনাল আইডিয়া ও দ্য ডেইলি স্টার",
+      "readTime": "২ min read",
+      "sourceName": "International IDEA & The Daily Star",
       "sourceUrl": "https://www.thedailystar.net/politics",
-      "headline": "সুপ্রিম কোর্টের বিচারক নিয়োগ অধ্যাদেশ বাতিল বিল সংসদে পাস",
-      "deck": "অন্তর্বর্তীকালীন বিচারক নিয়োগ কাউন্সিলসংক্রান্ত অধ্যাদেশ বাতিল করে প্রথাগত সাংবিধানিক কাঠামোয় প্রত্যাবর্তন",
-      "byline": "সূত্র: ইন্টারন্যাশনাল আইডিয়া ও দ্য ডেইলি স্টার",
-      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "headline": "Supreme Court judge appointment ordinance বাতিলের বিল Parliament-এ pass",
+      "deck": "Interim judicial appointment council ordinance repeal করে traditional constitutional framework-এ ফিরে গেল Parliament",
+      "byline": "Source: International IDEA & The Daily Star",
+      "date": "Friday, 1 Jan 2027",
       "image": "",
       "caption": "",
       "paragraphs": [
-        "ত্রয়োদশ জাতীয় সংসদের অধিবেশনে ‘সুপ্রিম কোর্ট জাজেস অ্যাপয়েন্টমেন্ট (রিপিল) বিল’ পাস হয়েছে। এর মাধ্যমে অন্তর্বর্তী সরকারের সময়ে জারি করা স্বাধীন বিচারক নিয়োগ কাউন্সিলসংক্রান্ত অধ্যাদেশটি বাতিল করা হলো।",
-        "ইন্টারন্যাশনাল আইডিয়ার সাংবিধানিক ট্র্যাকার ও দ্য ডেইলি স্টারের প্রতিবেদনে বলা হয়েছে, নতুন এই আইনের ফলে উচ্চ আদালতের বিচারক নিয়োগের প্রক্রিয়া পুনরায় বাংলাদেশের প্রথাগত সাংবিধানিক কাঠামোতে ফিরে এসেছে।"
+        "13th National Parliament-এ 'Supreme Court Judges Appointment (Repeal) Bill' pass হয়েছে। এর ফলে interim administration-এর সময় করা independent judicial appointment council সংক্রান্ত ordinance-টা repeal হয়ে গেল।",
+        "International IDEA-র constitutional tracker ও The Daily Star-এর report অনুযায়ী, এই নতুন bill-এর মাধ্যমে উচ্চ আদালতের judge appointment process আবার বাংলাদেশের traditional constitutional framework-এ ফিরে এসেছে।"
       ]
     },
     "p1-parliament-watch": {
-      "section": "প্রথম পাতা • সংসদ পর্যবেক্ষণ",
+      "section": "Front Page • Accountability",
       "page": 1,
-      "readTime": "২ মিনিট",
-      "sourceName": "দ্য ডেইলি স্টার",
+      "readTime": "২ min read",
+      "sourceName": "The Daily Star",
       "sourceUrl": "https://www.thedailystar.net/politics",
-      "headline": "নবনির্বাচিত সংসদ সদস্যদের জবাবদিহি পর্যবেক্ষণে ‘দ্য পার্লামেন্ট ওয়াচ’",
-      "deck": "আইন প্রণয়ন কার্যক্রম, ঘোষিত সম্পদ বিবরণী ও সংসদীয় উপস্থিতি নজরদারিতে নাগরিক ও গণমাধ্যম উদ্যোগ",
-      "byline": "সূত্র: দ্য ডেইলি স্টার",
-      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "headline": "নতুন MP-দের assets ও work track করতে চালু হলো ‘The Parliament Watch’",
+      "deck": "Legislative performance, declared assets আর cabinet accountability monitor করছে media initiative",
+      "byline": "Source: The Daily Star",
+      "date": "Friday, 1 Jan 2027",
       "image": "",
       "caption": "",
       "paragraphs": [
-        "২০২৬ সালের ১২ ফেব্রুয়ারি অনুষ্ঠিত ত্রয়োদশ জাতীয় সংসদ নির্বাচনের পর নবনির্বাচিত সংসদ সদস্য ও মন্ত্রিসভার সদস্যদের আইন প্রণয়ন কার্যক্রম, ঘোষিত সম্পদ এবং জবাবদিহি পর্যবেক্ষণের জন্য ‘দ্য পার্লামেন্ট ওয়াচ’ শীর্ষক বিশেষ উদ্যোগ চালু করেছে দ্য ডেইলি স্টার।",
-        "নির্বাচনের পাশাপাশি অনুষ্ঠিত ঐতিহাসিক গণভোটে জুলাই সনদভিত্তিক সাংবিধানিক সংস্কারের পক্ষে জনগণের ব্যাপক সমর্থন পাওয়ার পর সংসদের ভেতরে স্বচ্ছতা ও জবাবদিহির বিষয়টি গুরুত্বের সঙ্গে পর্যবেক্ষণ করা হচ্ছে।"
+        "12 February 2026-এর general election-এর পর newly elected MP আর cabinet minister-দের legislative activity, declared assets এবং accountability track করতে 'The Parliament Watch' নামে special tracker চালু করেছে The Daily Star।",
+        "Election-এর সাথে হওয়া historic national referendum-এ July Charter constitutional reforms-এ ব্যাপক public approval পাওয়ার পর এখন Parliament-এর transparency নিয়ে সবার নজর।"
       ]
     },
     "p1-election-mandate": {
-      "section": "প্রথম পাতা • রাজনৈতিক কাঠামো",
+      "section": "Front Page • Parliament Map",
       "page": 1,
-      "readTime": "২ মিনিট",
-      "sourceName": "বিডিনিউজ২৪ ও দ্য ডেইলি স্টার",
+      "readTime": "২ min read",
+      "sourceName": "bdnews24 & The Daily Star",
       "sourceUrl": "https://bdnews24.com/politics",
-      "headline": "ত্রয়োদশ সংসদে দুই-তৃতীয়াংশ সংখ্যাগরিষ্ঠতা ও নতুন বিরোধী সমীকরণ",
-      "deck": "প্রায় ২০৯ আসনে বিএনপির নিরঙ্কুশ বিজয়; প্রধান বিরোধী দল হিসেবে জামায়াতে ইসলামী ও সংসদে সক্রিয় এনসিপি",
-      "byline": "সূত্র: বিডিনিউজ২৪ ও দ্য ডেইলি স্টার",
-      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "headline": "13th Parliament-এ BNP-র 2/3 majority, opposition-এ Jamaat ও সক্রিয় NCP",
+      "deck": "প্রায় ২০৯ আসনে landslide win নিয়ে সরকারে BNP; July uprising-এর পর প্রথম general election-এর নতুন equation",
+      "byline": "Source: bdnews24 & The Daily Star",
+      "date": "Friday, 1 Jan 2027",
       "image": "",
       "caption": "",
       "paragraphs": [
-        "জুলাই ২০২৪ অভ্যুত্থানের পর প্রথম সাধারণ নির্বাচনে (১২ ফেব্রুয়ারি ২০২৬) তারেক রহমানের নেতৃত্বাধীন বিএনপি প্রায় ২০৯টি আসন পেয়ে সংসদে দুই-তৃতীয়াংশ সংখ্যাগরিষ্ঠতা অর্জন করে সরকার গঠন করে।",
-        "বিডিনিউজ২৪ ও দ্য ডেইলি স্টারের তথ্য অনুযায়ী, আওয়ামী লীগ নির্বাচনে অংশগ্রহণের বাইরে থাকায় ত্রয়োদশ জাতীয় সংসদে প্রধান বিরোধী দলের ভূমিকা পালন করছে বাংলাদেশ জামায়াতে ইসলামী এবং জুলাই অভ্যুত্থান থেকে গঠিত এনসিপি একটি গুরুত্বপূর্ণ রাজনৈতিক শক্তি হিসেবে আবির্ভূত হয়েছে।"
+        "July 2024 uprising-এর পর প্রথম general election-এ (12 Feb 2026) Tarique Rahman-এর নেতৃত্বে BNP প্রায় ২০৯টা seat জিতে two-thirds majority নিয়ে government form করে।",
+        "bdnews24 ও The Daily Star-এর তথ্য অনুযায়ী, Awami League election-এর বাইরে থাকায় Parliament-এ main opposition হিসেবে আছে Bangladesh Jamaat-e-Islami এবং July movement থেকে আসা NCP গুরুত্বপূর্ণ political force হিসেবে ভূমিকা রাখছে।"
       ]
     },
     "p1-special-cse": {
-      "section": "বিশেষ প্রতিবেদন • প্রথম পাতা ও পৃষ্ঠা ৪",
+      "section": "Special Report • Page 1 & 4",
       "page": 1,
-      "readTime": "৫ মিনিট",
-      "sourceName": "বাসস (BSS), নিউ এজ ও টিবিএস",
+      "readTime": "৪ min read",
+      "sourceName": "BSS, New Age & TBS",
       "sourceUrl": "https://www.bssnews.net/",
-      "person": "বিশেষ প্রযুক্তি প্রতিবেদন",
-      "personFull": "সিএসই ও সেমিকন্ডাক্টর রূপান্তর",
-      "headline": "এজেন্টিক এআই যুগে বাংলাদেশের সিএসই ও সেমিকন্ডাক্টর খাতের নতুন চ্যালেঞ্জ",
-      "deck": "সস্তা কোডিং আউটসোর্সিং থেকে বেরিয়ে স্থানীয় এআই অবকাঠামো, ডেটা সার্বভৌমত্ব ও চিপ ডিজাইনে ঝুঁকছে দেশের প্রযুক্তি খাত",
-      "byline": "সূত্র: বাসস (BSS), নিউ এজ ও দ্য বিজনেস স্ট্যান্ডার্ড",
-      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "person": "Tech Deep Dive",
+      "personFull": "BD CSE & Semiconductor Shift",
+      "headline": "Agentic AI-এর যুগে বাংলাদেশের CSE ও Semiconductor Sector-এর নতুন Challenge",
+      "deck": "Low-cost coding outsourcing ছেড়ে local AI infrastructure, data sovereignty আর chip design-এর দিকে shift হচ্ছে দেশের tech industry",
+      "byline": "Source: BSS, New Age & TBS",
+      "date": "Friday, 1 Jan 2027",
       "image": "images/p1_interview.jpg",
       "imageBase": "images/p1_interview",
       "imageWidth": 760,
       "imageHeight": 1014,
-      "imageAlt": "আধুনিক কোয়ান্টাম ও কম্পিউটিং প্রযুক্তি প্রদর্শনী",
-      "caption": "আধুনিক কোয়ান্টাম ও কম্পিউটিং প্রযুক্তি প্রদর্শনী। ফাইল ছবি: উইকিমিডিয়া কমন্স",
+      "imageAlt": "Quantum & AI Computing Showcase",
+      "caption": "Quantum ও modern computing tech showcase। File Photo: Wikimedia Commons",
       "highlights": [
-        "এজেন্টিক এআইয়ের কারণে প্রথাগত ফ্রেশার আউটসোর্সিংয়ে চাপ; যৌক্তিক চিন্তা ও সিস্টেম ডিজাইনের চাহিদা বেড়েছে (নিউ এজ / টিবিএস)।",
-        "সরকারি ও খাত-সংশ্লিষ্ট উদ্যোগে সেমিকন্ডাক্টর চিপ ডিজাইনকে নতুন প্রবৃদ্ধির স্তম্ভ হিসেবে অগ্রাধিকার (বাসস)।",
-        "গিটহাবে নতুন ডেভেলপার প্রবৃদ্ধিতে বিশ্বের দ্রুততম বর্ধনশীল দেশগুলোর তালিকায় বাংলাদেশ।",
-        "সংবেদনশীল এন্টারপ্রাইজ ডেটা সুরক্ষায় দেশেই এআই মডেল প্রশিক্ষণের অবকাঠামো ও জাতীয় এআই নীতিমালার খসড়া।"
+        "Agentic AI-এর কারণে traditional fresher outsourcing hiring tight হয়েছে; এখন demand হচ্ছে system design আর strong logic-এর (New Age / TBS)।",
+        "Software-এর পাশাপাশি semiconductor chip design-কে নতুন growth pillar বানাতে কাজ করছে govt ও BSIA (BSS)।",
+        "নতুন GitHub account growth-এ global top list-এ আছে বাংলাদেশ।",
+        "Sensitive data বিদেশি server-এ না পাঠিয়ে দেশেই local AI training infra ও Draft National AI Policy-র কাজ চলছে।"
       ],
       "paragraphs": [
-        "কৃত্রিম বুদ্ধিমত্তা এখন সাধারণ চ্যাটবট পেরিয়ে স্বয়ংক্রিয় ‘এজেন্টিক এআই’ পর্যায়ে পৌঁছানোয় বাংলাদেশের সফটওয়্যার ও কম্পিউটার সায়েন্স (সিএসই) খাতে বড় ধরনের কাঠামোগত পরিবর্তন দেখা দিয়েছে। নিউ এজ ও দ্য বিজনেস স্ট্যান্ডার্ডের বিশ্লেষণে বলা হয়েছে, একজন অভিজ্ঞ প্রকৌশলী আধুনিক এআই এজেন্টের সহায়তায় একাধিক জুনিয়র ডেভেলপারের কাজ সম্পন্ন করতে পারায় প্রথাগত এন্ট্রি-লেভেল নিয়োগ সংকুচিত হয়েছে।",
-        "খাত-সংশ্লিষ্ট বিশেষজ্ঞরা বলছেন, এখন বাংলাদেশের সিএসই শিক্ষার্থী ও স্নাতকদের সামনে ‘অ্যাক্সেস বনাম ক্যাপাবিলিটি’ বা দক্ষতার ব্যবধান তৈরি হয়েছে। কেবল প্রোগ্রামিং সিনট্যাক্স জানা যথেষ্ট নয়; গভীর যৌক্তিক বিশ্লেষণ, সমালোচনামূলক চিন্তাশক্তি, সিস্টেম আর্কিটেকচার এবং সাবলীল ইংরেজি দক্ষতা এখন টিকে থাকার মূল শর্ত।",
-        "এই বাস্তবতায় ‘মিলিয়নএক্স বাংলাদেশ এআই বিল্ড-আ-থন’ এবং বিভিন্ন বিশ্ববিদ্যালয়ের বিশেষায়িত এআই ও ডেটা ইঞ্জিনিয়ারিং প্রোগ্রামগুলো দেশজুড়ে শিক্ষার্থীদের বাস্তব এআই অ্যাপ্লিকেশন নির্মাণে উৎসাহিত করছে। পাশাপাশি গিটহাবে নতুন ডেভেলপার বৃদ্ধিতে বিশ্বের অন্যতম দ্রুততম প্রবৃদ্ধি অর্জনকারী দেশে পরিণত হয়েছে বাংলাদেশ।",
-        "বাংলাদেশ সংবাদ সংস্থা (বাসস)-এর প্রতিবেদন অনুযায়ী, কেবল সফটওয়্যারের ওপর নির্ভর না করে উচ্চমূল্যের সেমিকন্ডাক্টর চিপ ডিজাইন ও ইলেকট্রনিকস হার্ডওয়্যার খাতকে নতুন রপ্তানি স্তম্ভ হিসেবে গড়ে তুলতে সরকার ও বাংলাদেশ সেমিকন্ডাক্টর ইন্ডাস্ট্রি অ্যাসোসিয়েশন (বিএসআইএ) যৌথভাবে কাজ করছে। একই সঙ্গে ডেটা সার্বভৌমত্ব বজায় রেখে দেশেই ক্লাউড-নেটিভ এআই মডেল প্রশিক্ষণের সক্ষমতা এবং খসড়া ‘জাতীয় এআই নীতিমালা’ চূড়ান্ত করার প্রক্রিয়া এগিয়ে চলেছে।"
+        "AI এখন simple chatbot phase পার করে autonomous 'Agentic AI' era-তে ঢুকে পড়ায় বাংলাদেশের software আর CSE industry-তে বড় structural shift চলছে। New Age আর The Business Standard-এর report অনুযায়ী, একজন senior engineer advanced AI agent (যেমন Claude বা autonomous coding workflows) use করে আগে কয়েকজন junior dev যা করত তা একাই করে ফেলছে—ফলে traditional fresher outsourcing hiring অনেকটা tight হয়ে গেছে।",
+        "Industry analyst-রা এটাকে বলছেন 'Capabilities vs. Access Gap'। সবার হাতেই এখন AI tools আছে, কিন্তু market-এ stand out করতে হলে শুধু syntax জানা enough না—দরকার strong logical reasoning, critical thinking, system architecture এবং clear English communication।",
+        "Good news হলো, বাংলাদেশের Gen-Z dev community খুব দ্রুত adapt করছে। Global level-এ নতুন GitHub account growth-এ বাংলাদেশ অন্যতম fastest-growing দেশ। পাশাপাশি 'MillionX Bangladesh AI Build-a-thon' এবং university-গুলোর নতুন AI ও Data Engineering tracks সারাদেশের students-দের real-world AI app বানাতে push করছে।",
+        "Bangladesh Sangbad Sangstha (BSS)-এর report অনুযায়ী, শুধু software service-এ আটকে না থেকে high-value semiconductor chip design ও hardware electronics-কে next big export sector বানাতে সরকার ও Bangladesh Semiconductor Industry Association (BSIA) কাজ করছে। সাথে data sovereignty বজায় রাখতে দেশেই local AI model training infrastructure এবং Draft National AI Policy এগিয়ে নেওয়া হচ্ছে।"
       ]
     },
     "p2-trillion-roadmap": {
-      "section": "জাতীয় স্বার্থ • অর্থনীতি ও অবকাঠামো",
-      "badge": "অর্থনীতি",
+      "section": "National • Economy & Infra",
+      "badge": "Economy",
       "page": 2,
-      "readTime": "৪ মিনিট",
-      "sourceName": "নিউ এজ, বণিক বার্তা ও দৈনিক ইনকিলাব",
+      "readTime": "৩ min read",
+      "sourceName": "New Age, Bonik Barta & Daily Inqilab",
       "sourceUrl": "https://www.newagebd.net/",
-      "headline": "২০৩৪ সালের মধ্যে ট্রিলিয়ন ডলার অর্থনীতির ১০ বছর মেয়াদি রোডম্যাপ",
-      "deck": "রপ্তানি বহুমুখীকরণ, লজিস্টিকস ব্যয় ১৪% থেকে এক অঙ্কে নামানো এবং বন্দর ও বিমানবন্দর আধুনিকায়নকে সর্বোচ্চ অগ্রাধিকার",
-      "byline": "সূত্র: নিউ এজ, বণিক বার্তা ও দৈনিক ইনকিলাব",
-      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "headline": "2034 সালের মধ্যে $1 Trillion Economy-র 10-Year Roadmap",
+      "deck": "Export diversification, port automation-এ logistics cost 14% থেকে single digit-এ নামানো আর Airport 3rd Terminal-এ mega focus",
+      "byline": "Source: New Age, Bonik Barta & Daily Inqilab",
+      "date": "Friday, 1 Jan 2027",
       "image": "images/p2_national_lead.jpg",
       "imageBase": "images/p2_national_lead",
       "imageWidth": 1100,
       "imageHeight": 619,
-      "imageAlt": "ঢাকা মেট্রোরেল, উত্তরা উত্তর স্টেশন",
-      "caption": "দৃশ্য: ঢাকা মেট্রোরেলের উত্তরা উত্তর স্টেশন। আধুনিক গণপরিবহন ও লজিস্টিকস অবকাঠামো দেশের অর্থনৈতিক রূপান্তরের মূল ভিত্তি। ফাইল ছবি: উইকিমিডিয়া কমন্স",
+      "imageAlt": "Dhaka Metro Rail Uttara North Station",
+      "caption": "দৃশ্য: Dhaka Metro Rail-এর Uttara North Station। Modern transit, port automation ও logistics infra আগামী ১০ বছরে দেশের economy-র main engine। File Photo: Wikimedia Commons",
       "highlights": [
-        "২০৩৪ সালের মধ্যে বাংলাদেশকে ১ ট্রিলিয়ন ডলারের অর্থনীতিতে উন্নীত করার ১০ বছর মেয়াদি সমন্বিত রোডম্যাপ (নিউ এজ)।",
-        "বন্দর অটোমেশন ও কনটেইনার টার্মিনাল সম্প্রসারণের মাধ্যমে লজিস্টিকস ব্যয় প্রায় ১৪% থেকে এক অঙ্কে নামানোর লক্ষ্য।",
-        "হযরত শাহজালাল আন্তর্জাতিক বিমানবন্দরের তৃতীয় টার্মিনাল ও আঞ্চলিক কনটেইনার নেটওয়ার্কে বাণিজ্য সম্প্রসারণ।",
-        "রপ্তানি বহুমুখীকরণ ও কৃষি-শিল্পায়নকে কাঠামোগত রূপান্তরের প্রধান ভিত্তি হিসেবে নির্ধারণ।"
+        "2034 সালের মধ্যে বাংলাদেশকে $1 Trillion economy বানানোর 10-year power, energy & economic roadmap (New Age)।",
+        "Port automation ও container terminal upgrade করে high logistics cost (~14%) single digit-এ নামানোর target।",
+        "Dhaka Airport 3rd Terminal আর regional container hub ঘিরে export-import speed বাড়ানো।",
+        "শুধু RMG না—agro-industrialization, tech আর export diversification-এ priority।"
       ],
       "paragraphs": [
-        "আগামী এক দশকে বাংলাদেশকে এক ট্রিলিয়ন ডলারের অর্থনীতিতে রূপান্তর করতে একটি সমন্বিত ১০ বছর মেয়াদি বিদ্যুৎ, জ্বালানি ও অর্থনৈতিক রোডম্যাপ প্রণয়ন করছে সরকার। নিউ এজের প্রতিবেদন অনুযায়ী, প্রধানমন্ত্রী তারেক রহমান এই কৌশলের রূপরেখা ঘোষণা করে কাঠামোগত রূপান্তর, রপ্তানি বহুমুখীকরণ, কৃষি-শিল্পায়ন ও আধুনিক লজিস্টিকস উন্নয়নের ওপর গুরুত্বারোপ করেছেন।",
-        "বণিক বার্তা ও দৈনিক ইনকিলাবের প্রতিবেদনে জানানো হয়েছে, বৈশ্বিক ভূরাজনৈতিক চ্যালেঞ্জ সত্ত্বেও বন্দর অটোমেশন ও আধুনিক কনটেইনার টার্মিনাল নির্মাণের মাধ্যমে দেশের উচ্চ লজিস্টিকস ব্যয় প্রায় ১৪ শতাংশ থেকে এক অঙ্কে নামিয়ে আনার উদ্যোগ নেওয়া হয়েছে।",
-        "একই সঙ্গে হযরত শাহজালাল আন্তর্জাতিক বিমানবন্দরের তৃতীয় টার্মিনাল এবং আঞ্চলিক কনটেইনার নেটওয়ার্কের অগ্রগতি আমদানি-রপ্তানি প্রক্রিয়া সহজতর করতে গুরুত্বপূর্ণ ভূমিকা রাখছে।"
+        "আগামী ১০ বছরে বাংলাদেশকে $1 Trillion economy-তে নিতে একটা comprehensive 10-year power, energy এবং economic roadmap তৈরি করছে সরকার। New Age-এর report অনুযায়ী, PM Tarique Rahman এই strategy announce করে structural transformation, export diversification, agro-industrialization এবং logistics upgrade-এর ওপর জোর দিয়েছেন।",
+        "Bonik Barta আর Daily Inqilab-এর report বলছে, global geopolitical headwinds থাকা সত্ত্বেও port automation আর container terminal expansion-এর মাধ্যমে দেশের high logistics cost প্রায় 14% থেকে single digit-এ নামিয়ে আনার কাজ চলছে।",
+        "পাশাপাশি Dhaka Airport-এর Third Terminal আর regional container network-এর progress foreign ও domestic trade-কে আরও fast করবে বলে আশা করা হচ্ছে।"
       ]
     },
     "p2-gas-wells": {
-      "section": "জাতীয় স্বার্থ • জ্বালানি নিরাপত্তা",
-      "badge": "জ্বালানি নিরাপত্তা",
+      "section": "National • Energy Security",
+      "badge": "Energy",
       "page": 2,
-      "readTime": "৩ মিনিট",
-      "sourceName": "বাংলাদেশ সংবাদ সংস্থা (বাসস / BSS)",
+      "readTime": "২ min read",
+      "sourceName": "BSS (বাসস)",
       "sourceUrl": "https://www.bssnews.net/",
-      "headline": "জ্বালানি নিরাপত্তা জোরদারে ৩৭৯ কোটি টাকায় নতুন তিন গ্যাসকূপ খনন",
-      "deck": "বাপেক্সের মাধ্যমে সুন্দলপুর-৫, সুবর্ণচর-১ ও নোয়াখালী-১ কূপ খননের অনুমোদন একনেকে; আমদানি-নির্ভরতা কমানোর উদ্যোগ",
-      "byline": "সূত্র: বাংলাদেশ সংবাদ সংস্থা (বাসস / BSS)",
-      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "headline": "Energy Security বাড়াতে ৩৭৯ কোটি টাকায় নতুন ৩টা Gas Well Drilling",
+      "deck": "ECNEC approve করল BAPEX-এর Sundalpur-5, Subarnachar-1 ও Noakhali-1 project; import reliance কমানোর লক্ষ্য",
+      "byline": "Source: BSS (বাসস)",
+      "date": "Friday, 1 Jan 2027",
       "image": "images/p2_national_energy.jpg",
       "imageBase": "images/p2_national_energy",
       "imageWidth": 840,
       "imageHeight": 630,
-      "imageAlt": "গ্যাসকূপ খনন ও ড্রিলিং রিগ",
-      "caption": "দৃশ্য: প্রাকৃতিক গ্যাস অনুসন্ধান ও কূপ খননের ড্রিলিং রিগ। প্রতীকী ছবি: উইকিমিডিয়া কমন্স",
+      "imageAlt": "Gas Exploration Drilling Rig",
+      "caption": "দৃশ্য: Natural gas exploration ও drilling rig। Symbolic Photo: Wikimedia Commons",
       "highlights": [
-        "একনেকে ৩৭৯ কোটি টাকা ব্যয়ে তিনটি নতুন গ্যাসকূপ খনন প্রকল্পের অনুমোদন (বাসস)।",
-        "বাপেক্সের তত্ত্বাবধানে সুন্দলপুর-৫, সুবর্ণচর-১ ও নোয়াখালী-১ কূপ খনন করা হবে।",
-        "বৈশ্বিক এলএনজি বাজারের অস্থিরতা মোকাবিলায় দেশীয় গ্যাস উত্তোলন বাড়ানোই মূল লক্ষ্য।"
+        "ECNEC থেকে ৩৭৯ কোটি টাকার ৩টা নতুন gas well drilling project approved (BSS)।",
+        "BAPEX drill করবে Sundalpur-5, Subarnachar-1 এবং Noakhali-1 কূপ।",
+        "Global LNG market volatility-র মাঝে local gas supply বাড়ানোই মূল টার্গেট।"
       ],
       "paragraphs": [
-        "আমদানি-নির্ভরতা কমানো এবং দেশীয় জ্বালানি নিরাপত্তা জোরদারে ৩৭৯ কোটি টাকা ব্যয়ে তিনটি নতুন গ্যাসকূপ খনন প্রকল্পের অনুমোদন দিয়েছে জাতীয় অর্থনৈতিক পরিষদের নির্বাহী কমিটি (একনেক)।",
-        "বাংলাদেশ সংবাদ সংস্থা (বাসস)-এর প্রতিবেদন অনুযায়ী, রাষ্ট্রায়ত্ত প্রতিষ্ঠান বাপেক্সের মাধ্যমে সুন্দলপুর-৫, সুবর্ণচর-১ এবং নোয়াখালী-১ কূপ খনন করা হবে। সফলভাবে বাস্তবায়িত হলে জাতীয় গ্রিডে প্রতিদিন অতিরিক্ত কয়েক মিলিয়ন ঘনফুট দেশীয় গ্যাস যুক্ত হবে।"
+        "Import-dependent LNG-র ওপর চাপ কমাতে আর local energy security বাড়াতে ৩৭৯ কোটি টাকার নতুন gas exploration project approve করেছে ECNEC।",
+        "Official national news agency BSS-এর report অনুযায়ী, state-owned BAPEX-এর মাধ্যমে Sundalpur-5, Subarnachar-1 এবং Noakhali-1—এই তিনটি নতুন gas well drill করা হবে। এতে national grid-এ প্রতিদিন অতিরিক্ত কয়েক মিলিয়ন ঘনফুট দেশীয় গ্যাস যোগ হবে।"
       ]
     },
     "p2-waste-energy": {
-      "section": "জাতীয় স্বার্থ • বিদ্যুৎ ও পরিবেশ",
-      "badge": "বিদ্যুৎ ও পরিবেশ",
+      "section": "National • Power & Green Tech",
+      "badge": "Power & Green",
       "page": 2,
-      "readTime": "৩ মিনিট",
-      "sourceName": "বাসস (BSS), টিবিএস ও প্রথম আলো",
+      "readTime": "২ min read",
+      "sourceName": "BSS, TBS & Prothom Alo",
       "sourceUrl": "https://www.bssnews.net/",
-      "headline": "ঢাকার বর্জ্য থেকে ১৬০ মেগাওয়াট বিদ্যুৎ ও শিল্পাঞ্চলে গ্রিড আধুনিকায়ন",
-      "deck": "আমিনবাজার ও মাতুয়াইল ল্যান্ডফিলে বর্জ্য-বিদ্যুৎ প্রকল্প এবং গাজীপুর-নারায়ণগঞ্জে পল্লী বিদ্যুৎ নেটওয়ার্ক উন্নয়নে বড় বিনিয়োগ",
-      "byline": "সূত্র: বাসস (BSS), টিবিএস ও প্রথম আলো",
-      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "headline": "Dhaka-র waste থেকে 160+ MW বিদ্যুৎ ও industrial belt-এ Smart Grid Upgrade",
+      "deck": "Aminbazar-Matuail waste-to-energy project এবং Gazipur-Narayanganj-এ Palli Bidyut distribution upgrade",
+      "byline": "Source: BSS, TBS & Prothom Alo",
+      "date": "Friday, 1 Jan 2027",
       "image": "",
       "caption": "",
       "paragraphs": [
-        "ঢাকার আমিনবাজার ও মাতুয়াইল ল্যান্ডফিলের পৌর বর্জ্য ব্যবহার করে ১৬০ মেগাওয়াটের বেশি বিদ্যুৎ উৎপাদনের লক্ষ্য নিয়ে বৃহৎ বর্জ্য-থেকে-বিদ্যুৎ (ওয়েস্ট-টু-এনার্জি) প্রকল্প বাস্তবায়নের কাজ এগিয়ে চলেছে।",
-        "বাসস, দ্য বিজনেস স্ট্যান্ডার্ড ও প্রথম আলোর প্রতিবেদন অনুযায়ী, ক্রমবর্ধমান শিল্প-কারখানার চাহিদা ও সৌরবিদ্যুৎ সমন্বয়ের লক্ষ্যে গাজীপুর, নারায়ণগঞ্জ ও আশপাশের পল্লী বিদ্যুৎ সমিতিগুলোর বিতরণ লাইন আধুনিকায়নে বহু কোটি টাকার প্রকল্প অনুমোদন দেওয়া হয়েছে। পাশাপাশি পার্বত্য চট্টগ্রাম, সিলেট ও চট্টগ্রাম অঞ্চলেও বিতরণ নেটওয়ার্ক সম্প্রসারণ অনুমোদন পেয়েছে।"
+        "ঢাকার Aminbazar আর Matuail landfill-এর municipal waste থেকে 160 MW-এর বেশি বিদ্যুৎ উৎপাদনের জন্য বড় waste-to-energy project এগিয়ে চলছে।",
+        "BSS, TBS ও Prothom Alo-র খবর অনুযায়ী, Gazipur ও Narayanganj-এর industrial belt-এ manufacturing আর solar-integration demand সামলাতে multi-billion-taka power distribution upgrade approve হয়েছে। পাশাপাশি Chattogram Hill Tracts, Sylhet আর Chattogram-এও power grid expansion অনুমোদন পেয়েছে।"
       ]
     },
     "p2-brief-1": {
-      "section": "জাতীয় স্বার্থ • বাণিজ্য অবকাঠামো",
+      "section": "National • Trade Infra",
       "page": 2,
-      "readTime": "২ মিনিট",
-      "sourceName": "বণিক বার্তা ও দৈনিক ইনকিলাব",
+      "readTime": "২ min read",
+      "sourceName": "Bonik Barta & Daily Inqilab",
       "sourceUrl": "https://bonikbarta.com/",
-      "headline": "বিমানবন্দরের তৃতীয় টার্মিনাল ও বন্দর অটোমেশনে লজিস্টিকস ব্যয় কমানোর উদ্যোগ",
-      "deck": "রপ্তানি-আমদানি সহজতর করতে কনটেইনার টার্মিনাল ও কার্গো অবকাঠামোয় বিনিয়োগ প্রবাহ",
-      "byline": "সূত্র: বণিক বার্তা ও দৈনিক ইনকিলাব",
-      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "headline": "Airport 3rd Terminal ও Port Automation-এ কমবে business logistics cost",
+      "deck": "Export-import fast করতে container terminals ও trade hub-এ নতুন investment",
+      "byline": "Source: Bonik Barta & Daily Inqilab",
+      "date": "Friday, 1 Jan 2027",
       "image": "",
       "caption": "",
       "paragraphs": [
-        "দেশের আমদানি-রপ্তানি বাণিজ্যকে আরও প্রতিযোগিতামূলক করতে ঢাকা আন্তর্জাতিক বিমানবন্দরের তৃতীয় টার্মিনাল এবং আঞ্চলিক কনটেইনার টার্মিনালগুলোর আধুনিকায়ন অব্যাহত রয়েছে। বণিক বার্তার প্রতিবেদন অনুযায়ী, এর মাধ্যমে লজিস্টিকস ব্যয় প্রায় ১৪ শতাংশ থেকে এক অঙ্কে নামিয়ে আনার লক্ষ্য নির্ধারণ করা হয়েছে।"
+        "বাংলাদেশের export-import process streamline করতে Dhaka Airport-এর Third Terminal আর regional container terminal-গুলোর automation দ্রুত এগোচ্ছে। Bonik Barta-র report বলছে, এতে দেশের 14% logistics cost single digit-এ নামিয়ে আনার টার্গেট নেওয়া হয়েছে।"
       ]
     },
     "p2-brief-2": {
-      "section": "জাতীয় স্বার্থ • জ্বালানি বাজার",
+      "section": "National • Energy Market",
       "page": 2,
-      "readTime": "২ মিনিট",
-      "sourceName": "বণিক বার্তা",
+      "readTime": "২ min read",
+      "sourceName": "Bonik Barta",
       "sourceUrl": "https://bonikbarta.com/",
-      "headline": "মধ্যপ্রাচ্য সংঘাতে আন্তর্জাতিক এলএনজি বাজারে অস্থিরতা, শিল্পে গ্যাস সরবরাহে উদ্বেগ",
-      "deck": "বৈশ্বিক জ্বালানি মূল্যের ওঠানামায় অভ্যন্তরীণ দাম সমন্বয় ও সরবরাহ ঝুঁকি",
-      "byline": "সূত্র: বণিক বার্তা",
-      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "headline": "Middle East conflict-এ global LNG market অস্থির, industrial gas নিয়ে চাপ",
+      "deck": "Fuel ও LNG price volatility-র impact পড়ছে domestic price ও factory supply-তে",
+      "byline": "Source: Bonik Barta",
+      "date": "Friday, 1 Jan 2027",
       "image": "",
       "caption": "",
       "paragraphs": [
-        "মধ্যপ্রাচ্যের সংঘাতকে কেন্দ্র করে আন্তর্জাতিক জ্বালানি তেল ও এলএনজি বাজারে অস্থিরতা বাংলাদেশের জ্বালানি নিরাপত্তাকে বড় চ্যালেঞ্জের মুখে ফেলেছে। বণিক বার্তার প্রতিবেদনে বলা হয়েছে, এর ফলে অভ্যন্তরীণ জ্বালানির দাম সমন্বয় এবং শিল্পকারখানায় নিরবচ্ছিন্ন গ্যাস সরবরাহ নিয়ে উদ্বেগ তৈরি হয়েছে।"
+        "Middle East conflict-এর কারণে global fuel আর LNG market-এ বড় volatility চলছে। Bonik Barta জানিয়েছে, এর সরাসরি প্রভাবে domestic fuel price adjustment এবং industrial sector-এ gas shortage নিয়ে উদ্বেগ তৈরি হয়েছে।"
       ]
     },
     "p2-brief-3": {
-      "section": "জাতীয় স্বার্থ • আঞ্চলিক বিদ্যুৎ",
+      "section": "National • Regional Power",
       "page": 2,
-      "readTime": "২ মিনিট",
-      "sourceName": "বাসস (BSS) ও প্রথম আলো",
+      "readTime": "২ min read",
+      "sourceName": "BSS & Prothom Alo",
       "sourceUrl": "https://www.bssnews.net/",
-      "headline": "পার্বত্য চট্টগ্রাম, সিলেট ও চট্টগ্রামে বিদ্যুৎ বিতরণ নেটওয়ার্ক সম্প্রসারণ অনুমোদন",
-      "deck": "আঞ্চলিক পর্যায়ে নিরবচ্ছিন্ন বিদ্যুৎ ও সৌরবিদ্যুৎ সংযোগ জোরদারের পরিকল্পনা",
-      "byline": "সূত্র: বাসস (BSS) ও প্রথম আলো",
-      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "headline": "Hill Tracts, Sylhet ও Chattogram-এ power grid expansion approved",
+      "deck": "Regional division-গুলোতে uninterrupted electricity ও solar grid integration-এর নতুন project",
+      "byline": "Source: BSS & Prothom Alo",
+      "date": "Friday, 1 Jan 2027",
       "image": "",
       "caption": "",
       "paragraphs": [
-        "ঢাকার শিল্পাঞ্চলের পাশাপাশি পার্বত্য চট্টগ্রাম, সিলেট ও চট্টগ্রাম বিভাগে বিদ্যুৎ বিতরণ নেটওয়ার্কের বড় আকারের সম্প্রসারণ ও আধুনিকায়ন প্রকল্প অনুমোদন করেছে সরকার। বাসস ও প্রথম আলোর প্রতিবেদন অনুযায়ী, এতে আঞ্চলিক অর্থনৈতিক কর্মকাণ্ড ও সৌরবিদ্যুৎ গ্রিড সংযোগ আরও শক্তিশালী হবে।"
+        "ঢাকার industrial outskirts-এর পাশাপাশি Chattogram Hill Tracts, Sylhet এবং Chattogram division-এ বড় আকারের electricity distribution expansion project approve করেছে সরকার (BSS / Prothom Alo)।"
       ]
     },
     "p3-russia-ukraine": {
-      "section": "আন্তর্জাতিক • ইউরোপ",
-      "badge": "ইউরোপ",
+      "section": "International • Europe",
+      "badge": "Europe",
       "page": 3,
-      "readTime": "৪ মিনিট",
-      "sourceName": "সিবিসি নিউজ ও দ্য ইনডিপেনডেন্ট",
+      "readTime": "৩ min read",
+      "sourceName": "CBC News & The Independent",
       "sourceUrl": "https://www.cbc.ca/news/world",
-      "headline": "রাশিয়া-ইউক্রেন নববর্ষের যুদ্ধবিরতি ও শত শত বন্দি বিনিময়",
-      "deck": "অস্থায়ী বিরতি মোটামুটি কার্যকর থাকার পাশাপাশি উভয় পক্ষের শত শত যুদ্ধবন্দি বিনিময়; পূর্ববর্তী হামলার অভিযোগ ঘিরে সতর্ক নজরদারি",
-      "byline": "সূত্র: সিবিসি নিউজ ও দ্য ইনডিপেনডেন্ট",
-      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "headline": "Russia-Ukraine New Year Ceasefire ও শত শত Prisoner Swap",
+      "deck": "Temporary ceasefire মোটামুটি hold করছে; দুই পক্ষের শত শত আটক personnel বিনিময় হলেও pre-ceasefire strikes ঘিরে tension",
+      "byline": "Source: CBC News & The Independent",
+      "date": "Friday, 1 Jan 2027",
       "image": "images/p3_intl_lead.jpg",
       "imageBase": "images/p3_intl_lead",
       "imageWidth": 1100,
       "imageHeight": 825,
-      "imageAlt": "জাতিসংঘ সাধারণ পরিষদ অধিবেশন",
-      "caption": "দৃশ্য: জাতিসংঘ সাধারণ পরিষদের অধিবেশন কক্ষ। রাশিয়া-ইউক্রেন অস্থায়ী যুদ্ধবিরতি ও বন্দি বিনিময় ঘিরে আন্তর্জাতিক পর্যবেক্ষণ। ছবি: উইকিমিডিয়া কমন্স",
+      "imageAlt": "United Nations General Assembly Hall",
+      "caption": "দৃশ্য: UN General Assembly Hall। Russia-Ukraine New Year ceasefire ও prisoner swap ঘিরে global diplomatic monitoring। Photo: Wikimedia Commons",
       "highlights": [
-        "নববর্ষ উপলক্ষে রাশিয়া ও ইউক্রেনের মধ্যে অস্থায়ী যুদ্ধবিরতি কার্যকর হয়েছে (সিবিসি নিউজ)।",
-        "উভয় পক্ষের কয়েক শ আটক সেনা ও কর্মী বিনিময় সম্পন্ন হয়েছে।",
-        "বিরতির আগে সংঘটিত স্থানীয় হামলার অভিযোগ থাকায় আন্তর্জাতিক মহলের নিবিড় পর্যবেক্ষণ (দ্য ইনডিপেনডেন্ট)।"
+        "New Year উপলক্ষে Russia ও Ukraine temporary ceasefire চালু করেছে (CBC News)।",
+        "দুই পক্ষের মধ্যে শত শত captured personnel-এর বড় prisoner swap হয়েছে।",
+        "Pre-ceasefire strike-এর অভিযোগ থাকায় international monitors পুরো situation closely watch করছে (The Independent)।"
       ],
       "paragraphs": [
-        "দীর্ঘ যুদ্ধের মধ্যে নববর্ষ উপলক্ষে রাশিয়া ও ইউক্রেনের মধ্যে একটি অস্থায়ী যুদ্ধবিরতি কার্যকর হয়েছে। সিবিসি নিউজের প্রতিবেদন অনুযায়ী, একই সময়ে দুই দেশের মধ্যে বড় আকারের যুদ্ধবন্দি বিনিময় সম্পন্ন হয়েছে, যাতে উভয় পক্ষের কয়েক শ আটক ব্যক্তি মুক্তি পেয়েছেন।",
-        "দ্য ইনডিপেনডেন্ট জানিয়েছে, নববর্ষের এই অস্থায়ী বিরতি মোটামুটি বজায় থাকলেও যুদ্ধবিরতি শুরুর আগমুহূর্তের স্থানীয় কিছু হামলা ও লঙ্ঘনের অভিযোগ নিয়ে উত্তেজনা এখনো পুরোপুরি কাটেনি। আন্তর্জাতিক কূটনৈতিক মহল পরিস্থিতি নিবিড়ভাবে পর্যবেক্ষণ করছে।"
+        "দীর্ঘ যুদ্ধের মধ্যে New Year উপলক্ষে Russia আর Ukraine একটা temporary ceasefire চালু করেছে। CBC News-এর report অনুযায়ী, এই pause-এর মধ্যেই দুই দেশের মধ্যে major prisoner swap হয়েছে, যেখানে উভয় পক্ষের শত শত captured personnel ফিরে এসেছে।",
+        "The Independent জানিয়েছে, ceasefire মোটামুটি hold করলেও ঠিক এর আগমুহূর্তের localized strike নিয়ে পাল্টাপাল্টি অভিযোগ আছে—যার ফলে global diplomatic community পুরো পরিস্থিতি খুব closely monitor করছে।"
       ]
     },
     "p3-cuba-us": {
-      "section": "আন্তর্জাতিক • আমেরিকা ও কূটনীতি",
-      "badge": "আন্তর্জাতিক বিশ্লেষণ",
+      "section": "International • Americas",
+      "badge": "Global Analysis",
       "page": 3,
-      "readTime": "৪ মিনিট",
-      "sourceName": "অ্যাসোসিয়েটেড প্রেস (AP) ও দ্য গার্ডিয়ান",
+      "readTime": "৩ min read",
+      "sourceName": "AP News & The Guardian",
       "sourceUrl": "https://apnews.com/world-news",
-      "headline": "কিউবায় মার্কিন সামরিক পদক্ষেপে তীব্র প্রতিক্রিয়া, গুয়ান্তানামো ঘিরে হুঁশিয়ারি",
-      "deck": "নতি স্বীকার না করার ঘোষণা মিগেল দিয়াজ-কানেলের; হাভানায় ভিন্নমতাবলম্বীদের ওপর ধরপাকড় ও তেলের বাজারে অস্থিরতা",
-      "byline": "সূত্র: অ্যাসোসিয়েটেড প্রেস (AP) ও দ্য গার্ডিয়ান",
-      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "headline": "Cuba-তে US Military Strike নিয়ে Global Backlash, Guantanamo নিয়ে Warning",
+      "deck": "US pressure-এ মাথা নত না করার ঘোষণা President Miguel Díaz-Canel-এর; oil market-এ volatility",
+      "byline": "Source: AP News & The Guardian",
+      "date": "Friday, 1 Jan 2027",
       "image": "",
       "caption": "",
       "highlights": [
-        "কিউবায় সাম্প্রতিক মার্কিন সামরিক পদক্ষেপের পর আন্তর্জাতিক সমালোচনা ও কংগ্রেসে আনুষ্ঠানিক নোটিশ (এপি)।",
-        "কিউবার প্রেসিডেন্ট মিগেল দিয়াজ-কানেল মার্কিন চাপের মুখে আত্মসমর্পণ না করার ঘোষণা দিয়েছেন।",
-        "আঞ্চলিক উত্তেজনার প্রভাবে বৈশ্বিক জ্বালানি তেলের বাজারে অস্থিরতা (দ্য গার্ডিয়ান)।"
+        "Cuba-তে US military action-এর পর global criticism; Congress-কে limited scope notify করেছেন President Trump (AP)।",
+        "Cuba retaliate করলে Guantanamo Bay defend করার warning দিয়েছে US; Miguel Díaz-Canel বলেছেন surrender করবেন না।",
+        "Regional spillover-এর আশঙ্কায় international oil market-এ fluctuation (The Guardian)।"
       ],
       "paragraphs": [
-        "কিউবায় সাম্প্রতিক মার্কিন সামরিক অভিযানের পর বিশ্বজুড়ে কূটনৈতিক প্রতিক্রিয়া ও সমালোচনা অব্যাহত রয়েছে। অ্যাসোসিয়েটেড প্রেস (এপি) জানিয়েছে, মার্কিন প্রেসিডেন্ট ডোনাল্ড ট্রাম্প সামরিক পদক্ষেপের সীমিত পরিধি সম্পর্কে কংগ্রেসকে আনুষ্ঠানিকভাবে অবহিত করেছেন এবং কিউবা পাল্টা আঘাত করলে গুয়ান্তানামো বে রক্ষায় মার্কিন সামরিক প্রস্তুতির কথা জানিয়েছেন।",
-        "অন্যদিকে কিউবার প্রেসিডেন্ট মিগেল দিয়াজ-কানেল ঘোষণা দিয়েছেন যে তার সরকার কোনোভাবেই মার্কিন চাপের কাছে নতি স্বীকার করবে না। এপির প্রতিবেদনে আরও উল্লেখ করা হয়েছে, এই উত্তেজনার মধ্যেই কিউবার অভ্যন্তরে ভিন্নমতাবলম্বীদের ওপর ধরপাকড় বেড়েছে। দ্য গার্ডিয়ান জানিয়েছে, আঞ্চলিক অস্থিরতার প্রভাবে আন্তর্জাতিক তেলের বাজারে নতুন করে অস্থিরতা দেখা দিয়েছে।"
+        "Cuba-তে সাম্প্রতিক US military strike-এর পর world leaders ও diplomats-দের মধ্যে তীব্র reaction চলছে। Associated Press (AP) জানিয়েছে, President Donald Trump strike-এর limited scope সম্পর্কে US Congress-কে formally notify করেছেন এবং Cuba retaliate করলে Guantanamo Bay defend করার জন্য US military ready বলে warning দিয়েছেন।",
+        "অন্যদিকে Cuban President Miguel Díaz-Canel পরিষ্কার জানিয়েছেন, তার government কোনো US pressure-এর কাছে surrender করবে না। AP-র report অনুযায়ী Cuba-র ভেতরে dissenters-দের ওপর crackdown বেড়েছে, আর The Guardian বলছে এই tension-এর প্রভাব পড়েছে global oil market-এ।"
       ]
     },
     "p3-kashmir-snow": {
-      "section": "আন্তর্জাতিক • দক্ষিণ এশিয়া",
-      "badge": "দক্ষিণ এশিয়া",
+      "section": "International • South Asia",
+      "badge": "South Asia",
       "page": 3,
-      "readTime": "৩ মিনিট",
-      "sourceName": "সিবিসি নিউজ (CBC News)",
+      "readTime": "২ min read",
+      "sourceName": "CBC News",
       "sourceUrl": "https://www.cbc.ca/news/world",
-      "headline": "কাশ্মীরে দশকের ভয়াবহতম তুষারপাত ও তুষারধসে বহু প্রাণহানি",
-      "deck": "ভয়াবহ শীতকালীন ঝড়ের পর দুর্গত পার্বত্য এলাকায় ব্যাপক উদ্ধার তৎপরতা অব্যাহত",
-      "byline": "সূত্র: সিবিসি নিউজ (CBC News)",
-      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "headline": "Kashmir-এ দশকের ভয়াবহতম Snowfall ও Avalanche, বহু প্রাণহানি",
+      "deck": "Massive winter storm-এর পর দুর্গত mountain area-তে চলছে extensive rescue operation",
+      "byline": "Source: CBC News",
+      "date": "Friday, 1 Jan 2027",
       "image": "images/p3_intl_winter.jpg",
       "imageBase": "images/p3_intl_winter",
       "imageWidth": 840,
       "imageHeight": 630,
-      "imageAlt": "হিমালয় অঞ্চলে ভয়াবহ তুষারধস",
-      "caption": "দৃশ্য: হিমালয় পার্বত্য অঞ্চলে ভয়াবহ তুষারপাত ও তুষারধস। ফাইল ছবি: উইকিমিডিয়া কমন্স",
+      "imageAlt": "Himalayan Mountain Avalanche",
+      "caption": "দৃশ্য: Himalayan region-এ ভয়াবহ snowfall ও avalanche। File Photo: Wikimedia Commons",
       "paragraphs": [
-        "ভারতশাসিত কাশ্মীরে গত কয়েক দশকের মধ্যে সবচেয়ে ভয়াবহ শীতকালীন ঝড় ও ভারী তুষারপাতের ফলে প্রাণঘাতী তুষারধস নেমে এসেছে। সিবিসি নিউজের প্রতিবেদন অনুযায়ী, এতে ডজনের বেশি মানুষের প্রাণহানি ঘটেছে।",
-        "প্রবল তুষারপাতের কারণে যোগাযোগ ব্যবস্থা বিঘ্নিত হওয়ায় প্রতিকূল আবহাওয়ার মধ্যেই দুর্গত এলাকায় ব্যাপক উদ্ধার ও ত্রাণ তৎপরতা চালাচ্ছে জরুরি উদ্ধারকারী দল।"
+        "Indian Kashmir-এ গত কয়েক দশকের মধ্যে সবচেয়ে ভয়াবহ winter storm আর heavy snowfall-এর কারণে deadly avalanche নেমে এসেছে। CBC News-এর report অনুযায়ী, এতে ডজনের বেশি মানুষের প্রাণহানি হয়েছে।",
+        "Severe weather আর snow-blocked রাস্তা সত্ত্বেও rescue teams দুর্গত এলাকাগুলোতে extensive rescue operation চালিয়ে যাচ্ছে।"
       ]
     },
     "p3-us-auto-ban": {
-      "section": "আন্তর্জাতিক • বিশ্ব বাণিজ্য",
-      "badge": "বাণিজ্য নীতি • যুক্তরাষ্ট্র",
+      "section": "International • Global Trade",
+      "badge": "US Trade Policy",
       "page": 3,
-      "readTime": "২ মিনিট",
-      "sourceName": "অ্যাসোসিয়েটেড প্রেস (AP) ও দ্য গার্ডিয়ান",
+      "readTime": "২ min read",
+      "sourceName": "AP News & The Guardian",
       "sourceUrl": "https://apnews.com/world-news",
-      "headline": "যুক্তরাষ্ট্রে অন্তত ১৫ বছরের জন্য চীনা গাড়ি বিক্রি নিষিদ্ধের আইনে স্বাক্ষর",
-      "deck": "বৈশ্বিক অটোমোবাইল সরবরাহ চেইন ও যুক্তরাষ্ট্র-চীন বাণিজ্য সম্পর্কে বড় প্রভাবের আশঙ্কা",
-      "byline": "সূত্র: অ্যাসোসিয়েটেড প্রেস (AP) ও দ্য গার্ডিয়ান",
-      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "headline": "US-এ কমপক্ষে ১৫ বছরের জন্য Chinese Car বিক্রি Ban করে নতুন আইন",
+      "deck": "Global EV ও auto supply chain-এ বড় impact ফেলার আশঙ্কা",
+      "byline": "Source: AP News & The Guardian",
+      "date": "Friday, 1 Jan 2027",
       "image": "",
       "caption": "",
       "paragraphs": [
-        "যুক্তরাষ্ট্রে অন্তত আগামী ১৫ বছরের জন্য চীনা গাড়ি বিক্রি নিষিদ্ধ করার একটি আইনে স্বাক্ষর করেছেন প্রেসিডেন্ট ডোনাল্ড ট্রাম্প। অ্যাসোসিয়েটেড প্রেস (এপি) ও দ্য গার্ডিয়ানের প্রতিবেদনে বলা হয়েছে, জাতীয় নিরাপত্তা ও দেশীয় অটোমোবাইল শিল্প সুরক্ষার অংশ হিসেবে এই কঠোর বাণিজ্য পদক্ষেপ নেওয়া হয়েছে।"
+        "যুক্তরাষ্ট্রে অন্তত আগামী ১৫ বছরের জন্য Chinese automotive sales ban করার আইনে সই করেছেন President Donald Trump। AP News ও The Guardian জানিয়েছে, national security আর domestic auto industry protect করার অংশ হিসেবে এই কঠোর trade move নেওয়া হয়েছে।"
       ]
     },
     "p3-newyear-2027": {
-      "section": "আন্তর্জাতিক • বিশ্ব সংবাদ",
-      "badge": "নববর্ষ ২০২৭",
+      "section": "International • World",
+      "badge": "New Year 2027",
       "page": 3,
-      "readTime": "২ মিনিট",
-      "sourceName": "অ্যাসোসিয়েটেড প্রেস (AP) ও দ্য গার্ডিয়ান",
+      "readTime": "২ min read",
+      "sourceName": "AP News & The Guardian",
       "sourceUrl": "https://www.theguardian.com/world",
-      "headline": "কঠোর নিরাপত্তায় সিডনি, অকল্যান্ডসহ বিশ্বজুড়ে ২০২৭ সালকে বরণ",
-      "deck": "বর্ণিল আতশবাজি ও উৎসবের মধ্য দিয়ে নতুন বছর উদ্‌যাপন করেছে বিশ্বের প্রধান শহরগুলো",
-      "byline": "সূত্র: অ্যাসোসিয়েটেড প্রেস (AP) ও দ্য গার্ডিয়ান",
-      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "headline": "Tight Security-র মাঝে Sydney, Auckland-সহ বিশ্বজুড়ে 2027 Welcome",
+      "deck": "Massive fireworks আর global celebrations-এ নতুন বছর শুরু",
+      "byline": "Source: AP News & The Guardian",
+      "date": "Friday, 1 Jan 2027",
       "image": "",
       "caption": "",
       "paragraphs": [
-        "সিডনি ও অকল্যান্ডসহ বিশ্বের প্রধান শহরগুলোতে বিশাল আতশবাজি ও উৎসবমুখর আয়োজনের মধ্য দিয়ে ২০২৭ সালকে বরণ করে নেওয়া হয়েছে। অ্যাসোসিয়েটেড প্রেস (এপি) ও দ্য গার্ডিয়ান জানিয়েছে, বৈশ্বিক ভূরাজনৈতিক অস্থিরতার কারণে এবারের নববর্ষ উদ্‌যাপনে প্রধান শহরগুলোতে বিশেষ নিরাপত্তাব্যবস্থা জোরদার করা হয়েছিল।"
+        "Sydney ও Auckland-সহ বিশ্বের major city-গুলোতে massive fireworks-এর মাধ্যমে 2027 সালকে welcome জানানো হয়েছে। AP News ও The Guardian-এর report অনুযায়ী, global tensions-এর কারণে এবারের New Year celebration-এ বড় শহরগুলোতে heightened security ব্যবস্থা ছিল।"
       ]
     },
     "p4-agentic-quantum": {
-      "section": "সিএসই ও প্রযুক্তি • বিশ্ব প্রযুক্তি",
-      "badge": "এআই ও হার্ডওয়্যার",
+      "section": "CSE & Tech • Global CS",
+      "badge": "AI & Hardware",
       "page": 4,
-      "readTime": "৫ মিনিট",
-      "sourceName": "মাইক্রোসফট, কম্পিউটার উইকলি, এমআইটি ও কাউন্টারপয়েন্ট",
+      "readTime": "৪ min read",
+      "sourceName": "Microsoft, Computer Weekly, MIT & Counterpoint",
       "sourceUrl": "https://www.computerweekly.com/",
-      "headline": "এজেন্টিক এআই, কোয়ান্টাম ও হাই-এনএ ইইউভি: ২০২৭-এর কম্পিউটার সায়েন্স বিপ্লব",
-      "deck": "চ্যাটবট পেরিয়ে স্বয়ংক্রিয় গবেষণা ও লিন (Lean)-এ গাণিতিক প্রমাণ; বাণিজ্যিক হাই-এনএ ইইউভি চিপ ও হাইব্রিড কোয়ান্টাম যুগে প্রবেশ",
-      "byline": "সূত্র: মাইক্রোসফট, কম্পিউটার উইকলি ও কাউন্টারপয়েন্ট রিসার্চ",
-      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "headline": "Agentic AI, Quantum ও High-NA EUV: 2027-এর Computer Science Revolution",
+      "deck": "Simple chatbot থেকে autonomous research ও Lean math proof; commercial High-NA EUV chip ও hybrid quantum computing-এ বড় leap",
+      "byline": "Source: Microsoft, Computer Weekly & Counterpoint",
+      "date": "Friday, 1 Jan 2027",
       "image": "images/p4_cse_ai.jpg",
       "imageBase": "images/p4_cse_ai",
       "imageWidth": 1100,
       "imageHeight": 902,
-      "imageAlt": "ফ্রন্টিয়ার এক্সাস্কেল সুপারকম্পিউটার",
-      "caption": "দৃশ্য: আধুনিক এক্সাস্কেল সুপারকম্পিউটার (ফ্রন্টিয়ার)। এজেন্টিক এআই, সেমিকন্ডাক্টর ও কোয়ান্টাম সমন্বয় কম্পিউটার প্রকৌশলের নতুন দিগন্ত উন্মোচন করছে। ছবি: উইকিমিডিয়া কমন্স",
+      "imageAlt": "Frontier Exascale Supercomputer",
+      "caption": "দৃশ্য: Frontier Exascale Supercomputer। Agentic AI, High-NA EUV chips ও quantum synergy বদলে দিচ্ছে computer engineering। Photo: Wikimedia Commons",
       "highlights": [
-        "চ্যাটবট পেরিয়ে বহু-ধাপের স্বয়ংক্রিয় পরিকল্পনা ও টুল ব্যবহারকারী ‘এজেন্টিক এআই’ যুগে প্রবেশ (মাইক্রোসফট)।",
-        "লিন (Lean)-এর মতো ফর্মাল প্রুফ অ্যাসিস্ট্যান্টে জটিল গাণিতিক প্রমাণ ও এমআইটি গবেষণায় স্বয়ংক্রিয় এজেন্টের অগ্রগতি।",
-        "এএসএমএল ও ইন্টেলের বাণিজ্যিক চিপ উৎপাদনে হাই-এনএ ইইউভি লিথোগ্রাফি; এইচবিএম (HBM) মেমোরির তীব্র চাহিদা (কাউন্টারপয়েন্ট)।",
-        "ক্লাসিক্যাল এআই ও কোয়ান্টাম প্রসেসরের হাইব্রিড ক্লাউড সমন্বয় ও উন্নত কিউবিট স্থায়িত্ব (কম্পিউটার উইকলি)।"
+        "Chatbot পেরিয়ে multi-step planning, tool-use আর self-verification করা 'Agentic AI' এখন mainstream (Microsoft)।",
+        "AI agents এখন Lean proof assistant-এ complex math theorem formally prove করতে researchers-দের help করছে (MIT)।",
+        "ASML ও Intel commercial chip manufacturing-এ High-NA EUV lithography এনেছে; HBM memory-র তীব্র shortage (Counterpoint)।",
+        "Classical AI + Quantum hybrid cloud আর topological qubit coherence-এ বড় অগ্রগতি (Computer Weekly)।"
       ],
       "paragraphs": [
-        "কম্পিউটার বিজ্ঞানে ২০২৬-২৭ সময়কাল পরীক্ষামূলক চ্যাটবট পেরিয়ে বাস্তব কর্মক্ষেত্রের স্বয়ংক্রিয় ‘এজেন্টিক এআই’ যুগের সূচনা করেছে। মাইক্রোসফট ও এমআইটির প্রযুক্তি বিশ্লেষণে বলা হয়েছে, আধুনিক এআই এজেন্টরা এখন বহু-ধাপের পরিকল্পনা, টুল ব্যবহার, কোড যাচাই এবং ফর্মাল প্রুফ অ্যাসিস্ট্যান্ট লিন (Lean)-এ জটিল গাণিতিক উপপাদ্য প্রমাণে গবেষকদের সহযোগী হিসেবে কাজ করছে।",
-        "হার্ডওয়্যার ও সেমিকন্ডাক্টর খাতে এএসএমএল ও ইন্টেল বাণিজ্যিক চিপ উৎপাদনে হাই-এনএ ইইউভি (High-NA EUV) লিথোগ্রাফি যুক্ত করেছে। তবে কাউন্টারপয়েন্ট রিসার্চের বিশ্লেষণ অনুযায়ী, বহু-ধাপের এজেন্টিক ইনফারেন্স ও কেভি-ক্যাশ (KV-Cache) ব্যবস্থাপনার কারণে হাই-ব্যান্ডউইথ মেমোরি (HBM), বিদ্যুৎ ও ডেটা সেন্টারের লিকুইড কুলিং এখন সবচেয়ে বড় প্রকৌশলগত চ্যালেঞ্জ।",
-        "কম্পিউটার উইকলির প্রতিবেদন অনুযায়ী, কোয়ান্টাম কম্পিউটিংয়েও টপোলজিক্যাল কিউবিট ও উন্নত এরর-কারেকশন প্রযুক্তির ফলে কিউবিটের স্থায়িত্ব বেড়েছে এবং ক্লাসিক্যাল এআই সুপারকম্পিউটারের সঙ্গে কোয়ান্টাম প্রসেসরের হাইব্রিড সমন্বয় ওষুধ ও ম্যাটেরিয়াল সায়েন্স গবেষণায় নতুন সম্ভাবনা তৈরি করেছে।"
+        "2026-27 সাল Computer Science-এর জন্য একটা huge turning point। আগে যেখানে AI ছিল শুধু text বা image বানানোর chatbot, এখন সেটা ঢুকে পড়েছে 'Agentic AI' era-তে—যেখানে autonomous agents নিজেরাই multi-step plan করতে, tools চালাতে, code verify করতে এবং Lean-এর মতো formal proof assistant-এ complex math proof solve করতে পারছে (Microsoft / MIT)।",
+        "Hardware side-এ ASML আর Intel commercial chip production-এ High-NA EUV lithography চালু করেছে, যা transistor scaling-কে atomic-level precision-এ নিয়ে গেছে। তবে Counterpoint Research বলছে, multi-turn agentic inference আর KV-cache-এর কারণে High-Bandwidth Memory (HBM), power আর liquid cooling এখন AI data center-গুলোর সবচেয়ে বড় bottleneck।",
+        "অন্যদিকে Computer Weekly জানিয়েছে, topological qubits ও error-correction-এ বড় improvement আসায় quantum computing এখন classical AI supercomputer-এর সাথে hybrid cloud-এ যুক্ত হয়ে drug discovery ও materials science-এ বাস্তব কাজ শুরু করেছে।"
       ]
     },
     "p4-bd-cse-career": {
-      "section": "সিএসই ও প্রযুক্তি • দেশীয় আইটি ও ক্যারিয়ার",
-      "badge": "বাংলাদেশ আইটি ও ক্যারিয়ার",
+      "section": "CSE & Tech • BD IT & Career",
+      "badge": "BD IT & Career",
       "page": 4,
-      "readTime": "৪ মিনিট",
-      "sourceName": "নিউ এজ, টিবিএস ও বাসস (BSS)",
+      "readTime": "৩ min read",
+      "sourceName": "New Age, TBS & BSS",
       "sourceUrl": "https://www.tbsnews.net/",
-      "headline": "এজেন্টিক এআইয়ের প্রভাবে বদলে যাচ্ছে দেশের সফটওয়্যার খাত ও সিএসই ক্যারিয়ার",
-      "deck": "জুনিয়র কোডিংয়ে নিয়োগ কমলেও সিস্টেম ডিজাইন, এআই ইঞ্জিনিয়ারিং ও চিপ ডিজাইনে বাড়ছে দক্ষ প্রকৌশলীর চাহিদা",
-      "byline": "সূত্র: নিউ এজ, টিবিএস ও বাসস (BSS)",
-      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "headline": "Agentic AI-এর ধাক্কায় বদলে যাচ্ছে বাংলাদেশের Software Industry ও CSE Career",
+      "deck": "Entry-level coding hiring কমলেও System Design, AI Engineering ও Chip Design-এ বাড়ছে skilled dev-দের demand",
+      "byline": "Source: New Age, TBS & BSS",
+      "date": "Friday, 1 Jan 2027",
       "image": "images/p4_cse_bd.jpg",
       "imageBase": "images/p4_cse_bd",
       "imageWidth": 840,
       "imageHeight": 630,
-      "imageAlt": "বাংলাদেশি সিএসই শিক্ষার্থীদের প্রোগ্রামিং প্রতিযোগিতা",
-      "caption": "দৃশ্য: বাংলাদেশে বিশ্ববিদ্যালয়ের সিএসই শিক্ষার্থীদের প্রোগ্রামিং প্রতিযোগিতা। ছবি: কাজী রিফাত মোর্শেদ / উইকিমিডিয়া কমন্স",
+      "imageAlt": "Bangladeshi University CSE Programming Contest",
+      "caption": "দৃশ্য: বাংলাদেশের university CSE students-দের programming contest। Photo: Kazi Rifat Morshed / Wikimedia Commons",
       "highlights": [
-        "এআই কোডিং এজেন্টের কারণে প্রথাগত এন্ট্রি-লেভেল আউটসোর্সিংয়ে কাঠামোগত পরিবর্তন (নিউ এজ)।",
-        "গিটহাবে নতুন ডেভেলপার প্রবৃদ্ধিতে বিশ্বের দ্রুততম বর্ধনশীল দেশগুলোর তালিকায় বাংলাদেশ।",
-        "মিলিয়নএক্স বাংলাদেশ এআই বিল্ড-আ-থন ও বিশ্ববিদ্যালয়ের এআই প্রোগ্রামে বাস্তব দক্ষতা বৃদ্ধি।",
-        "সফটওয়্যারের পাশাপাশি সেমিকন্ডাক্টর চিপ ডিজাইনে জোর দিচ্ছে বিএসআইএ ও সরকার (বাসস)।"
+        "AI coding agents-এর কারণে traditional fresher outsourcing model-এ বড় shift (New Age)।",
+        "নতুন GitHub developer growth-এ বিশ্বের fastest-growing দেশগুলোর সারিতে বাংলাদেশ।",
+        "MillionX Bangladesh AI Build-a-thon ও university AI tracks-এ বাড়ছে hands-on building culture।",
+        "Software-এর পাশাপাশি semiconductor chip design-এ জোর দিচ্ছে BSIA ও govt (BSS)।"
       ],
       "paragraphs": [
-        "এজেন্টিক এআই ও স্বয়ংক্রিয় কোডিং টুলের প্রসারে বাংলাদেশের সফটওয়্যার ও আইটিইএস (ITES) খাতে বড় ধরনের কাঠামোগত পরিবর্তন চলছে। নিউ এজ ও দ্য বিজনেস স্ট্যান্ডার্ডের প্রতিবেদন অনুযায়ী, জ্যেষ্ঠ প্রকৌশলীরা এআই টুলের মাধ্যমে আগের চেয়ে বহুগুণ দ্রুত কাজ করতে পারায় প্রথাগত ফ্রেশার নিয়োগ সংকুচিত হয়েছে।",
-        "ফলে সিএসই শিক্ষার্থীদের জন্য কেবল কোডের সিনট্যাক্স মুখস্থ করার চেয়ে যৌক্তিক বিশ্লেষণ, সিস্টেম আর্কিটেকচার এবং সাবলীল ইংরেজি দক্ষতা অর্জন অপরিহার্য হয়ে উঠেছে। পাশাপাশি ‘মিলিয়নএক্স বাংলাদেশ এআই বিল্ড-আ-থন’, গিটহাবে দ্রুত ডেভেলপার প্রবৃদ্ধি এবং বাংলাদেশ সেমিকন্ডাক্টর ইন্ডাস্ট্রি অ্যাসোসিয়েশনের চিপ ডিজাইন উদ্যোগ দেশের তরুণ প্রকৌশলীদের জন্য নতুন দিগন্ত খুলে দিচ্ছে।"
+        "Autonomous AI coding tools আসায় বাংলাদেশের software ও ITES industry-তে বড় পরিবর্তন শুরু হয়েছে। New Age ও TBS-এর report অনুযায়ী, senior engineers AI agents ব্যবহার করে আগের চেয়ে অনেক বেশি output দিতে পারায় basic fresher hiring অনেকটা tight হয়েছে।",
+        "তাই এখনকার CSE students-দের জন্য শুধু coding syntax শেখা যথেষ্ট নয়—strong problem-solving, system architecture, cloud deployment আর clear English communication must-have। তবে positive দিক হলো, global GitHub growth-এ বাংলাদেশের তরুণরা দারুণ এগিয়ে আছে, আর MillionX AI Build-a-thon ও BSIA-র semiconductor chip design initiative নতুন career path তৈরি করছে।"
       ]
     },
     "p4-cyber-hardware": {
-      "section": "সিএসই ও প্রযুক্তি • সাইবার নিরাপত্তা ও হার্ডওয়্যার",
-      "badge": "সাইবার নিরাপত্তা ও হার্ডওয়্যার বাজার",
+      "section": "CSE & Tech • Cyber & Hardware",
+      "badge": "Cyber & Hardware",
       "page": 4,
-      "readTime": "৩ মিনিট",
-      "sourceName": "নিউ এজ ও বাংলাদেশ মনিটর",
+      "readTime": "৩ min read",
+      "sourceName": "New Age & Bangladesh Monitor",
       "sourceUrl": "https://www.newagebd.net/",
-      "headline": "স্বয়ংক্রিয় সাইবার হুমকি ও আইডিবি-মাল্টিপ্ল্যানে হার্ডওয়্যারের দামে অস্থিরতা",
-      "deck": "সরকারি ও আর্থিক ডেটাবেজ সুরক্ষায় এআই-চালিত প্রতিরক্ষার তাগিদ; বৈশ্বিক এআই ডেটা সেন্টার চাহিদায় র‍্যাম-এসএসডি-জিপিইউর দাম ঊর্ধ্বমুখী",
-      "byline": "সূত্র: নিউ এজ ও বাংলাদেশ মনিটর",
-      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "headline": "AI-Driven Cyber Threats ও IDB-Multiplan-এ RAM-SSD-GPU-র দামে আগুন",
+      "deck": "Govt ও bank database সুরক্ষায় AI defense-এর তাগিদ; global AI data center boom-এ local PC parts-এর দাম চড়া",
+      "byline": "Source: New Age & Bangladesh Monitor",
+      "date": "Friday, 1 Jan 2027",
       "image": "",
       "caption": "",
       "highlights": [
-        "সরকারি ডেটাবেজ ও আর্থিক প্রতিষ্ঠানে ডেটা ফাঁসের পর স্বয়ংক্রিয় এআই-চালিত সাইবার প্রতিরক্ষার তাগিদ (নিউ এজ)।",
-        "খসড়া জাতীয় এআই নীতিমালায় নিরাপদ জনসেবা ও ডেটা নিরাপত্তার রূপরেখা।",
-        "ঢাকার আইডিবি ভবন ও মাল্টিপ্ল্যান সেন্টারে উচ্চগতির র‍্যাম, এনভিএমই এসএসডি ও জিপিইউর দাম ঊর্ধ্বমুখী (বাংলাদেশ মনিটর)।"
+        "Govt database (EC, NBR-সহ) ও financial sector-এ data breach-এর পর automated AI cyber defense-এর warning (New Age)।",
+        "Draft National AI Policy-তে safe public-sector AI ও security guidelines।",
+        "Global AI boom-এর প্রভাবে Dhaka-র IDB Bhaban ও Multiplan Centre-এ RAM, NVMe SSD আর GPU-র দাম অনেক বেড়েছে (Bangladesh Monitor)।"
       ],
       "paragraphs": [
-        "সরকারি ডেটাবেজ (নির্বাচন কমিশন ও এনবিআরসহ) এবং আর্থিক প্রতিষ্ঠানে সাইবার হামলা ও ডেটা ফাঁসের ঘটনার পর দেশের ডিজিটাল অবকাঠামোর নিরাপত্তা নিয়ে সতর্ক করেছেন বিশেষজ্ঞরা। নিউ এজের প্রতিবেদন অনুযায়ী, স্বয়ংক্রিয় এআই-চালিত সাইবার হুমকি মোকাবিলায় প্রথাগত নজরদারির বদলে এআই-ভিত্তিক স্বয়ংক্রিয় প্রতিরক্ষা ব্যবস্থা গড়ে তোলা জরুরি।",
-        "অন্যদিকে বাংলাদেশ মনিটরের প্রতিবেদনে জানানো হয়েছে, বৈশ্বিক এআই ডেটা সেন্টারের ব্যাপক চাহিদার প্রভাব পড়েছে ঢাকার আইডিবি ভবন ও মাল্টিপ্ল্যান সেন্টারের কম্পিউটার বাজারে। হাই-পারফরম্যান্স র‍্যাম, এনভিএমই এসএসডি এবং জিপিইউর দাম উল্লেখযোগ্যভাবে বেড়ে যাওয়ায় ব্যক্তিগত ওয়ার্কস্টেশন তৈরিতে চাপে পড়েছেন স্থানীয় ডেভেলপাররা।"
+        "Election Commission ও NBR-সহ বিভিন্ন govt database আর financial institution-এ data leak ও cyberattack-এর পর বাংলাদেশের digital security নিয়ে বড় সতর্কতা জারি হয়েছে। New Age জানিয়েছে, hackers এখন autonomous AI tools ব্যবহার করছে—তাই পুরোনো defense বাদ দিয়ে AI-driven automated monitoring চালু করা জরুরি।",
+        "অন্যদিকে Bangladesh Monitor-এর report অনুযায়ী, global AI data center-গুলোর massive demand-এর effect সরাসরি পড়েছে ঢাকার IDB Bhaban ও Multiplan Centre-এ। High-performance RAM, NVMe SSD আর GPU-র দাম অনেক বেড়ে যাওয়ায় personal workstation build করতে গিয়ে বিপাকে পড়েছেন CSE students ও local developers।"
       ]
     }
   }

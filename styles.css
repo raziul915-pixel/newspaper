@@ -405,7 +405,8 @@ button {
 .masthead-title-row {
   position: relative;
   display: inline-flex;
-  align-items: baseline;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
 }
 
@@ -421,13 +422,13 @@ button {
 }
 
 .edition-tag {
-  position: absolute;
-  top: -12px;
-  right: 2px;
+  order: 2;
+  margin-top: 4px;
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 600;
   color: var(--pa-muted);
+  letter-spacing: 0.25px;
 }
 
 .masthead-date-block {
@@ -2418,8 +2419,8 @@ html[data-theme="dark"] .modal-source-link {
   body.epaper-print-mode .masthead-left-spacer { display: block; }
   body.epaper-print-mode .masthead-date-block { text-align: right; }
   body.epaper-print-mode .masthead-title { font-size: 72px; }
-  body.epaper-print-mode .masthead-title-row { flex-direction: row; }
-  body.epaper-print-mode .edition-tag { position: absolute; top: -12px; right: 2px; order: 0; }
+  body.epaper-print-mode .masthead-title-row { flex-direction: column; }
+  body.epaper-print-mode .edition-tag { position: static; order: 2; margin-top: 4px; }
   body.epaper-print-mode .skybox-mobile-heading { display: none; }
   body.epaper-print-mode .skybox-photo-left,
   body.epaper-print-mode .skybox-photo-right { display: flex; }
