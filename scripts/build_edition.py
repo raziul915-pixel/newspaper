@@ -13,7 +13,21 @@ import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE_URL = "https://raziul915-pixel.github.io/newspaper"
+
+
+def resolve_site_url() -> str:
+    env_url = os.environ.get("SITE_URL", "").strip().rstrip("/")
+    if env_url:
+        return env_url
+    cname_path = ROOT / "CNAME"
+    if cname_path.exists():
+        cname = cname_path.read_text(encoding="utf-8").strip().splitlines()[0].strip()
+        if cname:
+            return f"https://{cname.rstrip('/')}"
+    return "https://raziul915-pixel.github.io/newspaper"
+
+
+SITE_URL = resolve_site_url()
 
 
 def load_json(path: Path):
