@@ -49,6 +49,10 @@
   let weatherMetric = 'temp';
   let weatherUnit = 'C';
   let weatherOpen = false;
+  let editionLoadSeq = 0;
+  let editionAbortCtrl = null;
+  let focusTimer = null;
+  let lastMostReadSig = '';
   let fontIdx = 2;
   let themeIdx = 0;
   let savedIds = [];
@@ -244,7 +248,7 @@
   function renderPicture(base, width, height, alt, opts) {
     const o = opts || {};
     const loadingAttr = o.eager ? '' : 'loading="lazy"';
-    const prioAttr = o.highPriority ? 'fetchpriority="high"' : '';
+    const prioAttr = o.highPriority ? 'fetchpriority="high"' : 'fetchpriority="low"';
     const sizes = o.sizes || '(max-width: 640px) 96vw, 800px';
     return `
       <picture class="img-frame-shimmer">
@@ -298,6 +302,10 @@
       .map((id) => ({ id, art: articlesMap[id], views: getArticleReads(id) }))
       .sort((a, b) => b.views - a.views)
       .slice(0, 4);
+
+    const sig = ranked.map((r) => `${r.id}:${r.views}`).join('|');
+    if (sig === lastMostReadSig && listEl.children.length === ranked.length) return;
+    lastMostReadSig = sig;
 
     listEl.innerHTML = ranked.map((item, idx) => `
       <li class="most-read-item" data-article="${esc(item.id)}" tabindex="0" role="button">
@@ -1059,16 +1067,25 @@
   }
 
   /* =========================================================
-     Edition Archive Loader (পুরোনো সংখ্যা)
+     Edition Archive Loader (Race-Safe with AbortController)
      ========================================================= */
   async function loadEditionFile(filePath, targetDate) {
+    const seq = ++editionLoadSeq;
+    if (editionAbortCtrl) {
+      try { editionAbortCtrl.abort(); } catch (_) {}
+    }
+    editionAbortCtrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
     try {
-      const res = await fetch(`${filePath}?t=${Date.now()}`);
+      const res = await fetch(`${filePath}?t=${Date.now()}`, editionAbortCtrl ? { signal: editionAbortCtrl.signal } : undefined);
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const json = await res.json();
+      if (seq !== editionLoadSeq) return;
+      lastMostReadSig = '';
       renderEdition(json);
       showToast(`${formatEditionDates(json.meta.date).fullDate}-এর সংখ্যা লোড হয়েছে`);
-    } catch (_) {
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+      if (seq !== editionLoadSeq) return;
       if (targetDate === (window.ROBIREKHA_EDITION && window.ROBIREKHA_EDITION.meta.date)) {
         renderEdition(window.ROBIREKHA_EDITION);
       } else {
@@ -1115,10 +1132,12 @@
     archiveBackdrop.classList.add('open');
     archiveBackdrop.setAttribute('aria-hidden', 'false');
     syncBodyLock();
-    if (archiveCloseBtn) setTimeout(() => archiveCloseBtn.focus({ preventScroll: true }), 40);
+    clearTimeout(focusTimer);
+    if (archiveCloseBtn) focusTimer = setTimeout(() => archiveCloseBtn.focus({ preventScroll: true }), 40);
   }
 
   function closeArchiveModal() {
+    clearTimeout(focusTimer);
     archiveBackdrop.classList.remove('open');
     archiveBackdrop.setAttribute('aria-hidden', 'true');
     syncBodyLock();
@@ -1286,10 +1305,12 @@
     savedBackdrop.classList.add('open');
     savedBackdrop.setAttribute('aria-hidden', 'false');
     syncBodyLock();
-    if (savedCloseBtn) setTimeout(() => savedCloseBtn.focus({ preventScroll: true }), 40);
+    clearTimeout(focusTimer);
+    if (savedCloseBtn) focusTimer = setTimeout(() => savedCloseBtn.focus({ preventScroll: true }), 40);
   }
 
   function closeSavedModal() {
+    clearTimeout(focusTimer);
     savedBackdrop.classList.remove('open');
     savedBackdrop.setAttribute('aria-hidden', 'true');
     syncBodyLock();
@@ -1308,11 +1329,13 @@
     lightbox.classList.add('open');
     lightbox.setAttribute('aria-hidden', 'false');
     syncBodyLock();
-    if (lightboxCloseBtn) setTimeout(() => lightboxCloseBtn.focus({ preventScroll: true }), 40);
+    clearTimeout(focusTimer);
+    if (lightboxCloseBtn) focusTimer = setTimeout(() => lightboxCloseBtn.focus({ preventScroll: true }), 40);
   }
 
   function closePhotoLightbox() {
     if (!lightbox || !lightbox.classList.contains('open')) return;
+    clearTimeout(focusTimer);
     lightbox.classList.remove('open');
     lightbox.setAttribute('aria-hidden', 'true');
     lightboxImg.removeAttribute('src');
@@ -1463,9 +1486,18 @@
     }
 
     if (data.image) {
-      const webpSrc = data.image.replace(/\.jpg$/i, '.webp');
-      modalImg.src = webpSrc;
-      modalImg.onerror = () => { modalImg.onerror = null; modalImg.src = data.image; };
+      const isPhone = window.innerWidth <= 640;
+      const smallWebp = data.image.replace(/\.jpg$/i, '-sm.webp');
+      const fullWebp = data.image.replace(/\.jpg$/i, '.webp');
+      modalImg.onerror = () => {
+        if (modalImg.src.endsWith('-sm.webp')) {
+          modalImg.src = fullWebp;
+        } else {
+          modalImg.onerror = null;
+          modalImg.src = data.image;
+        }
+      };
+      modalImg.src = isPhone ? smallWebp : fullWebp;
       modalImg.alt = data.headline;
       modalCaption.textContent = data.caption || '';
       modalFigure.style.display = 'block';
@@ -1524,18 +1556,23 @@
     }
 
     if (!opts.skipHash) updateHash(`#article/${articleId}`, wasOpen);
+    clearTimeout(focusTimer);
     if (modalCloseBtn && !wasOpen) {
-      setTimeout(() => modalCloseBtn.focus({ preventScroll: true }), 40);
+      focusTimer = setTimeout(() => modalCloseBtn.focus({ preventScroll: true }), 40);
     }
   }
 
   function closeArticleModal(options) {
     const opts = options || {};
     if (!modalBackdrop.classList.contains('open')) return;
+    clearTimeout(focusTimer);
     stopSpeaking();
     modalBackdrop.classList.remove('open');
     modalBackdrop.setAttribute('aria-hidden', 'true');
-    if (modalSheet) modalSheet.style.transform = '';
+    if (modalSheet) {
+      modalSheet.style.transition = '';
+      modalSheet.style.transform = '';
+    }
     currentArticleId = null;
     syncBodyLock();
     if (!opts.skipHash) updateHash(`#page-${currentPage}`, true);
@@ -1768,22 +1805,36 @@
       if (!dragging || !e.touches.length) return;
       deltaY = e.touches[0].clientY - startY;
       if (deltaY > 12) {
+        modalSheet.style.transition = 'none';
         modalSheet.style.transform = `translateY(${Math.min(deltaY * 0.55, 160)}px)`;
       }
     };
     const endDrag = () => {
       if (!dragging) return;
       dragging = false;
+      modalSheet.style.transition = '';
       if (deltaY > 95) {
         closeArticleModal();
       } else {
         modalSheet.style.transform = '';
       }
     };
+    const cancelDrag = () => {
+      dragging = false;
+      deltaY = 0;
+      modalSheet.style.transition = '';
+      modalSheet.style.transform = '';
+    };
     modalSheet.addEventListener('touchstart', startDrag, { passive: true });
     modalSheet.addEventListener('touchmove', moveDrag, { passive: true });
     modalSheet.addEventListener('touchend', endDrag, { passive: true });
+    modalSheet.addEventListener('touchcancel', cancelDrag, { passive: true });
   }
+
+  window.addEventListener('pagehide', stopSpeaking);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && isSpeaking) stopSpeaking();
+  });
 
   let scrollRaf = 0;
   window.addEventListener('scroll', () => {
@@ -1820,20 +1871,31 @@
   if (window.location.hash) syncFromHash();
   else goToPage(1, { replaceHash: true, instant: true, skipScroll: true });
 
-  // Defer background freshness check until browser is idle
+  // Defer background freshness check until browser is idle:
+  // Fetches ONLY tiny editions.json (~450 bytes); skips 46 KB latest.json unless a newer edition exists!
   if (window.location.protocol.startsWith('http')) {
     const scheduleIdle = window.requestIdleCallback || ((fn) => setTimeout(fn, 2500));
     scheduleIdle(() => {
-      Promise.all([
-        fetch('data/editions.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
-        fetch('data/latest.json').then((r) => (r.ok ? r.json() : null)).catch(() => null)
-      ]).then(([edList, latestJson]) => {
-        if (edList) editionsCatalog = edList;
-        if (latestJson && (!editionData || latestJson.meta.updatedAt !== editionData.meta.updatedAt)) {
-          renderEdition(latestJson);
-          updateSavedUI();
-        }
-      });
+      fetch('data/editions.json', { cache: 'no-cache' })
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null)
+        .then((edList) => {
+          if (!edList) return;
+          editionsCatalog = edList;
+          const remoteUpdated = edList.updatedAt || '';
+          const localUpdated = (editionData && editionData.meta && editionData.meta.updatedAt) || '';
+          if (remoteUpdated && remoteUpdated !== localUpdated) {
+            fetch(`data/latest.json?v=${encodeURIComponent(remoteUpdated)}`)
+              .then((r) => (r.ok ? r.json() : null))
+              .catch(() => null)
+              .then((latestJson) => {
+                if (latestJson && latestJson.meta && latestJson.meta.updatedAt !== localUpdated) {
+                  renderEdition(latestJson);
+                  updateSavedUI();
+                }
+              });
+          }
+        });
     });
   }
 })();

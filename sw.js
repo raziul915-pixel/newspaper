@@ -1,28 +1,35 @@
 /* =========================================================
-   রবিরেখা (Robirekha) — Ultra-Fast Offline Service Worker (v10)
-   Precaches ONLY the lean critical shell (~440 KB); caches inside
-   page images & archived editions dynamically on-demand.
+   রবিরেখা (Robirekha) — Ultra-Fast Offline Service Worker (v11)
+   Cache-first for content-hashed static bundles & media (0ms repeat load);
+   Network-first for HTML & JSON freshness with offline fallback.
    ========================================================= */
 
-const CACHE_NAME = 'robirekha-202701010240-191853';
+const CACHE_NAME = 'robirekha-202701010240-04247d';
+const MAX_CACHE_ITEMS = 64;
 
 const CORE_ASSETS = [
   './',
   './index.html',
-  './fonts/fonts.css?v=202701010240-191853',
+  './fonts/fonts.css?v=202701010240-04247d',
   './fonts/noto-serif-bengali-var-bengali.woff2',
   './fonts/noto-serif-bengali-var-latin.woff2',
   './fonts/hind-siliguri-500-bengali.woff2',
   './fonts/hind-siliguri-500-latin.woff2',
   './fonts/hind-siliguri-700-bengali.woff2',
   './fonts/hind-siliguri-700-latin.woff2',
-  './styles.min.css?v=202701010240-191853',
-  './articles.min.js?v=202701010240-191853',
-  './app.min.js?v=202701010240-191853',
+  './styles.min.css?v=202701010240-04247d',
+  './articles.min.js?v=202701010240-04247d',
+  './app.min.js?v=202701010240-04247d',
   './manifest.json',
   './icons/favicon.svg',
   './images/p1_hero-sm.webp'
 ];
+
+async function trimCache(cache) {
+  const keys = await cache.keys();
+  if (keys.length <= MAX_CACHE_ITEMS) return;
+  await Promise.all(keys.slice(0, keys.length - MAX_CACHE_ITEMS).map((k) => cache.delete(k)));
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -45,14 +52,16 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  const isImmutable = /\.(webp|jpg|jpeg|png|svg|woff2)$/i.test(url.pathname);
-  if (isImmutable) {
+  const isImmutableMedia = /\.(webp|jpg|jpeg|png|svg|woff2)$/i.test(url.pathname);
+  const isVersionedBundle = /\.(css|js)$/i.test(url.pathname) && url.searchParams.has('v');
+
+  if (isImmutableMedia || isVersionedBundle) {
     event.respondWith(
       caches.match(req).then((cached) =>
         cached || fetch(req).then((res) => {
           if (res && res.ok) {
             const copy = res.clone();
-            caches.open(CACHE_NAME).then((c) => c.put(req, copy));
+            caches.open(CACHE_NAME).then((c) => c.put(req, copy).then(() => trimCache(c)));
           }
           return res;
         })

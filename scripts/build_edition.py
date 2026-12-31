@@ -163,6 +163,10 @@ def main():
     )
     (ROOT / "robots.txt").write_text(robots_txt, encoding="utf-8")
 
+    # Stamp updatedAt into editions.json so idle freshness check skips 46KB latest.json when unchanged
+    editions["updatedAt"] = latest.get("meta", {}).get("updatedAt") or edition_date
+    (ROOT / "data" / "editions.json").write_text(json.dumps(editions, ensure_ascii=False, indent=2), encoding="utf-8")
+
     # Compact minified articles.min.js + readable articles.js fallback
     compact_js = (
         f"window.ROBIREKHA_EDITION={json.dumps(latest, ensure_ascii=False, separators=(',', ':'))};"
@@ -203,6 +207,8 @@ def main():
             continue
         out_lines.append(s)
     js_min = "\n".join(out_lines) + "\n"
+    # Safely collapse inter-tag whitespace in HTML template literals without touching strings or regexes
+    js_min = re.sub(r">\n+<", "><", js_min)
     (ROOT / "app.min.js").write_text(js_min, encoding="utf-8")
 
     # Auto-stamp content-hashed cache-busting token in index.html & sw.js so every update refreshes cleanly on phones!
