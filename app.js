@@ -131,6 +131,7 @@
   const modalBookmarkBtn = document.getElementById('btn-modal-bookmark');
   const modalShareBtn = document.getElementById('btn-modal-share');
   const modalSpeakBtn = document.getElementById('btn-modal-speak');
+  const modalSourceLink = document.getElementById('modal-source-link');
   const reactionsBar = document.getElementById('reactions-bar');
 
   const lightbox = document.getElementById('photo-lightbox');
@@ -332,10 +333,10 @@
 
     const p1Lead = a['p1-lead-unity'];
     const p1Left1 = a['p1-border-diplomacy'];
-    const p1Left2 = a['p1-parliament-committee'];
-    const p1Sub1 = a['p1-political-youth'];
-    const p1Sub2 = a['p1-local-governance'];
-    const p1Int = a['p1-interview-cse'];
+    const p1Left2 = a['p1-parliament-bill'];
+    const p1Sub1 = a['p1-parliament-watch'];
+    const p1Sub2 = a['p1-election-mandate'];
+    const p1Spec = a['p1-special-cse'];
 
     const p2Lead = a['p2-trillion-roadmap'];
     const p2Gas = a['p2-gas-wells'];
@@ -345,12 +346,16 @@
     const p3Lead = a['p3-russia-ukraine'];
     const p3Cuba = a['p3-cuba-us'];
     const p3Snow = a['p3-kashmir-snow'];
-    const p3Serbia = a['p3-serbia-explosion'];
-    const p3Me = a['p3-middle-east'];
+    const p3Trade = a['p3-us-auto-ban'];
+    const p3Ny = a['p3-newyear-2027'];
 
     const p4Lead = a['p4-agentic-quantum'];
     const p4Bd = a['p4-bd-cse-career'];
     const p4Cyber = a['p4-cyber-hardware'];
+
+    const sourceTag = (art) => art && art.sourceName
+      ? `<span class="source-verified-chip">✓ ${esc(art.sourceName)}</span>`
+      : '';
 
     const skyboxCardsHtml = (sky.cards || []).map((c) => {
       const attrs = c.openArticle
@@ -423,14 +428,14 @@
             <article class="article-clickable" data-article="p1-border-diplomacy" tabindex="0" role="button">
               <h2 class="hl-large hl-hover">${esc(p1Left1.headline)}</h2>
               <p class="sub-deck">${esc(p1Left1.deck)}</p>
-              <div class="byline-line"><span>${esc(p1Left1.byline)}</span></div>
+              <div class="byline-line">${sourceTag(p1Left1)}</div>
               ${p1Left1.paragraphs.map((p, i) => `<p class="body-p ${i === 0 ? 'first-p' : ''}">${esc(p)}</p>`).join('')}
               <span class="read-more-chip">বিস্তারিত পড়তে ক্লিক করুন →</span>
             </article>
             <hr class="section-divider" />
-            <article class="article-clickable" data-article="p1-parliament-committee" tabindex="0" role="button">
+            <article class="article-clickable" data-article="p1-parliament-bill" tabindex="0" role="button">
               <h3 class="hl-medium hl-hover">${esc(p1Left2.headline)}</h3>
-              <div class="byline-line"><span>${esc(p1Left2.byline)}</span></div>
+              <div class="byline-line">${sourceTag(p1Left2)}</div>
               ${p1Left2.paragraphs.map((p, i) => `<p class="body-p ${i === 0 ? 'first-p' : ''}">${esc(p)}</p>`).join('')}
               <span class="read-more-chip">সম্পূর্ণ পড়ুন →</span>
             </article>
@@ -452,7 +457,7 @@
                 <div>
                   <span class="pa-red-badge">${esc(p1Lead.badge || 'রাজনীতি')}</span>
                   <p class="sub-deck">${esc(p1Lead.deck)}</p>
-                  <div class="byline-line"><span>${esc(p1Lead.byline)}</span></div>
+                  <div class="byline-line">${sourceTag(p1Lead)}</div>
                   <p class="body-p first-p">${esc(p1Lead.paragraphs[0])}</p>
                 </div>
                 <div>
@@ -465,46 +470,46 @@
                 </div>
                 <div>
                   <p class="body-p first-p">${esc(p1Lead.paragraphs[2] || '')}</p>
-                  <p class="body-p">${esc(p1Lead.paragraphs[3] || '')}</p>
                   <span class="read-more-chip">পূর্ণাঙ্গ প্রতিবেদন পড়ুন →</span>
                 </div>
               </div>
             </article>
             <hr class="section-divider" />
             <div class="lead-2col">
-              <article class="article-clickable col-rule-right" data-article="p1-political-youth" tabindex="0" role="button">
+              <article class="article-clickable col-rule-right" data-article="p1-parliament-watch" tabindex="0" role="button">
                 <h3 class="hl-small hl-hover">${esc(p1Sub1.headline)}</h3>
+                <div class="byline-line">${sourceTag(p1Sub1)}</div>
                 <p class="body-p first-p">${esc(p1Sub1.paragraphs[0])}</p>
               </article>
-              <article class="article-clickable" data-article="p1-local-governance" tabindex="0" role="button">
+              <article class="article-clickable" data-article="p1-election-mandate" tabindex="0" role="button">
                 <h3 class="hl-small hl-hover">${esc(p1Sub2.headline)}</h3>
+                <div class="byline-line">${sourceTag(p1Sub2)}</div>
                 <p class="body-p first-p">${esc(p1Sub2.paragraphs[0])}</p>
               </article>
             </div>
           </div>
 
-          <!-- RIGHT COLUMN: SPECIAL INTERVIEW + MOST READ + AGENDA -->
+          <!-- RIGHT COLUMN: VERIFIED SPECIAL REPORT + MOST READ + SOURCE POLICY -->
           <div class="right-col-stack">
-            <aside class="interview-box article-clickable" data-article="p1-interview-cse" id="p1-interview-card" tabindex="0" role="button">
-              <h2 class="interview-box-hl hl-hover">${esc(p1Int.headline)}</h2>
+            <aside class="interview-box article-clickable" data-article="p1-special-cse" id="p1-special-card" tabindex="0" role="button">
+              <h2 class="interview-box-hl hl-hover">${esc(p1Spec.headline)}</h2>
               <div class="interview-inner-grid">
                 <div>
                   <div class="interview-kicker-box">
-                    <span class="interview-kicker-label">বিশেষ সাক্ষাৎকার</span>
-                    <span class="interview-person-name">${esc(p1Int.person)}</span>
+                    <span class="interview-kicker-label">বিশেষ প্রতিবেদন</span>
+                    <span class="interview-person-name">${esc(p1Spec.personFull)}</span>
                   </div>
-                  <p class="interview-intro-text">${esc(p1Int.deck)}</p>
-                  <div class="interview-credits">সাক্ষাৎকার নিয়েছেন<br />${esc(p1Int.interviewers)}</div>
+                  <p class="interview-intro-text">${esc(p1Spec.deck)}</p>
+                  <div class="interview-credits">${sourceTag(p1Spec)}</div>
                 </div>
                 <div>
                   <figure class="interview-portrait">
-                    <button type="button" class="photo-zoom-btn" data-zoom-src="${esc(p1Int.imageBase)}.webp" data-zoom-caption="${esc(p1Int.caption)}" aria-label="ছবি বড় করে দেখুন">⤢</button>
-                    ${renderPicture(p1Int.imageBase, p1Int.imageWidth, p1Int.imageHeight, p1Int.imageAlt, { eager: true, sizes: '(max-width: 640px) 92vw, 180px' })}
-                    <figcaption>${esc(p1Int.caption)}</figcaption>
+                    <button type="button" class="photo-zoom-btn" data-zoom-src="${esc(p1Spec.imageBase)}.webp" data-zoom-caption="${esc(p1Spec.caption)}" aria-label="ছবি বড় করে দেখুন">⤢</button>
+                    ${renderPicture(p1Spec.imageBase, p1Spec.imageWidth, p1Spec.imageHeight, p1Spec.imageAlt, { eager: true, sizes: '(max-width: 640px) 92vw, 180px' })}
+                    <figcaption>${esc(p1Spec.caption)}</figcaption>
                   </figure>
-                  <p class="qa-block"><span class="qa-speaker paper">${esc(meta.brand)}:</span> ${esc(p1Int.qa[0].q.replace(/^[^:]+:\s*/, ''))}</p>
-                  <p class="qa-block"><span class="qa-speaker">তানভীর আহমেদ:</span> ${esc(p1Int.qa[0].a.replace(/^[^:]+:\s*/, '').slice(0, 210))}...</p>
-                  <button type="button" class="continue-link" data-jump-page="4" data-highlight="#p4-interview-cont">এরপর পৃষ্ঠা ৪ »</button>
+                  <p class="qa-block">${esc(p1Spec.paragraphs[0])}</p>
+                  <button type="button" class="continue-link" data-jump-page="4" data-highlight="#p4-special-cont">এরপর পৃষ্ঠা ৪ »</button>
                 </div>
               </div>
             </aside>
@@ -719,17 +724,19 @@
           </article>
 
           <div>
-            <article class="article-clickable" data-article="p3-serbia-explosion" tabindex="0" role="button">
-              <span class="pa-red-badge">${esc(p3Serbia.badge || 'জরুরি সংবাদ')}</span>
-              <h3 class="hl-medium hl-hover">${esc(p3Serbia.headline)}</h3>
-              <p class="body-p first-p">${esc(p3Serbia.paragraphs[0])}</p>
+            <article class="article-clickable" data-article="p3-us-auto-ban" tabindex="0" role="button">
+              <span class="pa-red-badge">${esc(p3Trade.badge || 'বাণিজ্য নীতি')}</span>
+              <h3 class="hl-medium hl-hover">${esc(p3Trade.headline)}</h3>
+              <div class="byline-line">${sourceTag(p3Trade)}</div>
+              <p class="body-p first-p">${esc(p3Trade.paragraphs[0])}</p>
               <span class="read-more-chip">সম্পূর্ণ পড়ুন →</span>
             </article>
             <hr class="section-divider" />
-            <article class="article-clickable" data-article="p3-middle-east" tabindex="0" role="button">
-              <span class="pa-blue-badge">${esc(p3Me.badge || 'মধ্যপ্রাচ্য আপডেট')}</span>
-              <h3 class="hl-medium hl-hover">${esc(p3Me.headline)}</h3>
-              <p class="body-p first-p">${esc(p3Me.paragraphs[0])}</p>
+            <article class="article-clickable" data-article="p3-newyear-2027" tabindex="0" role="button">
+              <span class="pa-blue-badge">${esc(p3Ny.badge || 'নববর্ষ ২০২৭')}</span>
+              <h3 class="hl-medium hl-hover">${esc(p3Ny.headline)}</h3>
+              <div class="byline-line">${sourceTag(p3Ny)}</div>
+              <p class="body-p first-p">${esc(p3Ny.paragraphs[0])}</p>
               <span class="read-more-chip">সম্পূর্ণ পড়ুন →</span>
             </article>
           </div>
@@ -788,18 +795,16 @@
           </article>
 
           <div class="right-col-stack">
-            <aside class="interview-box article-clickable" data-article="p1-interview-cse" id="p4-interview-cont" tabindex="0" role="button">
+            <aside class="interview-box article-clickable" data-article="p1-special-cse" id="p4-special-cont" tabindex="0" role="button">
               <div class="interview-kicker-box" style="margin-bottom:8px;">
-                <span class="interview-kicker-label">পৃষ্ঠা ১-এর পর • বিশেষ সাক্ষাৎকার</span>
-                <span class="interview-person-name">${esc(p1Int.personFull)}</span>
+                <span class="interview-kicker-label">পৃষ্ঠা ১-এর পর • বিশেষ প্রতিবেদন</span>
+                <span class="interview-person-name">${esc(p1Spec.personFull)}</span>
               </div>
-              ${p1Int.qa.slice(1, 3).map((pair) => `
-                <p class="qa-block"><span class="qa-speaker paper">${esc(meta.brand)}:</span> ${esc(pair.q.replace(/^[^:]+:\s*/, ''))}</p>
-                <p class="qa-block"><span class="qa-speaker">তানভীর আহমেদ:</span> ${esc(pair.a.replace(/^[^:]+:\s*/, '').slice(0, 220))}...</p>
-              `).join('')}
+              <div class="byline-line">${sourceTag(p1Spec)}</div>
+              ${p1Spec.paragraphs.slice(1, 4).map((p) => `<p class="qa-block">${esc(p)}</p>`).join('')}
               <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px;flex-wrap:wrap;gap:6px;">
-                <button type="button" class="continue-link" data-jump-page="1" data-highlight="#p1-interview-card">« প্রথম পাতায় ফিরুন</button>
-                <span class="read-more-chip" style="margin:0;">সম্পূর্ণ সাক্ষাৎকার পড়ুন →</span>
+                <button type="button" class="continue-link" data-jump-page="1" data-highlight="#p1-special-card">« প্রথম পাতায় ফিরুন</button>
+                <span class="read-more-chip" style="margin:0;">সম্পূর্ণ প্রতিবেদন পড়ুন →</span>
               </div>
             </aside>
 
@@ -1252,8 +1257,17 @@
     modalHeadline.textContent = data.headline;
     modalDeck.textContent = data.deck || '';
     modalDeck.style.display = data.deck ? 'block' : 'none';
-    modalByline.textContent = data.byline || 'রবিরেখা ডেস্ক';
+    modalByline.textContent = data.sourceName ? `✓ যাচাইকৃত সূত্র: ${data.sourceName}` : (data.byline || 'রবিরেখা ডেস্ক');
     modalDate.textContent = data.date || formatEditionDates(activeEditionDate).fullDate;
+
+    if (modalSourceLink) {
+      if (data.sourceUrl) {
+        modalSourceLink.href = data.sourceUrl;
+        modalSourceLink.style.display = 'inline-flex';
+      } else {
+        modalSourceLink.style.display = 'none';
+      }
+    }
 
     if (data.image) {
       const webpSrc = data.image.replace(/\.jpg$/i, '.webp');

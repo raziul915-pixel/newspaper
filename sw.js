@@ -1,14 +1,13 @@
 /* =========================================================
-   রবিরেখা (Robirekha) — Offline-Ready Service Worker (PWA v6)
-   Caches self-hosted Bengali WOFF2 fonts, JSON editions & WebP
+   রবিরেখা (Robirekha) — Offline-Ready Service Worker (PWA v7)
    ========================================================= */
 
-const CACHE_NAME = 'robirekha-v6';
+const CACHE_NAME = 'robirekha-v7';
 
 const CORE_ASSETS = [
   './',
   './index.html',
-  './fonts/fonts.css?v=6',
+  './fonts/fonts.css?v=7',
   './fonts/hind-siliguri-500-bengali.woff2',
   './fonts/hind-siliguri-500-latin.woff2',
   './fonts/hind-siliguri-700-bengali.woff2',
@@ -19,12 +18,11 @@ const CORE_ASSETS = [
   './fonts/noto-serif-bengali-700-latin.woff2',
   './fonts/noto-serif-bengali-900-bengali.woff2',
   './fonts/noto-serif-bengali-900-latin.woff2',
-  './styles.css?v=6',
-  './articles.js?v=6',
-  './app.js?v=6',
+  './styles.css?v=7',
+  './articles.js?v=7',
+  './app.js?v=7',
   './data/latest.json',
   './data/editions.json',
-  './data/archive/2026-12-31.json',
   './manifest.json',
   './icons/favicon.svg',
   './icons/icon-192.png',
@@ -72,7 +70,6 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Cache-first for immutable media & WOFF2 fonts; network-first for HTML/CSS/JS/JSON
   const isStaticAsset = /\.(webp|jpg|jpeg|png|svg|woff2)$/i.test(url.pathname);
   if (isStaticAsset) {
     event.respondWith(
