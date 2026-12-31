@@ -6,8 +6,8 @@
     "date": "2027-01-01",
     "issueNumber": 1,
     "issueLabel": "Vol. 27, Issue 01",
-    "updatedAt": "2027-01-01T02:31:25+06:00",
-    "lastUpdatedLabel": "Night Update • 2:31 AM BST"
+    "updatedAt": "2027-01-01T02:40:37+06:00",
+    "lastUpdatedLabel": "Night Update • 2:40 AM BST"
   },
   "skybox": {
     "leftPhoto": {
@@ -575,6 +575,8 @@
   },
   "weather": {
     "city": "Dhaka",
+    "slotName": "Night",
+    "slotRange": "10 PM – 6 AM",
     "tempC": 15,
     "humidity": 82,
     "precip": 0,
@@ -584,6 +586,34 @@
     "condition": "Mostly clear",
     "observedAt": "2027-01-01T02:30",
     "hourly8h": [
+      {
+        "time": "10 PM",
+        "tempC": 18,
+        "precip": 0,
+        "wind": 9,
+        "code": 0
+      },
+      {
+        "time": "11 PM",
+        "tempC": 17,
+        "precip": 0,
+        "wind": 10,
+        "code": 1
+      },
+      {
+        "time": "12 AM",
+        "tempC": 16,
+        "precip": 0,
+        "wind": 9,
+        "code": 1
+      },
+      {
+        "time": "1 AM",
+        "tempC": 16,
+        "precip": 0,
+        "wind": 6,
+        "code": 1
+      },
       {
         "time": "2 AM",
         "tempC": 15,
@@ -618,34 +648,6 @@
         "precip": 0,
         "wind": 4,
         "code": 0
-      },
-      {
-        "time": "7 AM",
-        "tempC": 14,
-        "precip": 0,
-        "wind": 6,
-        "code": 1
-      },
-      {
-        "time": "8 AM",
-        "tempC": 15,
-        "precip": 0,
-        "wind": 5,
-        "code": 1
-      },
-      {
-        "time": "9 AM",
-        "tempC": 17,
-        "precip": 0,
-        "wind": 4,
-        "code": 0
-      },
-      {
-        "time": "10 AM",
-        "tempC": 18,
-        "precip": 0,
-        "wind": 4,
-        "code": 1
       }
     ]
   }

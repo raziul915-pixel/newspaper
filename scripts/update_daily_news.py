@@ -139,44 +139,68 @@ WMO_CONDITIONS = {
 
 
 def fetch_dhaka_weather_8h():
-    """Fetch real 8-hour Dhaka forecast from Open-Meteo (NOAA/ECMWF/DWD open meteorological data)."""
+    """Fetch real Dhaka forecast aligned to the active 8-hour edition slot
+    (Morning 6 AM-2 PM, Afternoon 2 PM-10 PM, Night 10 PM-6 AM BST) from Open-Meteo."""
     url = (
         "https://api.open-meteo.com/v1/forecast"
         "?latitude=23.8103&longitude=90.4125"
         "&current=temperature_2m,relative_humidity_2m,precipitation_probability,weather_code,wind_speed_10m,is_day"
         "&hourly=temperature_2m,precipitation_probability,wind_speed_10m,weather_code"
-        "&timezone=Asia%2FDhaka&forecast_hours=9"
+        "&timezone=Asia%2FDhaka&past_days=1&forecast_days=2"
     )
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "RobirekhaVerifiedBot/3.0"})
         raw = json.loads(urllib.request.urlopen(req, timeout=14).read().decode("utf-8"))
         cur = raw.get("current") or {}
         hr = raw.get("hourly") or {}
-        times = (hr.get("time") or [])[:9]
-        temps = (hr.get("temperature_2m") or [])[:9]
-        precips = (hr.get("precipitation_probability") or [])[:9]
-        winds = (hr.get("wind_speed_10m") or [])[:9]
-        codes = (hr.get("weather_code") or [])[:9]
+        times = hr.get("time") or []
+        temps = hr.get("temperature_2m") or []
+        precips = hr.get("precipitation_probability") or []
+        winds = hr.get("wind_speed_10m") or []
+        codes = hr.get("weather_code") or []
         if not times:
             return None
 
+        cur_time_str = cur.get("time") or times[0]
+        cur_dt = datetime.datetime.fromisoformat(cur_time_str)
+        if 6 <= cur_dt.hour < 14:
+            slot_name = "Morning"
+            slot_range = "6 AM – 2 PM"
+            slot_start = cur_dt.replace(hour=6, minute=0, second=0, microsecond=0)
+        elif 14 <= cur_dt.hour < 22:
+            slot_name = "Afternoon"
+            slot_range = "2 PM – 10 PM"
+            slot_start = cur_dt.replace(hour=14, minute=0, second=0, microsecond=0)
+        else:
+            slot_name = "Night"
+            slot_range = "10 PM – 6 AM"
+            if cur_dt.hour >= 22:
+                slot_start = cur_dt.replace(hour=22, minute=0, second=0, microsecond=0)
+            else:
+                slot_start = (cur_dt - datetime.timedelta(days=1)).replace(hour=22, minute=0, second=0, microsecond=0)
+
+        idx_by_time = {t: i for i, t in enumerate(times)}
         points = []
-        for i in range(len(times)):
-            t_str = times[i]
-            hh = int(t_str.split("T")[1].split(":")[0]) if "T" in t_str else i
+        for offset in range(9):
+            t_dt = slot_start + datetime.timedelta(hours=offset)
+            key = t_dt.strftime("%Y-%m-%dT%H:00")
+            i = idx_by_time.get(key)
+            hh = t_dt.hour
             h12 = hh % 12 or 12
             ampm = "AM" if hh < 12 else "PM"
             points.append({
                 "time": f"{h12} {ampm}",
-                "tempC": round(float(temps[i])) if i < len(temps) and temps[i] is not None else 20,
-                "precip": int(round(float(precips[i]))) if i < len(precips) and precips[i] is not None else 0,
-                "wind": int(round(float(winds[i]))) if i < len(winds) and winds[i] is not None else 5,
-                "code": int(codes[i]) if i < len(codes) and codes[i] is not None else 1,
+                "tempC": round(float(temps[i])) if i is not None and i < len(temps) and temps[i] is not None else round(float(cur.get("temperature_2m", 20))),
+                "precip": int(round(float(precips[i]))) if i is not None and i < len(precips) and precips[i] is not None else 0,
+                "wind": int(round(float(winds[i]))) if i is not None and i < len(winds) and winds[i] is not None else 5,
+                "code": int(codes[i]) if i is not None and i < len(codes) and codes[i] is not None else 1,
             })
 
         wcode = int(cur.get("weather_code", 1))
         return {
             "city": "Dhaka",
+            "slotName": slot_name,
+            "slotRange": slot_range,
             "tempC": round(float(cur.get("temperature_2m", points[0]["tempC"]))),
             "humidity": int(round(float(cur.get("relative_humidity_2m", 75)))),
             "precip": int(round(float(cur.get("precipitation_probability", points[0]["precip"])))),
@@ -184,7 +208,7 @@ def fetch_dhaka_weather_8h():
             "code": wcode,
             "isDay": int(cur.get("is_day", 1)),
             "condition": WMO_CONDITIONS.get(wcode, "Partly cloudy"),
-            "observedAt": cur.get("time", ""),
+            "observedAt": cur_time_str,
             "hourly8h": points,
         }
     except Exception as exc:

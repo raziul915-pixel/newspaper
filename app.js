@@ -48,6 +48,7 @@
   let pageNodeCache = {};
   let weatherMetric = 'temp';
   let weatherUnit = 'C';
+  let weatherOpen = false;
   let fontIdx = 2;
   let themeIdx = 0;
   let savedIds = [];
@@ -314,6 +315,8 @@
      ========================================================= */
   const DEFAULT_WEATHER = {
     city: 'Dhaka',
+    slotName: 'Night',
+    slotRange: '10 PM – 6 AM',
     tempC: 15,
     humidity: 82,
     precip: 0,
@@ -322,15 +325,15 @@
     isDay: 0,
     condition: 'Mostly clear',
     hourly8h: [
-      { time: '2 AM', tempC: 15, precip: 0, wind: 5 },
+      { time: '10 PM', tempC: 17, precip: 0, wind: 5 },
+      { time: '11 PM', tempC: 16, precip: 0, wind: 5 },
+      { time: '12 AM', tempC: 16, precip: 0, wind: 4 },
+      { time: '1 AM', tempC: 15, precip: 0, wind: 4 },
+      { time: '2 AM', tempC: 15, precip: 0, wind: 4 },
       { time: '3 AM', tempC: 15, precip: 0, wind: 4 },
       { time: '4 AM', tempC: 15, precip: 0, wind: 5 },
       { time: '5 AM', tempC: 14, precip: 0, wind: 4 },
-      { time: '6 AM', tempC: 14, precip: 0, wind: 4 },
-      { time: '7 AM', tempC: 14, precip: 0, wind: 6 },
-      { time: '8 AM', tempC: 15, precip: 0, wind: 5 },
-      { time: '9 AM', tempC: 17, precip: 0, wind: 4 },
-      { time: '10 AM', tempC: 19, precip: 0, wind: 4 }
+      { time: '6 AM', tempC: 14, precip: 0, wind: 4 }
     ]
   };
 
@@ -385,47 +388,63 @@
       `<text x="${x}" y="${(ys[i] - 7).toFixed(1)}" text-anchor="middle" fill="#e8eaed" font-size="10.5" font-weight="700">${vals[i]}${unitSuffix}</text>`
     ).join('');
 
-    const timeText = five[0] ? `${five[0].time} – ${five[4].time}` : 'Next 8h';
+    const slotName = w.slotName || '8h';
+    const slotRange = w.slotRange || (five[0] ? `${five[0].time} – ${five[4].time}` : '6 AM – 2 PM');
 
     return `
-      <div class="weather-widget" id="weather-widget" aria-label="Dhaka 8-Hour Weather Forecast">
-        <div class="weather-top-row">
-          <div class="weather-main-left">
-            ${getWeatherIconSvg(w.code, w.isDay)}
-            <div class="weather-temp-wrap">
-              <span class="weather-temp-val">${formatTemp(w.tempC)}</span>
-              <span class="weather-unit-toggle">
-                <button type="button" class="weather-unit-btn ${weatherUnit === 'C' ? 'active' : ''}" data-wunit="C">°C</button>|<button type="button" class="weather-unit-btn ${weatherUnit === 'F' ? 'active' : ''}" data-wunit="F">°F</button>
-              </span>
+      <div class="weather-pill-wrap ${weatherOpen ? 'open' : ''}" id="weather-widget">
+        <button type="button" class="weather-pill-btn" data-wtoggle aria-expanded="${weatherOpen ? 'true' : 'false'}" aria-controls="weather-popover" title="Tap for 8-hour Dhaka weather graph">
+          ${getWeatherIconSvg(w.code, w.isDay)}
+          <span class="weather-pill-temp">${formatTemp(w.tempC)}°${weatherUnit}</span>
+          <span class="weather-pill-meta">
+            <span class="weather-pill-city">${esc(w.city || 'Dhaka')} • ${esc(slotName)}</span>
+            <span class="weather-pill-slot">${esc(slotRange)}</span>
+          </span>
+          <span class="weather-pill-caret" aria-hidden="true">▾</span>
+        </button>
+
+        <div class="weather-popover ${weatherOpen ? 'open' : ''}" id="weather-popover" role="region" aria-label="Dhaka 8-Hour Weather Forecast">
+          <div class="weather-top-row">
+            <div class="weather-main-left">
+              ${getWeatherIconSvg(w.code, w.isDay)}
+              <div class="weather-temp-wrap">
+                <span class="weather-temp-val">${formatTemp(w.tempC)}</span>
+                <span class="weather-unit-toggle">
+                  <button type="button" class="weather-unit-btn ${weatherUnit === 'C' ? 'active' : ''}" data-wunit="C">°C</button>|<button type="button" class="weather-unit-btn ${weatherUnit === 'F' ? 'active' : ''}" data-wunit="F">°F</button>
+                </span>
+              </div>
+            </div>
+            <div class="weather-meta-right">
+              <div class="weather-pop-head-row">
+                <span class="weather-city-title">${esc(w.city || 'Dhaka')} • ${esc(slotName)}</span>
+                <button type="button" class="weather-pop-close" data-wclose aria-label="Close weather">✕</button>
+              </div>
+              <div class="weather-sub-line">${esc(w.condition || 'Partly cloudy')}</div>
+              <div class="weather-sub-line">${esc(slotRange)} BST</div>
             </div>
           </div>
-          <div class="weather-meta-right">
-            <div class="weather-city-title">${esc(w.city || 'Dhaka')} • 8h</div>
-            <div class="weather-sub-line">${esc(w.condition || 'Partly cloudy')}</div>
-            <div class="weather-sub-line">${esc(timeText)}</div>
+
+          <div class="weather-stats-row">
+            <span>Precip: ${w.precip}%</span>
+            <span>Humidity: ${w.humidity}%</span>
+            <span>Wind: ${w.wind} km/h</span>
           </div>
-        </div>
 
-        <div class="weather-stats-row">
-          <span>Precip: ${w.precip}%</span>
-          <span>Humidity: ${w.humidity}%</span>
-          <span>Wind: ${w.wind} km/h</span>
-        </div>
+          <div class="weather-tabs" role="tablist" aria-label="Weather metrics">
+            <button type="button" class="weather-tab-btn ${weatherMetric === 'temp' ? 'active' : ''}" data-wtab="temp">Temperature</button>
+            <button type="button" class="weather-tab-btn ${weatherMetric === 'precip' ? 'active' : ''}" data-wtab="precip">Precipitation</button>
+            <button type="button" class="weather-tab-btn ${weatherMetric === 'wind' ? 'active' : ''}" data-wtab="wind">Wind</button>
+          </div>
 
-        <div class="weather-tabs" role="tablist" aria-label="Weather metrics">
-          <button type="button" class="weather-tab-btn ${weatherMetric === 'temp' ? 'active' : ''}" data-wtab="temp">Temperature</button>
-          <button type="button" class="weather-tab-btn ${weatherMetric === 'precip' ? 'active' : ''}" data-wtab="precip">Precipitation</button>
-          <button type="button" class="weather-tab-btn ${weatherMetric === 'wind' ? 'active' : ''}" data-wtab="wind">Wind</button>
-        </div>
+          <svg class="weather-chart-svg" viewBox="0 0 300 58" preserveAspectRatio="none" aria-hidden="true">
+            <path d="${dArea}" fill="${fillColor}" />
+            <path d="${dLine}" fill="none" stroke="${strokeColor}" stroke-width="2.2" stroke-linecap="round" />
+            ${labelsSvg}
+          </svg>
 
-        <svg class="weather-chart-svg" viewBox="0 0 300 58" preserveAspectRatio="none" aria-hidden="true">
-          <path d="${dArea}" fill="${fillColor}" />
-          <path d="${dLine}" fill="none" stroke="${strokeColor}" stroke-width="2.2" stroke-linecap="round" />
-          ${labelsSvg}
-        </svg>
-
-        <div class="weather-timeline-labels">
-          ${five.map((p) => `<span>${esc(p.time)}</span>`).join('')}
+          <div class="weather-timeline-labels">
+            ${five.map((p) => `<span>${esc(p.time)}</span>`).join('')}
+          </div>
         </div>
       </div>
     `;
@@ -1564,6 +1583,20 @@
   if (savedBackdrop) savedBackdrop.addEventListener('click', (e) => { if (e.target === savedBackdrop) closeSavedModal(); });
 
   document.addEventListener('click', (e) => {
+    const wtoggle = e.target.closest('[data-wtoggle]');
+    if (wtoggle) {
+      e.stopPropagation();
+      weatherOpen = !weatherOpen;
+      refreshWeatherWidgetDom();
+      return;
+    }
+    const wclose = e.target.closest('[data-wclose]');
+    if (wclose) {
+      e.stopPropagation();
+      weatherOpen = false;
+      refreshWeatherWidgetDom();
+      return;
+    }
     const wtab = e.target.closest('[data-wtab]');
     if (wtab) {
       e.stopPropagation();
@@ -1577,6 +1610,10 @@
       weatherUnit = wunit.dataset.wunit;
       refreshWeatherWidgetDom();
       return;
+    }
+    if (weatherOpen && !e.target.closest('#weather-widget')) {
+      weatherOpen = false;
+      refreshWeatherWidgetDom();
     }
     const zoomBtn = e.target.closest('[data-zoom-src]');
     if (zoomBtn) {
@@ -1634,6 +1671,7 @@
       if (archiveBackdrop.classList.contains('open')) { closeArchiveModal(); return; }
       if (savedBackdrop.classList.contains('open')) { closeSavedModal(); return; }
       if (modalBackdrop.classList.contains('open')) { closeArticleModal(); return; }
+      if (weatherOpen) { weatherOpen = false; refreshWeatherWidgetDom(); return; }
       return;
     }
 
