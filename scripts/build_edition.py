@@ -163,20 +163,8 @@ def main():
     )
     (ROOT / "robots.txt").write_text(robots_txt, encoding="utf-8")
 
-    # Stamp updatedAt into editions.json so idle freshness check skips 46KB latest.json when unchanged
-    editions["updatedAt"] = latest.get("meta", {}).get("updatedAt") or edition_date
-    (ROOT / "data" / "editions.json").write_text(json.dumps(editions, ensure_ascii=False, indent=2), encoding="utf-8")
-
-    # Compact minified articles.min.js + readable articles.js fallback
-    compact_js = (
-        f"window.ROBIREKHA_EDITION={json.dumps(latest, ensure_ascii=False, separators=(',', ':'))};"
-        f"window.ROBIREKHA_EDITIONS={json.dumps(editions, ensure_ascii=False, separators=(',', ':'))};"
-        "window.ROBIREKHA_ARTICLES=window.ROBIREKHA_EDITION.articles;\n"
-    )
-    (ROOT / "articles.min.js").write_text(compact_js, encoding="utf-8")
-    (ROOT / "articles.js").write_text(compact_js, encoding="utf-8")
-
     # Safe CSS minification -> styles.min.css
+    import hashlib
     import re
     css_src = (ROOT / "styles.css").read_text(encoding="utf-8")
     css_min = re.sub(r"/\*[\s\S]*?\*/", "", css_src)
@@ -211,21 +199,40 @@ def main():
     js_min = re.sub(r">\n+<", "><", js_min)
     (ROOT / "app.min.js").write_text(js_min, encoding="utf-8")
 
-    # Auto-stamp content-hashed cache-busting token in index.html & sw.js so every update refreshes cleanly on phones!
-    import hashlib
+    # Auto-stamp content-hashed cache-busting token (including hero image bytes!) so photos & code refresh immediately!
     updated_at = latest.get("meta", {}).get("updatedAt") or edition_date
     date_part = re.sub(r"[^0-9]", "", updated_at)[:12] or "10"
-    asset_hash = hashlib.sha1((css_min + js_min + compact_js).encode("utf-8")).hexdigest()[:6]
-    ver_token = f"{date_part}-{asset_hash}"
+    h = hashlib.sha1()
+    h.update((css_min + js_min).encode("utf-8"))
+    h.update(json.dumps(latest, ensure_ascii=False, sort_keys=True).encode("utf-8"))
+    hero_sm = ROOT / "images" / "p1_hero-sm.webp"
+    if hero_sm.exists():
+        h.update(hero_sm.read_bytes())
+    ver_token = f"{date_part}-{h.hexdigest()[:6]}"
+
+    # Stamp imgVersion into latest.json + editions.json + articles.min.js so images auto-bust CDN/SW cache!
+    latest["meta"]["imgVersion"] = ver_token
+    (ROOT / "data" / "latest.json").write_text(json.dumps(latest, ensure_ascii=False, indent=2), encoding="utf-8")
+    editions["updatedAt"] = updated_at
+    (ROOT / "data" / "editions.json").write_text(json.dumps(editions, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    compact_js = (
+        f"window.ROBIREKHA_EDITION={json.dumps(latest, ensure_ascii=False, separators=(',', ':'))};"
+        f"window.ROBIREKHA_EDITIONS={json.dumps(editions, ensure_ascii=False, separators=(',', ':'))};"
+        "window.ROBIREKHA_ARTICLES=window.ROBIREKHA_EDITION.articles;\n"
+    )
+    (ROOT / "articles.min.js").write_text(compact_js, encoding="utf-8")
+    (ROOT / "articles.js").write_text(compact_js, encoding="utf-8")
+
     idx_path = ROOT / "index.html"
     idx_txt = idx_path.read_text(encoding="utf-8")
-    idx_txt = re.sub(r"(fonts/fonts\.css|styles\.min\.css|articles\.min\.js|app\.min\.js)\?v=[A-Za-z0-9_-]+", rf"\1?v={ver_token}", idx_txt)
+    idx_txt = re.sub(r"(fonts/fonts\.css|styles\.min\.css|articles\.min\.js|app\.min\.js|images/p1_hero-sm\.webp|images/p1_hero\.webp)(\?v=[A-Za-z0-9_-]+)?", rf"\1?v={ver_token}", idx_txt)
     idx_path.write_text(idx_txt, encoding="utf-8")
 
     sw_path = ROOT / "sw.js"
     sw_txt = sw_path.read_text(encoding="utf-8")
     sw_txt = re.sub(r"const CACHE_NAME = 'robirekha-[^']+';", f"const CACHE_NAME = 'robirekha-{ver_token}';", sw_txt)
-    sw_txt = re.sub(r"(fonts/fonts\.css|styles\.min\.css|articles\.min\.js|app\.min\.js)\?v=[A-Za-z0-9_-]+", rf"\1?v={ver_token}", sw_txt)
+    sw_txt = re.sub(r"(fonts/fonts\.css|styles\.min\.css|articles\.min\.js|app\.min\.js|images/p1_hero-sm\.webp)(\?v=[A-Za-z0-9_-]+)?", rf"\1?v={ver_token}", sw_txt)
     sw_path.write_text(sw_txt, encoding="utf-8")
 
     print(

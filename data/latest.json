@@ -6,23 +6,24 @@
     "date": "2027-01-01",
     "issueNumber": 1,
     "issueLabel": "Vol. 27, Issue 01",
-    "updatedAt": "2027-01-01T13:15:11+06:00",
-    "lastUpdatedLabel": "Morning Update • 1:15 PM BST"
+    "updatedAt": "2027-01-01T13:24:11+06:00",
+    "lastUpdatedLabel": "Morning Update • 1:24 PM BST",
+    "imgVersion": "202701011324-88ce83"
   },
   "skybox": {
     "leftPhoto": {
       "base": "images/p1_promo_left",
       "width": 514,
       "height": 690,
-      "alt": "PM Tarique Rahman",
-      "title": "PM Tarique Rahman (Photo: Wikimedia Commons)"
+      "alt": "Trump raises US auto tariffs on Canada in trade war escalation",
+      "title": "Trump raises US auto tariffs on Canada in trade war escalation (ছবি: BBC World News)"
     },
     "rightPhoto": {
       "base": "images/p1_promo_right",
       "width": 640,
       "height": 426,
-      "alt": "International Hackathon & Young Developers",
-      "title": "Hackathon & Tech Builders (Photo: Wikimedia Commons)"
+      "alt": "Woolworths says cyber-attack cost the Australian supermarket giant $647m",
+      "title": "Woolworths says cyber-attack cost the Australian supermarket giant $647m (ছবি: BBC Technology)"
     },
     "cards": [
       {
@@ -147,8 +148,8 @@
       "imageBase": "images/p1_hero",
       "imageWidth": 1100,
       "imageHeight": 681,
-      "imageAlt": "Jatiya Sangsad Bhaban, Dhaka",
-      "caption": "ফাইল ছবি • সংবাদ সূত্র: প্রথম আলো (শুক্রবার, ১ জানুয়ারি ২০২৭)",
+      "imageAlt": "ধর্মমন্ত্রীর উপস্থিতিতে হেফাজত আমিরের কাছে ক্ষমা চাইলেন সংসদ সদস্য সরোয়ার আলমগীর",
+      "caption": "ধর্মমন্ত্রীর উপস্থিতিতে হেফাজত আমিরের কাছে ক্ষমা চাইলেন সংসদ সদস্য সরোয়ার আলমগীর • ছবি: প্রথম আলো",
       "highlights": [
         "Verified Source: প্রথম আলো (শুক্রবার, ১ জানুয়ারি ২০২৭)",
         "সংসদ সদস্য সরোয়ার আলমগীর যখন বাবুনগর মাদ্রাসায় বৈঠকে বসার জন্য আসছিলেন, তখন হেফাজতে ইসলাম বাংলাদেশের কিছু কর্মী ‘ভুয়া’ ‘ভুয়া’ স্লোগান দিতে থাকেন।"
@@ -291,8 +292,8 @@
       "imageBase": "images/p2_national_lead",
       "imageWidth": 1100,
       "imageHeight": 619,
-      "imageAlt": "Dhaka Metro Rail Uttara North Station",
-      "caption": "ফাইল ছবি • সংবাদ সূত্র: প্রথম আলো (শুক্রবার, ১ জানুয়ারি ২০২৭)",
+      "imageAlt": "পদ্মা ব্যাংক কীভাবে ডুবল",
+      "caption": "পদ্মা ব্যাংক কীভাবে ডুবল • ছবি: প্রথম আলো",
       "highlights": [
         "Verified Source: প্রথম আলো (শুক্রবার, ১ জানুয়ারি ২০২৭)",
         "পদ্মা ব্যাংক কীভাবে ডুবল"
@@ -317,8 +318,8 @@
       "imageBase": "images/p2_national_energy",
       "imageWidth": 840,
       "imageHeight": 630,
-      "imageAlt": "Gas Exploration Drilling Rig",
-      "caption": "ফাইল ছবি • সংবাদ সূত্র: প্রথম আলো (শুক্রবার, ১ জানুয়ারি ২০২৭)",
+      "imageAlt": "মানুষের সম্ভাবনা নিয়ে নতুন ভাবনা",
+      "caption": "মানুষের সম্ভাবনা নিয়ে নতুন ভাবনা • ছবি: প্রথম আলো",
       "highlights": [
         "Verified Source: প্রথম আলো (শুক্রবার, ১ জানুয়ারি ২০২৭)",
         "মানব উন্নয়নের গতি বাড়িয়ে জনমিতিক সুবিধাকে বুদ্ধিবৃত্তিক ও উদ্ভাবনী শক্তিতে রূপান্তরের অসাধারণ সুযোগ দিয়েছে এআই। এ প্রতিযোগিতায় পিছিয়ে পড়ার অবকাশ আমাদের নেই।"
@@ -431,8 +432,8 @@
       "imageBase": "images/p3_intl_lead",
       "imageWidth": 1100,
       "imageHeight": 825,
-      "imageAlt": "United Nations General Assembly Hall",
-      "caption": "ফাইল ছবি • সংবাদ সূত্র: BBC World News (শুক্রবার, ১ জানুয়ারি ২০২৭)",
+      "imageAlt": "At least 60 dead after avalanche buries Kashmir village",
+      "caption": "At least 60 dead after avalanche buries Kashmir village • ছবি: BBC World News",
       "highlights": [
         "Verified Source: BBC World News (শুক্রবার, ১ জানুয়ারি ২০২৭)",
         "The recovery of bodies \"is proving difficult\" because of extreme weather conditions, a minister has said."
@@ -479,8 +480,8 @@
       "imageBase": "images/p3_intl_winter",
       "imageWidth": 840,
       "imageHeight": 630,
-      "imageAlt": "Himalayan Mountain Avalanche",
-      "caption": "ফাইল ছবি • সংবাদ সূত্র: BBC World News (শুক্রবার, ১ জানুয়ারি ২০২৭)",
+      "imageAlt": "'The toughest year for Cubans' - BBC reports from Havana",
+      "caption": "'The toughest year for Cubans' - BBC reports from Havana • ছবি: BBC World News",
       "paragraphs": [
         "The BBC's Will Grant reports from the streets of Havana, Cuba, where tensions remain high following US strikes.",
         "এই সংবাদটি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে যাচাইকৃত আন্তর্জাতিক/জাতীয় সংবাদমাধ্যম BBC World News-এর সর্বশেষ ফিড থেকে সংগৃহীত। বিস্তারিত জানতে উপরের '✓ Source ↗' লিঙ্কে ক্লিক করুন।"
@@ -549,8 +550,8 @@
       "imageBase": "images/p4_cse_ai",
       "imageWidth": 1100,
       "imageHeight": 902,
-      "imageAlt": "Frontier Exascale Supercomputer",
-      "caption": "ফাইল ছবি • সংবাদ সূত্র: BBC Technology (শুক্রবার, ১ জানুয়ারি ২০২৭)",
+      "imageAlt": "Trump signs legislation to ban Chinese cars from US market",
+      "caption": "Trump signs legislation to ban Chinese cars from US market • ছবি: BBC Technology",
       "highlights": [
         "Verified Source: BBC Technology (শুক্রবার, ১ জানুয়ারি ২০২৭)",
         "The measure, one of the biggest motor industry actions by Washington in decades, follows concerns about national security and jobs."
@@ -575,8 +576,8 @@
       "imageBase": "images/p4_cse_bd",
       "imageWidth": 840,
       "imageHeight": 630,
-      "imageAlt": "Bangladeshi University CSE Programming Contest",
-      "caption": "ফাইল ছবি • সংবাদ সূত্র: BBC Technology (শুক্রবার, ১ জানুয়ারি ২০২৭)",
+      "imageAlt": "Woolworths says cyber-attack cost the Australian supermarket giant $647m",
+      "caption": "Woolworths says cyber-attack cost the Australian supermarket giant $647m • ছবি: BBC Technology",
       "highlights": [
         "Verified Source: BBC Technology (শুক্রবার, ১ জানুয়ারি ২০২৭)",
         "The retailer shut down its website earlier this month after hackers gained access to its systems."

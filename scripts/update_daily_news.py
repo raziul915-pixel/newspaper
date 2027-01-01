@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """
-রবিরেখা (Robirekha) — Automated 8-Hour Verified News & Weather Updater
+রবিরেখা (Robirekha) — Automated 8-Hour Verified News, Photos & Weather Updater
 Runs automatically on GitHub Actions every 8 hours (06:00 AM, 02:00 PM, 10:00 PM BST).
-Refreshes Front Page (Page 1), National (Page 2), International (Page 3),
-CSE & Tech (Page 4), Top Highlights cards, and 8-hour Dhaka Weather —
-strictly from official public broadcasters and Tier-1 verified publications.
+Refreshes all 4 pages, Top Highlights, matching editorial photos (from the verified
+source paper's RSS feed OR official Wikipedia/Wikimedia portraits when a person is
+named), and live 8-hour Dhaka Weather.
 """
 
 import argparse
 import datetime
+import io
 import json
 import re
 import subprocess
@@ -18,9 +19,15 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+try:
+    from PIL import Image
+except ImportError:
+    Image = None
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 ARCHIVE_DIR = DATA_DIR / "archive"
+IMAGES_DIR = ROOT / "images"
 
 # STRICT ALLOWLIST: Official public broadcasters & Tier-1 verified publications ONLY
 VERIFIED_RSS_ALLOWLIST = {
@@ -52,8 +59,8 @@ VERIFIED_RSS_ALLOWLIST = {
     ],
     "international": [
         {"name": "BBC World News", "url": "https://feeds.bbci.co.uk/news/world/rss.xml", "min_desc": 20},
-        {"name": "Al Jazeera", "url": "https://www.aljazeera.com/xml/rss/all.xml", "min_desc": 20},
         {"name": "The Guardian", "url": "https://www.theguardian.com/world/rss", "min_desc": 20},
+        {"name": "Al Jazeera", "url": "https://www.aljazeera.com/xml/rss/all.xml", "min_desc": 20},
     ],
     "cse": [
         {"name": "BBC Technology", "url": "https://feeds.bbci.co.uk/news/technology/rss.xml", "min_desc": 20},
@@ -67,6 +74,36 @@ ALLOWED_LINK_DOMAINS = {
     "ieee.org", "bssnews.net", "prothomalo.com", "thedailystar.net",
     "reuters.com", "apnews.com", "theguardian.com", "cbc.ca",
 }
+
+ALLOWED_IMAGE_HOSTS = {
+    "media.prothomalo.com", "ichef.bbci.co.uk", "i.guim.co.uk",
+    "upload.wikimedia.org", "www.aljazeera.com", "wp.technologyreview.com",
+    "spectrum.ieee.org", "tds-images.thedailystar.net",
+}
+
+# Bilingual named-person lookup -> official English Wikipedia page title for portrait fallback
+NAMED_PEOPLE_WIKI = [
+    (("তারেক রহমান", "tarique rahman"), "Tarique_Rahman"),
+    (("মুহাম্মদ ইউনূস", "ড. ইউনূস", "muhammad yunus", "yunus"), "Muhammad_Yunus"),
+    (("ডোনাল্ড ট্রাম্প", "ট্রাম্প", "donald trump", "trump"), "Donald_Trump"),
+    (("নরেন্দ্র মোদি", "মোদি", "narendra modi", "modi"), "Narendra_Modi"),
+    (("ভ্লাদিমির পুতিন", "পুতিন", "vladimir putin", "putin"), "Vladimir_Putin"),
+    (("জেলেনস্কি", "zelensky", "zelenskyy"), "Volodymyr_Zelenskyy"),
+    (("শি জিনপিং", "xi jinping"), "Xi_Jinping"),
+    (("ইলন মাস্ক", "elon musk"), "Elon_Musk"),
+    (("মার্ক জুকারবার্গ", "জুকারবার্গ", "zuckerberg"), "Mark_Zuckerberg"),
+    (("জো বাইডেন", "বাইডেন", "joe biden", "biden"), "Joe_Biden"),
+    (("ম্যাক্রোঁ", "emmanuel macron", "macron"), "Emmanuel_Macron"),
+    (("কিয়ার স্টারমার", "স্টারমার", "keir starmer", "starmer"), "Keir_Starmer"),
+    (("নেতানিয়াহু", "নেতানিয়াহু", "netanyahu"), "Benjamin_Netanyahu"),
+    (("মির্জা ফখরুল", "mirza fakhrul"), "Mirza_Fakhrul_Islam_Alamgir"),
+    (("খামেনি", "khamenei"), "Ali_Khamenei"),
+    (("স্যাম অল্টম্যান", "sam altman"), "Sam_Altman"),
+    (("সুন্দর পিচাই", "sundar pichai"), "Sundar_Pichai"),
+    (("সত্য নাদেলা", "satya nadella"), "Satya_Nadella"),
+    (("জেনসেন হুয়াং", "jensen huang"), "Jensen_Huang"),
+    (("টিম কুক", "tim cook"), "Tim_Cook"),
+]
 
 BN_MONTHS = [
     "জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন",
@@ -93,10 +130,135 @@ def is_verified_url(url: str) -> bool:
         return False
 
 
+def is_allowed_image_url(url: str) -> bool:
+    try:
+        host = (urllib.parse.urlparse(url).hostname or "").lower()
+        return any(host == d or host.endswith("." + d) for d in ALLOWED_IMAGE_HOSTS)
+    except Exception:
+        return False
+
+
+def upgrade_rss_image_url(url: str) -> str:
+    """Upgrade low-res BBC/Prothom Alo RSS thumbnails to crisp high-res editorial photos."""
+    if not url:
+        return ""
+    if "ichef.bbci.co.uk" in url:
+        url = re.sub(r"/(?:240|320|400)/", "/976/", url)
+    if "media.prothomalo.com" in url and "?w=" in url:
+        url = url.split("?")[0]
+    return url
+
+
+def extract_rss_image(item_el) -> str:
+    best = ""
+    thumb = ""
+    for el in item_el.iter():
+        tag = el.tag.lower()
+        u = (el.attrib.get("url") or el.attrib.get("href") or "").strip()
+        if not u.startswith("http"):
+            continue
+        if tag.endswith("content") and ("image" in (el.attrib.get("medium", "") + el.attrib.get("type", "")).lower() or re.search(r"\.(jpe?g|png|webp)(\?|$)", u, re.I)):
+            best = u
+        elif tag.endswith("enclosure") and "image" in (el.attrib.get("type", "")).lower():
+            best = best or u
+        elif tag.endswith("thumbnail"):
+            thumb = thumb or u
+    return upgrade_rss_image_url(best or thumb)
+
+
+def detect_person_wiki_title(text: str):
+    low = (text or "").lower()
+    for aliases, wiki_title in NAMED_PEOPLE_WIKI:
+        for alias in aliases:
+            if alias in low:
+                return wiki_title
+    return None
+
+
+def fetch_wikipedia_portrait_url(wiki_title: str) -> str:
+    if not wiki_title:
+        return ""
+    api_url = f"https://en.wikipedia.org/api/rest_v1/page/summary/{urllib.parse.quote(wiki_title)}"
+    try:
+        req = urllib.request.Request(
+            api_url,
+            headers={"User-Agent": "RobirekhaVerifiedBot/3.2 (https://robirekha.pages.dev/)"},
+        )
+        data = json.loads(urllib.request.urlopen(req, timeout=10).read().decode("utf-8"))
+        orig = (data.get("originalimage") or {}).get("source") or ""
+        thumb = (data.get("thumbnail") or {}).get("source") or ""
+        candidate = thumb if thumb else orig
+        if candidate and is_allowed_image_url(candidate):
+            # Prefer ~800px thumb from Wikimedia rather than huge 10MB originals
+            candidate = re.sub(r"/\d+px-", "/800px-", candidate)
+            return candidate
+    except Exception as exc:
+        print(f"[warn] Wikipedia portrait lookup failed ({wiki_title}): {exc}", file=sys.stderr)
+    return ""
+
+
+def download_and_save_slot_photo(slot_base: str, item: dict, prefer_person: bool = False):
+    """Download a verified editorial photo (from source paper RSS or Wikipedia portrait if a
+    person is named) and save optimized .jpg, .webp (960w), and -sm.webp (440w) locally."""
+    if Image is None or not item:
+        return False, ""
+
+    text_blob = f"{item.get('title', '')} {item.get('desc', '')}"
+    wiki_person = detect_person_wiki_title(text_blob)
+
+    candidates = []
+    rss_img = item.get("imageUrl") or ""
+    if prefer_person and wiki_person:
+        wiki_url = fetch_wikipedia_portrait_url(wiki_person)
+        if wiki_url:
+            candidates.append((wiki_url, f"প্রতিকৃতি: Wikimedia Commons ({wiki_person.replace('_', ' ')})"))
+    if rss_img and is_allowed_image_url(rss_img):
+        candidates.append((rss_img, f"ছবি: {item.get('sourceName', 'Verified Source')}"))
+    if not prefer_person and wiki_person:
+        wiki_url = fetch_wikipedia_portrait_url(wiki_person)
+        if wiki_url:
+            candidates.append((wiki_url, f"প্রতিকৃতি: Wikimedia Commons ({wiki_person.replace('_', ' ')})"))
+
+    headers = {
+        "User-Agent": "Mozilla/5.0 (compatible; RobirekhaVerifiedBot/3.2; +https://robirekha.pages.dev/)",
+        "Accept": "image/webp,image/jpeg,image/png,*/*;q=0.8",
+    }
+
+    for url, credit in candidates:
+        try:
+            req = urllib.request.Request(url, headers=headers)
+            raw = urllib.request.urlopen(req, timeout=14).read()
+            if len(raw) < 4000 or len(raw) > 12_000_000:
+                continue
+            im = Image.open(io.BytesIO(raw))
+            if im.width < 260 or im.height < 150:
+                continue
+            im = im.convert("RGB")
+
+            IMAGES_DIR.mkdir(exist_ok=True)
+            desk = im.copy()
+            if desk.width > 960:
+                desk.thumbnail((960, 960), Image.Resampling.LANCZOS)
+            desk.save(IMAGES_DIR / f"{slot_base}.jpg", "JPEG", quality=82, optimize=True, progressive=True)
+            desk.save(IMAGES_DIR / f"{slot_base}.webp", "WEBP", quality=72, method=6)
+
+            mob = im.copy()
+            if mob.width > 440:
+                mob.thumbnail((440, 440), Image.Resampling.LANCZOS)
+            mob.save(IMAGES_DIR / f"{slot_base}-sm.webp", "WEBP", quality=70, method=6)
+
+            print(f"  [photo] {slot_base} <- {credit} ({desk.width}x{desk.height})")
+            return True, credit
+        except Exception as exc:
+            print(f"[warn] Photo download skipped ({slot_base} <- {url[:60]}): {exc}", file=sys.stderr)
+
+    return False, ""
+
+
 def fetch_verified_rss(sources, limit=6, exclude_titles=None):
     items = []
     seen_titles = set(exclude_titles or ())
-    headers = {"User-Agent": "RobirekhaVerifiedBot/3.1 (+https://robirekha.pages.dev/)"}
+    headers = {"User-Agent": "RobirekhaVerifiedBot/3.2 (+https://robirekha.pages.dev/)"}
     for src in sources:
         try:
             req = urllib.request.Request(src["url"], headers=headers)
@@ -123,6 +285,7 @@ def fetch_verified_rss(sources, limit=6, exclude_titles=None):
                     "desc": desc[:420],
                     "link": link,
                     "sourceName": src["name"],
+                    "imageUrl": extract_rss_image(item),
                 })
                 if len(items) >= limit:
                     return items
@@ -164,7 +327,7 @@ def split_paragraphs(desc: str, title: str, source_name: str, date_label: str):
     return [body, p2]
 
 
-def apply_item(article: dict, item: dict, date_label: str):
+def apply_item(article: dict, item: dict, date_label: str, photo_slot: str = None, prefer_person: bool = False):
     article["headline"] = item["title"]
     body = item["desc"] if item["desc"] else item["title"]
     article["deck"] = body[:220] + ("…" if len(body) > 220 else "")
@@ -177,7 +340,15 @@ def apply_item(article: dict, item: dict, date_label: str):
     article["sourceUrl"] = item["link"]
     article["byline"] = f"Source: {item['sourceName']}"
     article["date"] = date_label
-    if article.get("image"):
+
+    if photo_slot and article.get("image"):
+        ok, credit = download_and_save_slot_photo(photo_slot, item, prefer_person=prefer_person)
+        if ok:
+            article["caption"] = f"{item['title'][:95]} • {credit}"
+            article["imageAlt"] = item["title"][:110]
+        else:
+            article["caption"] = f"ফাইল ছবি • সংবাদ সূত্র: {item['sourceName']} ({date_label})"
+    elif article.get("image"):
         article["caption"] = f"ফাইল ছবি • সংবাদ সূত্র: {item['sourceName']} ({date_label})"
 
 
@@ -204,7 +375,7 @@ def fetch_dhaka_weather_8h():
         "&timezone=Asia%2FDhaka&past_days=1&forecast_days=2"
     )
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "RobirekhaVerifiedBot/3.1"})
+        req = urllib.request.Request(url, headers={"User-Agent": "RobirekhaVerifiedBot/3.2"})
         raw = json.loads(urllib.request.urlopen(req, timeout=14).read().decode("utf-8"))
         cur = raw.get("current") or {}
         hr = raw.get("hourly") or {}
@@ -308,7 +479,8 @@ def main():
     print(f"Verified items -> front={len(front_items)}, national={len(nat_items)}, intl={len(intl_items)}, cse={len(cse_items)}")
     for group, arr in [("front", front_items), ("national", nat_items), ("international", intl_items), ("cse", cse_items)]:
         for x in arr:
-            print(f"  [{group}] {x['sourceName']} -> {x['title'][:72]}")
+            img_flag = "IMG" if x.get("imageUrl") else "---"
+            print(f"  [{group}|{img_flag}] {x['sourceName']} -> {x['title'][:66]}")
 
     if args.dry_run:
         return
@@ -351,69 +523,70 @@ def main():
         editions["editions"] = new_entries[:15]
         editions_path.write_text(json.dumps(editions, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    # 2. Every 8-hour cycle: refresh ALL 4 PAGES (Front Page, National, World & CSE/Tech)!
+    # 2. Every 8-hour cycle: refresh ALL 4 PAGES + MATCHING NEWS/PERSON PHOTOS!
     latest["meta"]["updatedAt"] = now_bst.isoformat(timespec="seconds")
     latest["meta"]["lastUpdatedLabel"] = slot_label
 
-    # Page 1: Front Page headlines (Hero + Left Column + Center Bottom Sub-stories)
-    p1_keys = [
-        "p1-lead-unity",
-        "p1-border-diplomacy",
-        "p1-parliament-bill",
-        "p1-parliament-watch",
-        "p1-election-mandate",
+    # Page 1: Front Page headlines + Hero photo
+    p1_slots = [
+        ("p1-lead-unity", "p1_hero"),
+        ("p1-border-diplomacy", None),
+        ("p1-parliament-bill", None),
+        ("p1-parliament-watch", None),
+        ("p1-election-mandate", None),
     ]
-    for key, item in zip(p1_keys, front_items):
+    for (key, photo_slot), item in zip(p1_slots, front_items):
         if key in latest["articles"]:
-            apply_item(latest["articles"][key], item, date_label)
+            apply_item(latest["articles"][key], item, date_label, photo_slot=photo_slot)
 
-    # Page 2: National Lead, Sub-stories & National Briefs
-    p2_keys = [
-        "p2-trillion-roadmap",
-        "p2-gas-wells",
-        "p2-waste-energy",
-        "p2-brief-1",
-        "p2-brief-2",
-        "p2-brief-3",
+    # Page 2: National Lead + Sub-stories + Photos + Briefs
+    p2_slots = [
+        ("p2-trillion-roadmap", "p2_national_lead"),
+        ("p2-gas-wells", "p2_national_energy"),
+        ("p2-waste-energy", None),
+        ("p2-brief-1", None),
+        ("p2-brief-2", None),
+        ("p2-brief-3", None),
     ]
-    for key, item in zip(p2_keys, nat_items):
+    for (key, photo_slot), item in zip(p2_slots, nat_items):
         if key in latest["articles"]:
-            apply_item(latest["articles"][key], item, date_label)
+            apply_item(latest["articles"][key], item, date_label, photo_slot=photo_slot)
 
-    # Page 3: International Lead, Sub-stories & World Snapshot
-    p3_keys = [
-        "p3-russia-ukraine",
-        "p3-cuba-us",
-        "p3-kashmir-snow",
-        "p3-us-auto-ban",
-        "p3-newyear-2027",
+    # Page 3: International Lead + Sub-stories + Photos + World Snapshot
+    p3_slots = [
+        ("p3-russia-ukraine", "p3_intl_lead"),
+        ("p3-cuba-us", None),
+        ("p3-kashmir-snow", "p3_intl_winter"),
+        ("p3-us-auto-ban", None),
+        ("p3-newyear-2027", None),
     ]
-    for key, item in zip(p3_keys, intl_items):
+    for (key, photo_slot), item in zip(p3_slots, intl_items):
         if key in latest["articles"]:
-            apply_item(latest["articles"][key], item, date_label)
+            apply_item(latest["articles"][key], item, date_label, photo_slot=photo_slot)
     if intl_items:
         latest["p3WorldSnapshot"] = [
             {"label": item["sourceName"], "text": item["title"]}
             for item in intl_items[:3]
         ]
 
-    # Page 4: CSE & Technology Lead, Sub-stories & Tech Snapshot
-    p4_keys = [
-        "p4-agentic-quantum",
-        "p4-bd-cse-career",
-        "p4-cyber-hardware",
+    # Page 4: CSE & Technology Lead + Sub-stories + Photos + Tech Snapshot
+    p4_slots = [
+        ("p4-agentic-quantum", "p4_cse_ai"),
+        ("p4-bd-cse-career", "p4_cse_bd"),
+        ("p4-cyber-hardware", None),
     ]
-    for key, item in zip(p4_keys, cse_items):
+    for (key, photo_slot), item in zip(p4_slots, cse_items):
         if key in latest["articles"]:
-            apply_item(latest["articles"][key], item, date_label)
+            apply_item(latest["articles"][key], item, date_label, photo_slot=photo_slot)
     if cse_items:
         latest["p4TechSnapshot"] = [
             {"label": item["sourceName"], "text": item["title"]}
             for item in cse_items[:3]
         ]
 
-    # Sync Page 1 Top Highlights (Skybox 4 cards) to latest stories across all 4 pages!
-    cards = latest.get("skybox", {}).get("cards") or []
+    # Sync Page 1 Skybox 4 Cards + Left/Right Promo Photos (preferring named-person portrait on Left!)
+    sky = latest.get("skybox") or {}
+    cards = sky.get("cards") or []
     if len(cards) >= 4:
         if nat_items:
             cards[0]["title"] = short_card_title(nat_items[0]["title"])
@@ -426,6 +599,29 @@ def main():
             cards[3]["section"] = "Front Page"
             cards[3]["pageRef"] = "১"
             cards[3]["openArticle"] = "p1-border-diplomacy"
+
+    # Update Left Skybox Promo Photo: pick first story mentioning a named person (or Front #2)
+    all_fresh = front_items + intl_items + nat_items + cse_items
+    person_item = next((x for x in all_fresh if detect_person_wiki_title(f"{x['title']} {x['desc']}")), None)
+    left_candidate = person_item or (front_items[1] if len(front_items) >= 2 else (front_items[0] if front_items else None))
+    if left_candidate and sky.get("leftPhoto"):
+        ok_l, cred_l = download_and_save_slot_photo("p1_promo_left", left_candidate, prefer_person=bool(person_item))
+        if ok_l:
+            sky["leftPhoto"]["alt"] = left_candidate["title"][:90]
+            sky["leftPhoto"]["title"] = f"{left_candidate['title'][:90]} ({cred_l})"
+
+    # Update Right Skybox Promo Photo from a distinct CSE/Tech or World story (never duplicate same person!)
+    left_person = detect_person_wiki_title(f"{left_candidate['title']} {left_candidate['desc']}") if left_candidate else None
+    right_pool = [
+        x for x in (cse_items + intl_items)
+        if x is not left_candidate and (not left_person or detect_person_wiki_title(f"{x['title']} {x['desc']}") != left_person)
+    ]
+    right_candidate = right_pool[0] if right_pool else (cse_items[0] if cse_items else None)
+    if right_candidate and sky.get("rightPhoto"):
+        ok_r, cred_r = download_and_save_slot_photo("p1_promo_right", right_candidate, prefer_person=False)
+        if ok_r:
+            sky["rightPhoto"]["alt"] = right_candidate["title"][:90]
+            sky["rightPhoto"]["title"] = f"{right_candidate['title'][:90]} ({cred_r})"
 
     # Refresh live 8-hour Dhaka Weather synced to active Morning/Afternoon/Night BST slot
     weather_8h = fetch_dhaka_weather_8h()
