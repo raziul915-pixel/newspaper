@@ -466,19 +466,24 @@ def split_paragraphs(desc: str, title: str, source_name: str, date_label: str):
 
 def apply_item(article: dict, item: dict, date_label: str, photo_slot: str = None, prefer_person: bool = False):
     prev_source_url = article.get("sourceUrl", "")
-    unchanged = bool(prev_source_url and prev_source_url == item.get("link"))
+    prev_hl = article.get("headline", "")
+    unchanged = bool(
+        prev_source_url
+        and prev_source_url == item.get("link")
+        and genz_summarizer.is_mostly_bengali(prev_hl)
+        and re.search(r"[A-Za-z]{2,}", prev_hl)
+    )
 
-    # Tier 2: Optional Gen-Z Bangla-English Gemini summarizer (skipped if unchanged or GEMINI_API_KEY unset)
-    ai_copy = None
-    if not unchanged and genz_summarizer.is_enabled():
-        ai_copy = genz_summarizer.summarize_verified_item(item, article.get("section", "News"), date_label)
+    # Always adapt every verified story into Robirekha's signature Gen-Z Bangla-English mix!
+    # (Uses Gemini 2.5 Flash if GEMINI_API_KEY is set, otherwise keyless Translate + Gen-Z Blend)
+    ai_copy = genz_summarizer.summarize_verified_item(item, article.get("section", "News"), date_label) if not unchanged else None
 
     if ai_copy:
         article["headline"] = ai_copy["headline"]
         article["deck"] = ai_copy["deck"]
         article["paragraphs"] = ai_copy["paragraphs"]
         article["highlights"] = ai_copy["highlights"]
-    else:
+    elif not unchanged:
         article["headline"] = item["title"]
         body = item["desc"] if item["desc"] else item["title"]
         article["deck"] = body[:220] + ("…" if len(body) > 220 else "")
@@ -732,7 +737,7 @@ def main():
             apply_item(latest["articles"][key], item, date_label, photo_slot=photo_slot)
     if intl_items:
         latest["p3WorldSnapshot"] = [
-            {"label": item["sourceName"], "text": item["title"]}
+            {"label": item["sourceName"], "text": genz_summarizer.adapt_headline_to_genz(item["title"])}
             for item in intl_items[:3]
         ]
 
@@ -746,7 +751,7 @@ def main():
             apply_item(latest["articles"][key], item, date_label, photo_slot=photo_slot)
     if cse_items:
         latest["p4TechSnapshot"] = [
-            {"label": item["sourceName"], "text": item["title"]}
+            {"label": item["sourceName"], "text": genz_summarizer.adapt_headline_to_genz(item["title"])}
             for item in cse_items[:3]
         ]
 

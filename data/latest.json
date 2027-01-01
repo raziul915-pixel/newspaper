@@ -6,9 +6,9 @@
     "date": "2027-01-01",
     "issueNumber": 1,
     "issueLabel": "Vol. 27, Issue 01",
-    "updatedAt": "2027-01-01T13:36:28+06:00",
-    "lastUpdatedLabel": "Morning Update • 1:36 PM BST",
-    "imgVersion": "202701011336-72ef03"
+    "updatedAt": "2027-01-01T13:44:21+06:00",
+    "lastUpdatedLabel": "Morning Update • 1:44 PM BST",
+    "imgVersion": "202701011344-c6fdcb"
   },
   "skybox": {
     "leftPhoto": {
@@ -27,25 +27,25 @@
     },
     "cards": [
       {
-        "title": "৪০ কোটি টাকা মূল্যের ১৫ লাখ করোনার টিকা নষ্ট হলো",
+        "title": "৪০ Crore Taka মূল্যের ১৫ লাখ Corona Vaccine নষ্ট হলো",
         "section": "National",
         "pageRef": "২",
         "goPage": 2
       },
       {
-        "title": "Trump raises US auto tariffs on Canada in trade war escalation",
+        "title": "Trump বলেছেন যে US Cuba থেকে আটকে পড়া আমেরিকানদের বের করার জন্য কাজ কর…",
         "section": "World",
         "pageRef": "৩",
         "goPage": 3
       },
       {
-        "title": "Trump signs legislation to ban Chinese cars from US market",
+        "title": "US Market থেকে Chinese Cars Ban করার Law-তে স্বাক্ষর করেছেন Trump",
         "section": "CSE & Tech",
         "pageRef": "৪",
         "goPage": 4
       },
       {
-        "title": "ভারত-শাসিত কাশ্মীরে তুষারধসে ৬৫ জনের মৃত্যু, বিপর্যয়ের খবর পেতে কেন এত…",
+        "title": "ভারত-শাসিত কাশ্মীরে তুষারধসে ৬৫ জনের মৃত্যু, Disaster-এর খবর পেতে কেন এ…",
         "section": "Front Page",
         "pageRef": "১",
         "openArticle": "p1-border-diplomacy"
@@ -81,29 +81,29 @@
   "p3WorldSnapshot": [
     {
       "label": "BBC World News",
-      "text": "Trump raises US auto tariffs on Canada in trade war escalation"
+      "text": "Trump বলেছেন যে US Cuba থেকে আটকে পড়া আমেরিকানদের বের করার জন্য কাজ করছে"
     },
     {
       "label": "Al Jazeera",
-      "text": "Wembanyama makes San Antonio Spurs history in win over Charlotte Hornets"
+      "text": "শার্লট হর্নেটের বিপক্ষে জয়ে সান আন্তোনিও স্পার্সের ইতিহাস গড়েছেন ওয়েম্বানিয়ামা"
     },
     {
       "label": "The Guardian",
-      "text": "Record numbers sought help with energy debt in 2026, says Citizens Advice"
+      "text": "2026 সালে Record Number Energy Debt-এর জন্য সাহায্য চেয়েছিল, Citizens Advice বলে"
     }
   ],
   "p4TechSnapshot": [
     {
       "label": "BBC Technology",
-      "text": "Trump signs legislation to ban Chinese cars from US market"
+      "text": "US Market থেকে Chinese Cars Ban করার Law-তে স্বাক্ষর করেছেন Trump"
     },
     {
       "label": "MIT Technology Review",
-      "text": "How Copenhagen charts a path forward for clean shipping"
+      "text": "Copenhagen কীভাবে Clean Shipping-এর জন্য এগিয়ে যাওয়ার পথ তৈরি করে"
     },
     {
       "label": "IEEE Spectrum",
-      "text": "Engineer Turns Basic Computer Science Into a Family Board Game"
+      "text": "Engineer বেসিক Computer Science-কে Family Board Game-এ পরিণত করে"
     }
   ],
   "p4CseSkills": [
@@ -140,24 +140,25 @@
       "readTime": "৩ min read",
       "sourceName": "প্রথম আলো",
       "sourceUrl": "https://www.prothomalo.com/bangladesh/district/jxcqua0s8t",
-      "headline": "গোপালগঞ্জে খুলছে দোকানপাট, সড়কে ফিরেছে যানবাহন, জনজীবনে স্বস্তি",
-      "deck": "কার্যক্রম নিষিদ্ধ আওয়ামী লীগের ডাকা টানা লকডাউন ও অবরোধ কর্মসূচির পর ধীরে ধীরে স্বাভাবিক হচ্ছে গোপালগঞ্জের জনজীবন। শহরের সড়কে বেড়েছে যানবাহন ও মানুষের চলাচল। খুলতে শুরু করেছে দোকানপাট ও বিপণিবিতান। কর্মচাঞ্চল্য ফিরছে বিভ…",
+      "headline": "গোপালগঞ্জে খুলছে Shop-Market, সড়কে ফিরেছে Transport, জনজীবনে স্বস্তি",
+      "deck": "কার্যক্রম Ban আওয়ামী লীগের ডাকা টানা লকডাউন ও অবরোধ কর্মসূচির পর ধীরে ধীরে স্বাভাবিক হচ্ছে গোপালগঞ্জের জনজীবন। শহরের সড়কে বেড়েছে Transport ও মানুষের চলাচল। খুলতে শুরু করেছে Shop-Market ও বিপণিবিতান। কর্মচাঞ্চল্…",
       "byline": "Source: প্রথম আলো",
       "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
       "image": "images/p1_hero.jpg",
       "imageBase": "images/p1_hero",
       "imageWidth": 1100,
       "imageHeight": 681,
-      "imageAlt": "গোপালগঞ্জে খুলছে দোকানপাট, সড়কে ফিরেছে যানবাহন, জনজীবনে স্বস্তি",
-      "caption": "গোপালগঞ্জে খুলছে দোকানপাট, সড়কে ফিরেছে যানবাহন, জনজীবনে স্বস্তি • ছবি: প্রথম আলো",
+      "imageAlt": "গোপালগঞ্জে খুলছে Shop-Market, সড়কে ফিরেছে Transport, জনজীবনে স্বস্তি",
+      "caption": "গোপালগঞ্জে খুলছে Shop-Market, সড়কে ফিরেছে Transport, জনজীবনে স্বস্তি • ছবি: প্রথম আলো",
       "highlights": [
-        "Verified Source: প্রথম আলো (শুক্রবার, ১ জানুয়ারি ২০২৭)",
-        "কার্যক্রম নিষিদ্ধ আওয়ামী লীগের ডাকা টানা লকডাউন ও অবরোধ কর্মসূচির পর ধীরে ধীরে স্বাভাবিক হচ্ছে গোপালগঞ্জের জনজীবন। শহরের সড়কে বেড়েছে যানবাহন ও মানুষের চলাচল। খু…"
+        "🔥 Headline Takeaway: গোপালগঞ্জে খুলছে Shop-Market, সড়কে ফিরেছে Transport, জনজীবনে স্বস্তি",
+        "📌 Key Detail: কার্যক্রম Ban আওয়ামী লীগের ডাকা টানা লকডাউন ও অবরোধ কর্মসূচির পর ধীরে ধীরে স্বাভাবিক হচ্ছে গোপালগঞ্জের জনজীবন। শহরের সড়কে বেড়েছে Transport ও মানু…",
+        "✓ Official Source: প্রথম আলো (শুক্রবার, ১ জানুয়ারি ২০২৭)"
       ],
       "paragraphs": [
-        "কার্যক্রম নিষিদ্ধ আওয়ামী লীগের ডাকা টানা লকডাউন ও অবরোধ কর্মসূচির পর ধীরে ধীরে স্বাভাবিক হচ্ছে গোপালগঞ্জের জনজীবন। শহরের সড়কে বেড়েছে যানবাহন ও মানুষের চলাচল।",
-        "খুলতে শুরু করেছে দোকানপাট ও বিপণিবিতান। কর্মচাঞ্চল্য ফিরছে বিভিন্ন পেশার মানুষের মধ্যে।",
-        "বিস্তারিত পূর্ণাঙ্গ প্রতিবেদনটি সরাসরি যাচাইকৃত মূল সূত্র প্রথম আলো-এ (শুক্রবার, ১ জানুয়ারি ২০২৭) প্রকাশিত হয়েছে। উপরের '✓ Source ↗' লিঙ্কে ক্লিক করে মূল প্রতিবেদন পড়ুন।"
+        "কার্যক্রম Ban আওয়ামী লীগের ডাকা টানা লকডাউন ও অবরোধ কর্মসূচির পর ধীরে ধীরে স্বাভাবিক হচ্ছে গোপালগঞ্জের জনজীবন। শহরের সড়কে বেড়েছে Transport ও মানুষের চলাচল।",
+        "খুলতে শুরু করেছে Shop-Market ও বিপণিবিতান। কর্মচাঞ্চল্য ফিরছে বিভিন্ন পেশার মানুষের মধ্যে।",
+        "📌 Full Verified Report: এই update-টি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে প্রথম আলো-এ published হয়েছে। Original report পড়তে উপরের '✓ Source ↗' button-এ tap করুন।"
       ]
     },
     "p1-border-diplomacy": {
@@ -166,20 +167,21 @@
       "readTime": "২ min read",
       "sourceName": "বিবিসি নিউজ বাংলা",
       "sourceUrl": "https://www.bbc.com/bengali/articles/cqn00w05yg52o?at_medium=RSS&at_campaign=rss",
-      "headline": "ভারত-শাসিত কাশ্মীরে তুষারধসে ৬৫ জনের মৃত্যু, বিপর্যয়ের খবর পেতে কেন এত দেরি?",
-      "deck": "২৬ ও ২৭শে ডিসেম্বরের মধ্যবর্তী রাতে এই দুর্ঘটনা ঘটেছিল। কিন্তু যোগাযোগ ব্যবস্থা বিচ্ছিন্ন হয়ে যাওয়ায় বৃহস্পতিবার এই বিপর্যয়ের খবর সামনে আসে।",
+      "headline": "ভারত-শাসিত কাশ্মীরে তুষারধসে ৬৫ জনের মৃত্যু, Disaster-এর খবর পেতে কেন এত দেরি?",
+      "deck": "২৬ ও ২৭শে ডিসেম্বরের মধ্যবর্তী রাতে এই দুর্ঘটনা ঘটেছিল। কিন্তু যোগাযোগ ব্যবস্থা বিচ্ছিন্ন হয়ে যাওয়ায় বৃহস্পতিবার এই Disaster-এর খবর সামনে আসে।",
       "byline": "Source: বিবিসি নিউজ বাংলা",
       "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
       "image": "",
       "caption": "",
       "highlights": [
-        "Verified Source: বিবিসি নিউজ বাংলা (শুক্রবার, ১ জানুয়ারি ২০২৭)",
-        "২৬ ও ২৭শে ডিসেম্বরের মধ্যবর্তী রাতে এই দুর্ঘটনা ঘটেছিল। কিন্তু যোগাযোগ ব্যবস্থা বিচ্ছিন্ন হয়ে যাওয়ায় বৃহস্পতিবার এই বিপর্যয়ের খবর সামনে আসে।"
+        "🔥 Headline Takeaway: ভারত-শাসিত কাশ্মীরে তুষারধসে ৬৫ জনের মৃত্যু, Disaster-এর খবর পেতে কেন এত দেরি?",
+        "📌 Key Detail: ২৬ ও ২৭শে ডিসেম্বরের মধ্যবর্তী রাতে এই দুর্ঘটনা ঘটেছিল। কিন্তু যোগাযোগ ব্যবস্থা বিচ্ছিন্ন হয়ে যাওয়ায় বৃহস্পতিবার এই Disaster-এর খবর সামনে আসে।",
+        "✓ Official Source: বিবিসি নিউজ বাংলা (শুক্রবার, ১ জানুয়ারি ২০২৭)"
       ],
       "paragraphs": [
         "২৬ ও ২৭শে ডিসেম্বরের মধ্যবর্তী রাতে এই দুর্ঘটনা ঘটেছিল।",
-        "কিন্তু যোগাযোগ ব্যবস্থা বিচ্ছিন্ন হয়ে যাওয়ায় বৃহস্পতিবার এই বিপর্যয়ের খবর সামনে আসে।",
-        "বিস্তারিত পূর্ণাঙ্গ প্রতিবেদনটি সরাসরি যাচাইকৃত মূল সূত্র বিবিসি নিউজ বাংলা-এ (শুক্রবার, ১ জানুয়ারি ২০২৭) প্রকাশিত হয়েছে। উপরের '✓ Source ↗' লিঙ্কে ক্লিক করে মূল প্রতিবেদন পড়ুন।"
+        "কিন্তু যোগাযোগ ব্যবস্থা বিচ্ছিন্ন হয়ে যাওয়ায় বৃহস্পতিবার এই Disaster-এর খবর সামনে আসে।",
+        "📌 Full Verified Report: এই update-টি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে বিবিসি নিউজ বাংলা-এ published হয়েছে। Original report পড়তে উপরের '✓ Source ↗' button-এ tap করুন।"
       ]
     },
     "p1-parliament-bill": {
@@ -188,20 +190,21 @@
       "readTime": "২ min read",
       "sourceName": "প্রথম আলো",
       "sourceUrl": "https://www.prothomalo.com/bangladesh/district/loosfd3hty",
-      "headline": "হবিগঞ্জে মাইকে ঘোষণা দিয়ে দুই এলাকাবাসীর সংঘর্ষ, আহত অন্তত ৫০",
-      "deck": "রাত ১১টার দিকে মসজিদের মাইকে ঘোষণা দেওয়া হয়। এরপর উভয় পক্ষের লোকজন দেশীয় অস্ত্র ও টর্চলাইট জ্বালিয়ে সংঘর্ষে জড়িয়ে পড়েন।",
+      "headline": "হবিগঞ্জে মাইকে ঘোষণা দিয়ে দুই এলাকাবাসীর Clash, আহত অন্তত ৫০",
+      "deck": "রাত ১১টার দিকে মসজিদের মাইকে ঘোষণা দেওয়া হয়। এরপর উভয় পক্ষের লোকজন দেশীয় অস্ত্র ও টর্চলাইট জ্বালিয়ে Clash-এ জড়িয়ে পড়েন।",
       "byline": "Source: প্রথম আলো",
       "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
       "image": "",
       "caption": "",
       "paragraphs": [
         "রাত ১১টার দিকে মসজিদের মাইকে ঘোষণা দেওয়া হয়।",
-        "এরপর উভয় পক্ষের লোকজন দেশীয় অস্ত্র ও টর্চলাইট জ্বালিয়ে সংঘর্ষে জড়িয়ে পড়েন।",
-        "বিস্তারিত পূর্ণাঙ্গ প্রতিবেদনটি সরাসরি যাচাইকৃত মূল সূত্র প্রথম আলো-এ (শুক্রবার, ১ জানুয়ারি ২০২৭) প্রকাশিত হয়েছে। উপরের '✓ Source ↗' লিঙ্কে ক্লিক করে মূল প্রতিবেদন পড়ুন।"
+        "এরপর উভয় পক্ষের লোকজন দেশীয় অস্ত্র ও টর্চলাইট জ্বালিয়ে Clash-এ জড়িয়ে পড়েন।",
+        "📌 Full Verified Report: এই update-টি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে প্রথম আলো-এ published হয়েছে। Original report পড়তে উপরের '✓ Source ↗' button-এ tap করুন।"
       ],
       "highlights": [
-        "Verified Source: প্রথম আলো (শুক্রবার, ১ জানুয়ারি ২০২৭)",
-        "রাত ১১টার দিকে মসজিদের মাইকে ঘোষণা দেওয়া হয়। এরপর উভয় পক্ষের লোকজন দেশীয় অস্ত্র ও টর্চলাইট জ্বালিয়ে সংঘর্ষে জড়িয়ে পড়েন।"
+        "🔥 Headline Takeaway: হবিগঞ্জে মাইকে ঘোষণা দিয়ে দুই এলাকাবাসীর Clash, আহত অন্তত ৫০",
+        "📌 Key Detail: রাত ১১টার দিকে মসজিদের মাইকে ঘোষণা দেওয়া হয়। এরপর উভয় পক্ষের লোকজন দেশীয় অস্ত্র ও টর্চলাইট জ্বালিয়ে Clash-এ জড়িয়ে পড়েন।",
+        "✓ Official Source: প্রথম আলো (শুক্রবার, ১ জানুয়ারি ২০২৭)"
       ]
     },
     "p1-parliament-watch": {
@@ -210,20 +213,21 @@
       "readTime": "২ min read",
       "sourceName": "বিবিসি নিউজ বাংলা",
       "sourceUrl": "https://www.bbc.com/bengali/articles/c64gg9nl25g7o?at_medium=RSS&at_campaign=rss",
-      "headline": "কানাডার গাড়ির ওপর কেন শুল্ক বাড়ালেন ট্রাম্প?",
-      "deck": "কানাডায় তৈরি যানবাহনের ওপর যুক্তরাষ্ট্রের নতুন করে ১০ শতাংশ শুল্ক বৃদ্ধির পর প্রতিবেশী দুই দেশের মধ্যে বাণিজ্যযুদ্ধ আরও তীব্র হওয়ার ইঙ্গিত মিলেছে। এই সিদ্ধান্ত কার্যকর হলে, সমগ্র উত্তর আমেরিকার অটোমোবাইল শিল্পের ব্যাপক ক…",
+      "headline": "Canada-র গাড়ির ওপর কেন Tariff বাড়ালেন Trump?",
+      "deck": "কানাডায় তৈরি Transport-এর ওপর US-এর নতুন করে ১০ শতাংশ Tariff বৃদ্ধির পর প্রতিবেশী দুই দেশের মধ্যে বাণিজ্যযুদ্ধ আরও তীব্র হওয়ার ইঙ্গিত মিলেছে। এই সিদ্ধান্ত কার্যকর হলে, সমগ্র উত্তর আমেরিকার অটোমোবাইল শিল্পের ব্য…",
       "byline": "Source: বিবিসি নিউজ বাংলা",
       "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
       "image": "",
       "caption": "",
       "paragraphs": [
-        "কানাডায় তৈরি যানবাহনের ওপর যুক্তরাষ্ট্রের নতুন করে ১০ শতাংশ শুল্ক বৃদ্ধির পর প্রতিবেশী দুই দেশের মধ্যে বাণিজ্যযুদ্ধ আরও তীব্র হওয়ার ইঙ্গিত মিলেছে।",
+        "কানাডায় তৈরি Transport-এর ওপর US-এর নতুন করে ১০ শতাংশ Tariff বৃদ্ধির পর প্রতিবেশী দুই দেশের মধ্যে বাণিজ্যযুদ্ধ আরও তীব্র হওয়ার ইঙ্গিত মিলেছে।",
         "এই সিদ্ধান্ত কার্যকর হলে, সমগ্র উত্তর আমেরিকার অটোমোবাইল শিল্পের ব্যাপক ক্ষতি হবে বলেও মনে করা হচ্ছে।",
-        "বিস্তারিত পূর্ণাঙ্গ প্রতিবেদনটি সরাসরি যাচাইকৃত মূল সূত্র বিবিসি নিউজ বাংলা-এ (শুক্রবার, ১ জানুয়ারি ২০২৭) প্রকাশিত হয়েছে। উপরের '✓ Source ↗' লিঙ্কে ক্লিক করে মূল প্রতিবেদন পড়ুন।"
+        "📌 Full Verified Report: এই update-টি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে বিবিসি নিউজ বাংলা-এ published হয়েছে। Original report পড়তে উপরের '✓ Source ↗' button-এ tap করুন।"
       ],
       "highlights": [
-        "Verified Source: বিবিসি নিউজ বাংলা (শুক্রবার, ১ জানুয়ারি ২০২৭)",
-        "কানাডায় তৈরি যানবাহনের ওপর যুক্তরাষ্ট্রের নতুন করে ১০ শতাংশ শুল্ক বৃদ্ধির পর প্রতিবেশী দুই দেশের মধ্যে বাণিজ্যযুদ্ধ আরও তীব্র হওয়ার ইঙ্গিত মিলেছে। এই সিদ্ধান্ত …"
+        "🔥 Headline Takeaway: Canada-র গাড়ির ওপর কেন Tariff বাড়ালেন Trump?",
+        "📌 Key Detail: কানাডায় তৈরি Transport-এর ওপর US-এর নতুন করে ১০ শতাংশ Tariff বৃদ্ধির পর প্রতিবেশী দুই দেশের মধ্যে বাণিজ্যযুদ্ধ আরও তীব্র হওয়ার ইঙ্গিত মিলেছে। এই …",
+        "✓ Official Source: বিবিসি নিউজ বাংলা (শুক্রবার, ১ জানুয়ারি ২০২৭)"
       ]
     },
     "p1-election-mandate": {
@@ -232,19 +236,20 @@
       "readTime": "২ min read",
       "sourceName": "প্রথম আলো",
       "sourceUrl": "https://www.prothomalo.com/bangladesh/district/84dlxw07vm",
-      "headline": "ধর্মমন্ত্রীর উপস্থিতিতে হেফাজত আমিরের কাছে ক্ষমা চাইলেন সংসদ সদস্য সরোয়ার আলমগীর",
-      "deck": "সংসদ সদস্য সরোয়ার আলমগীর যখন বাবুনগর মাদ্রাসায় বৈঠকে বসার জন্য আসছিলেন, তখন হেফাজতে ইসলাম বাংলাদেশের কিছু কর্মী ‘ভুয়া’ ‘ভুয়া’ স্লোগান দিতে থাকেন।",
+      "headline": "ধর্মমন্ত্রীর উপস্থিতিতে হেফাজত আমিরের কাছে ক্ষমা চাইলেন MP সরোয়ার আলমগীর",
+      "deck": "MP সরোয়ার আলমগীর যখন বাবুনগর মাদ্রাসায় বৈঠকে বসার জন্য আসছিলেন, তখন হেফাজতে ইসলাম বাংলাদেশের কিছু কর্মী ‘ভুয়া’ ‘ভুয়া’ স্লোগান দিতে থাকেন।",
       "byline": "Source: প্রথম আলো",
       "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
       "image": "",
       "caption": "",
       "paragraphs": [
-        "সংসদ সদস্য সরোয়ার আলমগীর যখন বাবুনগর মাদ্রাসায় বৈঠকে বসার জন্য আসছিলেন, তখন হেফাজতে ইসলাম বাংলাদেশের কিছু কর্মী ‘ভুয়া’ ‘ভুয়া’ স্লোগান দিতে থাকেন।",
-        "এই সংবাদটি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে যাচাইকৃত সংবাদমাধ্যম প্রথম আলো-এর সর্বশেষ ফিড থেকে সংগৃহীত। বিস্তারিত জানতে উপরের '✓ Source ↗' লিঙ্কে ক্লিক করুন।"
+        "MP সরোয়ার আলমগীর যখন বাবুনগর মাদ্রাসায় বৈঠকে বসার জন্য আসছিলেন, তখন হেফাজতে ইসলাম বাংলাদেশের কিছু কর্মী ‘ভুয়া’ ‘ভুয়া’ স্লোগান দিতে থাকেন।",
+        "📌 Quick Context (Front Page • Parliament Map): প্রথম আলো-এর সর্বশেষ verified feed থেকে এই update-টি নেওয়া হয়েছে (শুক্রবার, ১ জানুয়ারি ২০২৭)। Full details দেখতে উপরের '✓ Source ↗' link-এ tap করুন।"
       ],
       "highlights": [
-        "Verified Source: প্রথম আলো (শুক্রবার, ১ জানুয়ারি ২০২৭)",
-        "সংসদ সদস্য সরোয়ার আলমগীর যখন বাবুনগর মাদ্রাসায় বৈঠকে বসার জন্য আসছিলেন, তখন হেফাজতে ইসলাম বাংলাদেশের কিছু কর্মী ‘ভুয়া’ ‘ভুয়া’ স্লোগান দিতে থাকেন।"
+        "🔥 Headline Takeaway: ধর্মমন্ত্রীর উপস্থিতিতে হেফাজত আমিরের কাছে ক্ষমা চাইলেন MP সরোয়ার আলমগীর",
+        "📌 Key Detail: MP সরোয়ার আলমগীর যখন বাবুনগর মাদ্রাসায় বৈঠকে বসার জন্য আসছিলেন, তখন হেফাজতে ইসলাম বাংলাদেশের কিছু কর্মী ‘ভুয়া’ ‘ভুয়া’ স্লোগান দিতে থাকেন।",
+        "✓ Official Source: প্রথম আলো (শুক্রবার, ১ জানুয়ারি ২০২৭)"
       ]
     },
     "p1-special-cse": {
@@ -255,24 +260,25 @@
       "sourceUrl": "https://www.technologyreview.com/2026/12/30/1153957/climate-good-news-bad-news-2026/",
       "person": "Tech Deep Dive",
       "personFull": "BD CSE & Semiconductor Shift",
-      "headline": "Here are the climate highs and lows of 2026",
-      "deck": "Covering climate change in any given year requires making sense of a mishmash of advances and setbacks. We’re constantly bombarded with news of technological breakthroughs, market stumbles, policy progress, and worsening…",
+      "headline": "এখানে 2026 সালের Climate উচ্চ এবং নিম্ন",
+      "deck": "যে কোনো বছরে Climate Change কভার করার জন্য অগ্রগতি এবং Disaster-এর একটি মিশম্যাশ বোঝা প্রয়োজন। আমরা প্রতিনিয়ত প্রযুক্তিগত অগ্রগতি, Market-এর হোঁচট, নীতির অগ্রগতি এবং Climate প্রভাবের ক্রমবর্ধমান সংবাদে বোমাবর…",
       "byline": "Source: MIT Technology Review",
       "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
       "image": "images/p1_interview.jpg",
       "imageBase": "images/p1_interview",
       "imageWidth": 760,
       "imageHeight": 1014,
-      "imageAlt": "Here are the climate highs and lows of 2026",
-      "caption": "Here are the climate highs and lows of 2026 • ছবি: MIT Technology Review",
+      "imageAlt": "এখানে 2026 সালের Climate উচ্চ এবং নিম্ন",
+      "caption": "এখানে 2026 সালের Climate উচ্চ এবং নিম্ন • ছবি: MIT Technology Review",
       "highlights": [
-        "Verified Source: MIT Technology Review (শুক্রবার, ১ জানুয়ারি ২০২৭)",
-        "Covering climate change in any given year requires making sense of a mishmash of advances and setbacks. We’re constantly bombarded with news of technological br…"
+        "🔥 Headline Takeaway: এখানে 2026 সালের Climate উচ্চ এবং নিম্ন",
+        "📌 Key Detail: যে কোনো বছরে Climate Change কভার করার জন্য অগ্রগতি এবং Disaster-এর একটি মিশম্যাশ বোঝা প্রয়োজন। আমরা প্রতিনিয়ত প্রযুক্তিগত অগ্রগতি, Market-এর হো…",
+        "✓ Official Source: MIT Technology Review (শুক্রবার, ১ জানুয়ারি ২০২৭)"
       ],
       "paragraphs": [
-        "Covering climate change in any given year requires making sense of a mishmash of advances and setbacks. We’re constantly bombarded with news of technological breakthroughs, market stumbles, policy progress, and worsening climate impacts.",
-        "But 2026 was a particularly whiplash-inducing year. Renewable power smashed records around the world, and support for climate action is growing in…",
-        "বিস্তারিত পূর্ণাঙ্গ প্রতিবেদনটি সরাসরি যাচাইকৃত মূল সূত্র MIT Technology Review-এ (শুক্রবার, ১ জানুয়ারি ২০২৭) প্রকাশিত হয়েছে। উপরের '✓ Source ↗' লিঙ্কে ক্লিক করে মূল প্রতিবেদন পড়ুন।"
+        "যে কোনো বছরে Climate Change কভার করার জন্য অগ্রগতি এবং Disaster-এর একটি মিশম্যাশ বোঝা প্রয়োজন। আমরা প্রতিনিয়ত প্রযুক্তিগত অগ্রগতি, Market-এর হোঁচট, নীতির অগ্রগতি এবং Climate প্রভাবের ক্রমবর্ধমান সংবাদে বোমাবর্ষণ করছি।",
+        "কিন্তু 2026 একটি বিশেষভাবে হুইপ্ল্যাশ-প্ররোচিত বছর ছিল। নবায়নযোগ্য শক্তি বিশ্বজুড়ে রেকর্ড ভেঙে দিয়েছে, এবং Climate কর্মের জন্য সমর্থন বাড়ছে…",
+        "📌 Full Verified Report: এই update-টি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে MIT Technology Review-এ published হয়েছে। Original report পড়তে উপরের '✓ Source ↗' button-এ tap করুন।"
       ]
     },
     "p2-trillion-roadmap": {
@@ -282,24 +288,25 @@
       "readTime": "৩ min read",
       "sourceName": "প্রথম আলো",
       "sourceUrl": "https://www.prothomalo.com/bangladesh/wgcrhnw1s7",
-      "headline": "৪০ কোটি টাকা মূল্যের ১৫ লাখ করোনার টিকা নষ্ট হলো",
-      "deck": "দুই বছরে দেশে ৩২ জনের শরীরে করোনা শনাক্ত হয়েছে। এ পরিস্থিতিতে পরিকল্পনা ছাড়া টিকা আনার বিষয়ে প্রশ্ন উঠেছে।",
+      "headline": "৪০ Crore Taka মূল্যের ১৫ লাখ Corona Vaccine নষ্ট হলো",
+      "deck": "দুই বছরে দেশে ৩২ জনের শরীরে Corona শনাক্ত হয়েছে। এ পরিস্থিতিতে পরিকল্পনা ছাড়া Vaccine আনার বিষয়ে প্রশ্ন উঠেছে।",
       "byline": "Source: প্রথম আলো",
       "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
       "image": "images/p2_national_lead.jpg",
       "imageBase": "images/p2_national_lead",
       "imageWidth": 1100,
       "imageHeight": 619,
-      "imageAlt": "৪০ কোটি টাকা মূল্যের ১৫ লাখ করোনার টিকা নষ্ট হলো",
-      "caption": "৪০ কোটি টাকা মূল্যের ১৫ লাখ করোনার টিকা নষ্ট হলো • ছবি: প্রথম আলো",
+      "imageAlt": "৪০ Crore Taka মূল্যের ১৫ লাখ Corona Vaccine নষ্ট হলো",
+      "caption": "৪০ Crore Taka মূল্যের ১৫ লাখ Corona Vaccine নষ্ট হলো • ছবি: প্রথম আলো",
       "highlights": [
-        "Verified Source: প্রথম আলো (শুক্রবার, ১ জানুয়ারি ২০২৭)",
-        "দুই বছরে দেশে ৩২ জনের শরীরে করোনা শনাক্ত হয়েছে। এ পরিস্থিতিতে পরিকল্পনা ছাড়া টিকা আনার বিষয়ে প্রশ্ন উঠেছে।"
+        "🔥 Headline Takeaway: ৪০ Crore Taka মূল্যের ১৫ লাখ Corona Vaccine নষ্ট হলো",
+        "📌 Key Detail: দুই বছরে দেশে ৩২ জনের শরীরে Corona শনাক্ত হয়েছে। এ পরিস্থিতিতে পরিকল্পনা ছাড়া Vaccine আনার বিষয়ে প্রশ্ন উঠেছে।",
+        "✓ Official Source: প্রথম আলো (শুক্রবার, ১ জানুয়ারি ২০২৭)"
       ],
       "paragraphs": [
-        "দুই বছরে দেশে ৩২ জনের শরীরে করোনা শনাক্ত হয়েছে।",
-        "এ পরিস্থিতিতে পরিকল্পনা ছাড়া টিকা আনার বিষয়ে প্রশ্ন উঠেছে।",
-        "বিস্তারিত পূর্ণাঙ্গ প্রতিবেদনটি সরাসরি যাচাইকৃত মূল সূত্র প্রথম আলো-এ (শুক্রবার, ১ জানুয়ারি ২০২৭) প্রকাশিত হয়েছে। উপরের '✓ Source ↗' লিঙ্কে ক্লিক করে মূল প্রতিবেদন পড়ুন।"
+        "দুই বছরে দেশে ৩২ জনের শরীরে Corona শনাক্ত হয়েছে।",
+        "এ পরিস্থিতিতে পরিকল্পনা ছাড়া Vaccine আনার বিষয়ে প্রশ্ন উঠেছে।",
+        "📌 Full Verified Report: এই update-টি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে প্রথম আলো-এ published হয়েছে। Original report পড়তে উপরের '✓ Source ↗' button-এ tap করুন।"
       ]
     },
     "p2-gas-wells": {
@@ -310,7 +317,7 @@
       "sourceName": "বিবিসি নিউজ বাংলা",
       "sourceUrl": "https://www.bbc.com/bengali/articles/cm5yy4nx2lngo?at_medium=RSS&at_campaign=rss",
       "headline": "পত্রিকা: 'দিল্লির সঙ্গে টানাপোড়েনের মাঝে নতুন বন্ধু বাড়াচ্ছে ঢাকা'",
-      "deck": "শুধু একটি দেশের ওপর নির্ভর না করে বিশ্বের অন্যান্য দেশের সঙ্গেও সম্পর্ক বাড়াচ্ছে বাংলাদেশ; গোপালগঞ্জ হয়ে ১১ জেলার যান চলাচল স্বাভাবিক হয়েছে; রাঙ্গামাটিতে অপহরণের প্রায় এক মাস পরও উদ্ধার হয়নি বিজিবি সদস্যসহ অপহৃত তিনজন- ঢ…",
+      "deck": "শুধু একটি দেশের ওপর নির্ভর না করে বিশ্বের অন্যান্য দেশের সঙ্গেও সম্পর্ক বাড়াচ্ছে বাংলাদেশ; গোপালগঞ্জ হয়ে ১১ জেলার যান চলাচল স্বাভাবিক হয়েছে; রাঙ্গামাটিতে অপহরণের প্রায় এক মাস পরও উদ্ধার হয়নি বিজিবি সদস্যসহ অপহৃ…",
       "byline": "Source: বিবিসি নিউজ বাংলা",
       "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
       "image": "images/p2_national_energy.jpg",
@@ -320,12 +327,13 @@
       "imageAlt": "পত্রিকা: 'দিল্লির সঙ্গে টানাপোড়েনের মাঝে নতুন বন্ধু বাড়াচ্ছে ঢাকা'",
       "caption": "পত্রিকা: 'দিল্লির সঙ্গে টানাপোড়েনের মাঝে নতুন বন্ধু বাড়াচ্ছে ঢাকা' • ছবি: বিবিসি নিউজ বাংলা",
       "highlights": [
-        "Verified Source: বিবিসি নিউজ বাংলা (শুক্রবার, ১ জানুয়ারি ২০২৭)",
-        "শুধু একটি দেশের ওপর নির্ভর না করে বিশ্বের অন্যান্য দেশের সঙ্গেও সম্পর্ক বাড়াচ্ছে বাংলাদেশ; গোপালগঞ্জ হয়ে ১১ জেলার যান চলাচল স্বাভাবিক হয়েছে; রাঙ্গামাটিতে অপহরণে…"
+        "🔥 Headline Takeaway: পত্রিকা: 'দিল্লির সঙ্গে টানাপোড়েনের মাঝে নতুন বন্ধু বাড়াচ্ছে ঢাকা'",
+        "📌 Key Detail: শুধু একটি দেশের ওপর নির্ভর না করে বিশ্বের অন্যান্য দেশের সঙ্গেও সম্পর্ক বাড়াচ্ছে বাংলাদেশ; গোপালগঞ্জ হয়ে ১১ জেলার যান চলাচল স্বাভাবিক হয়েছে; রাঙ্…",
+        "✓ Official Source: বিবিসি নিউজ বাংলা (শুক্রবার, ১ জানুয়ারি ২০২৭)"
       ],
       "paragraphs": [
         "শুধু একটি দেশের ওপর নির্ভর না করে বিশ্বের অন্যান্য দেশের সঙ্গেও সম্পর্ক বাড়াচ্ছে বাংলাদেশ; গোপালগঞ্জ হয়ে ১১ জেলার যান চলাচল স্বাভাবিক হয়েছে; রাঙ্গামাটিতে অপহরণের প্রায় এক মাস পরও উদ্ধার হয়নি বিজিবি সদস্যসহ অপহৃত তিনজন- ঢাকা থেকে প্রকাশিত আজকের সংবাদপত্রে এসব খবর গুরুত্ব পেয়েছে।",
-        "এই সংবাদটি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে যাচাইকৃত সংবাদমাধ্যম বিবিসি নিউজ বাংলা-এর সর্বশেষ ফিড থেকে সংগৃহীত। বিস্তারিত জানতে উপরের '✓ Source ↗' লিঙ্কে ক্লিক করুন।"
+        "📌 Quick Context (National • Energy Security): বিবিসি নিউজ বাংলা-এর সর্বশেষ verified feed থেকে এই update-টি নেওয়া হয়েছে (শুক্রবার, ১ জানুয়ারি ২০২৭)। Full details দেখতে উপরের '✓ Source ↗' link-এ tap করুন।"
       ]
     },
     "p2-waste-energy": {
@@ -335,19 +343,20 @@
       "readTime": "২ min read",
       "sourceName": "প্রথম আলো",
       "sourceUrl": "https://www.prothomalo.com/bangladesh/district/yk1af6b00d",
-      "headline": "শরীয়তপুরে দুই এমপি অবরুদ্ধ হওয়ার পর বিএনপির এক নেতাকে সাময়িক বহিষ্কার",
-      "deck": "দলীয় শৃঙ্খলাভঙ্গ, অসাংগঠনিক কার্যক্রম পরিচালনা ও দলীয় ভাবমূর্তি ক্ষুণ্ন করার অভিযোগে শরীয়তপুর সদর উপজেলা বিএনপির সাধারণ সম্পাদক মাহবুব মোর্শেদকে সাময়িক বহিষ্কার করেছে জেলা বিএনপি।",
+      "headline": "শরীয়তপুরে দুই এমপি অবরুদ্ধ হওয়ার পর বিএনপির এক নেতাকে সাময়িক Suspend",
+      "deck": "দলীয় শৃঙ্খলাভঙ্গ, অসাংগঠনিক কার্যক্রম পরিচালনা ও দলীয় ভাবমূর্তি ক্ষুণ্ন করার অভিযোগে শরীয়তপুর সদর উপজেলা বিএনপির সাধারণ সম্পাদক মাহবুব মোর্শেদকে সাময়িক Suspend করেছে জেলা বিএনপি।",
       "byline": "Source: প্রথম আলো",
       "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
       "image": "",
       "caption": "",
       "paragraphs": [
-        "দলীয় শৃঙ্খলাভঙ্গ, অসাংগঠনিক কার্যক্রম পরিচালনা ও দলীয় ভাবমূর্তি ক্ষুণ্ন করার অভিযোগে শরীয়তপুর সদর উপজেলা বিএনপির সাধারণ সম্পাদক মাহবুব মোর্শেদকে সাময়িক বহিষ্কার করেছে জেলা বিএনপি।",
-        "এই সংবাদটি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে যাচাইকৃত সংবাদমাধ্যম প্রথম আলো-এর সর্বশেষ ফিড থেকে সংগৃহীত। বিস্তারিত জানতে উপরের '✓ Source ↗' লিঙ্কে ক্লিক করুন।"
+        "দলীয় শৃঙ্খলাভঙ্গ, অসাংগঠনিক কার্যক্রম পরিচালনা ও দলীয় ভাবমূর্তি ক্ষুণ্ন করার অভিযোগে শরীয়তপুর সদর উপজেলা বিএনপির সাধারণ সম্পাদক মাহবুব মোর্শেদকে সাময়িক Suspend করেছে জেলা বিএনপি।",
+        "📌 Quick Context (National • Power & Green Tech): প্রথম আলো-এর সর্বশেষ verified feed থেকে এই update-টি নেওয়া হয়েছে (শুক্রবার, ১ জানুয়ারি ২০২৭)। Full details দেখতে উপরের '✓ Source ↗' link-এ tap করুন।"
       ],
       "highlights": [
-        "Verified Source: প্রথম আলো (শুক্রবার, ১ জানুয়ারি ২০২৭)",
-        "দলীয় শৃঙ্খলাভঙ্গ, অসাংগঠনিক কার্যক্রম পরিচালনা ও দলীয় ভাবমূর্তি ক্ষুণ্ন করার অভিযোগে শরীয়তপুর সদর উপজেলা বিএনপির সাধারণ সম্পাদক মাহবুব মোর্শেদকে সাময়িক বহিষ্কার…"
+        "🔥 Headline Takeaway: শরীয়তপুরে দুই এমপি অবরুদ্ধ হওয়ার পর বিএনপির এক নেতাকে সাময়িক Suspend",
+        "📌 Key Detail: দলীয় শৃঙ্খলাভঙ্গ, অসাংগঠনিক কার্যক্রম পরিচালনা ও দলীয় ভাবমূর্তি ক্ষুণ্ন করার অভিযোগে শরীয়তপুর সদর উপজেলা বিএনপির সাধারণ সম্পাদক মাহবুব মোর্শেদকে …",
+        "✓ Official Source: প্রথম আলো (শুক্রবার, ১ জানুয়ারি ২০২৭)"
       ]
     },
     "p2-brief-1": {
@@ -365,11 +374,12 @@
       "paragraphs": [
         "পাকিস্তানের করাচির ব্যস্ত ও বিখ্যাত এলাকাগুলোর মধ্যে অন্যতম আরাম বাগ।",
         "স্থানীয় এক বাগান থেকেই এলাকার এই না নামকরণ। তবে একসময় এই এলাকার নাম ছিল রাম বাগ।",
-        "বিস্তারিত পূর্ণাঙ্গ প্রতিবেদনটি সরাসরি যাচাইকৃত মূল সূত্র বিবিসি নিউজ বাংলা-এ (শুক্রবার, ১ জানুয়ারি ২০২৭) প্রকাশিত হয়েছে। উপরের '✓ Source ↗' লিঙ্কে ক্লিক করে মূল প্রতিবেদন পড়ুন।"
+        "📌 Full Verified Report: এই update-টি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে বিবিসি নিউজ বাংলা-এ published হয়েছে। Original report পড়তে উপরের '✓ Source ↗' button-এ tap করুন।"
       ],
       "highlights": [
-        "Verified Source: বিবিসি নিউজ বাংলা (শুক্রবার, ১ জানুয়ারি ২০২৭)",
-        "পাকিস্তানের করাচির ব্যস্ত ও বিখ্যাত এলাকাগুলোর মধ্যে অন্যতম আরাম বাগ। স্থানীয় এক বাগান থেকেই এলাকার এই না নামকরণ। তবে একসময় এই এলাকার নাম ছিল রাম বাগ।"
+        "🔥 Headline Takeaway: করাচির রাম বাগ যেভাবে হয়ে উঠল আরাম বাগ",
+        "📌 Key Detail: পাকিস্তানের করাচির ব্যস্ত ও বিখ্যাত এলাকাগুলোর মধ্যে অন্যতম আরাম বাগ। স্থানীয় এক বাগান থেকেই এলাকার এই না নামকরণ। তবে একসময় এই এলাকার নাম ছিল রাম…",
+        "✓ Official Source: বিবিসি নিউজ বাংলা (শুক্রবার, ১ জানুয়ারি ২০২৭)"
       ]
     },
     "p2-brief-2": {
@@ -387,11 +397,12 @@
       "paragraphs": [
         "মানব উন্নয়নের গতি বাড়িয়ে জনমিতিক সুবিধাকে বুদ্ধিবৃত্তিক ও উদ্ভাবনী শক্তিতে রূপান্তরের অসাধারণ সুযোগ দিয়েছে এআই।",
         "এ প্রতিযোগিতায় পিছিয়ে পড়ার অবকাশ আমাদের নেই।",
-        "বিস্তারিত পূর্ণাঙ্গ প্রতিবেদনটি সরাসরি যাচাইকৃত মূল সূত্র প্রথম আলো-এ (শুক্রবার, ১ জানুয়ারি ২০২৭) প্রকাশিত হয়েছে। উপরের '✓ Source ↗' লিঙ্কে ক্লিক করে মূল প্রতিবেদন পড়ুন।"
+        "📌 Full Verified Report: এই update-টি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে প্রথম আলো-এ published হয়েছে। Original report পড়তে উপরের '✓ Source ↗' button-এ tap করুন।"
       ],
       "highlights": [
-        "Verified Source: প্রথম আলো (শুক্রবার, ১ জানুয়ারি ২০২৭)",
-        "মানব উন্নয়নের গতি বাড়িয়ে জনমিতিক সুবিধাকে বুদ্ধিবৃত্তিক ও উদ্ভাবনী শক্তিতে রূপান্তরের অসাধারণ সুযোগ দিয়েছে এআই। এ প্রতিযোগিতায় পিছিয়ে পড়ার অবকাশ আমাদের নেই।"
+        "🔥 Headline Takeaway: মানুষের সম্ভাবনা নিয়ে নতুন ভাবনা",
+        "📌 Key Detail: মানব উন্নয়নের গতি বাড়িয়ে জনমিতিক সুবিধাকে বুদ্ধিবৃত্তিক ও উদ্ভাবনী শক্তিতে রূপান্তরের অসাধারণ সুযোগ দিয়েছে এআই। এ প্রতিযোগিতায় পিছিয়ে পড়ার অবকাশ …",
+        "✓ Official Source: প্রথম আলো (শুক্রবার, ১ জানুয়ারি ২০২৭)"
       ]
     },
     "p2-brief-3": {
@@ -400,19 +411,20 @@
       "readTime": "২ min read",
       "sourceName": "বিবিসি নিউজ বাংলা",
       "sourceUrl": "https://www.bbc.com/bengali/articles/cqkggxzlnr86o?at_medium=RSS&at_campaign=rss",
-      "headline": "সেনা মোতায়েন, অভিযান: গোপালগঞ্জসহ দক্ষিণাঞ্চলের পরিস্থিতি এখন কেমন?",
-      "deck": "বাংলাদেশের ক্ষমতাচ্যুত সাবেক প্রধানমন্ত্রী শেখ হাসিনার দেশে ফেরার চেষ্টা ঘিরে কয়েক দিনের সংঘাতের পর বাংলাদেশের দক্ষিণ ও দক্ষিণাঞ্চলের জেলাগুলোতে এখন কী অবস্থা, সরকারের ঘোষিত যৌথ অভিযানই বা কতটা বিস্তৃত হয়েছে?",
+      "headline": "সেনা মোতায়েন, Operation: গোপালগঞ্জসহ দক্ষিণাঞ্চলের পরিস্থিতি এখন কেমন?",
+      "deck": "বাংলাদেশের ক্ষমতাচ্যুত সাবেক PM শেখ হাসিনার দেশে ফেরার চেষ্টা ঘিরে কয়েক দিনের সংঘাতের পর বাংলাদেশের দক্ষিণ ও দক্ষিণাঞ্চলের জেলাগুলোতে এখন কী অবস্থা, Government-এর ঘোষিত যৌথ অভিযানই বা কতটা বিস্তৃত হয়েছে?",
       "byline": "Source: বিবিসি নিউজ বাংলা",
       "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
       "image": "",
       "caption": "",
       "paragraphs": [
-        "বাংলাদেশের ক্ষমতাচ্যুত সাবেক প্রধানমন্ত্রী শেখ হাসিনার দেশে ফেরার চেষ্টা ঘিরে কয়েক দিনের সংঘাতের পর বাংলাদেশের দক্ষিণ ও দক্ষিণাঞ্চলের জেলাগুলোতে এখন কী অবস্থা, সরকারের ঘোষিত যৌথ অভিযানই বা কতটা বিস্তৃত হয়েছে?",
-        "এই সংবাদটি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে যাচাইকৃত সংবাদমাধ্যম বিবিসি নিউজ বাংলা-এর সর্বশেষ ফিড থেকে সংগৃহীত। বিস্তারিত জানতে উপরের '✓ Source ↗' লিঙ্কে ক্লিক করুন।"
+        "বাংলাদেশের ক্ষমতাচ্যুত সাবেক PM শেখ হাসিনার দেশে ফেরার চেষ্টা ঘিরে কয়েক দিনের সংঘাতের পর বাংলাদেশের দক্ষিণ ও দক্ষিণাঞ্চলের জেলাগুলোতে এখন কী অবস্থা, Government-এর ঘোষিত যৌথ অভিযানই বা কতটা বিস্তৃত হয়েছে?",
+        "📌 Quick Context (National • Regional Power): বিবিসি নিউজ বাংলা-এর সর্বশেষ verified feed থেকে এই update-টি নেওয়া হয়েছে (শুক্রবার, ১ জানুয়ারি ২০২৭)। Full details দেখতে উপরের '✓ Source ↗' link-এ tap করুন।"
       ],
       "highlights": [
-        "Verified Source: বিবিসি নিউজ বাংলা (শুক্রবার, ১ জানুয়ারি ২০২৭)",
-        "বাংলাদেশের ক্ষমতাচ্যুত সাবেক প্রধানমন্ত্রী শেখ হাসিনার দেশে ফেরার চেষ্টা ঘিরে কয়েক দিনের সংঘাতের পর বাংলাদেশের দক্ষিণ ও দক্ষিণাঞ্চলের জেলাগুলোতে এখন কী অবস্থা, …"
+        "🔥 Headline Takeaway: সেনা মোতায়েন, Operation: গোপালগঞ্জসহ দক্ষিণাঞ্চলের পরিস্থিতি এখন কেমন?",
+        "📌 Key Detail: বাংলাদেশের ক্ষমতাচ্যুত সাবেক PM শেখ হাসিনার দেশে ফেরার চেষ্টা ঘিরে কয়েক দিনের সংঘাতের পর বাংলাদেশের দক্ষিণ ও দক্ষিণাঞ্চলের জেলাগুলোতে এখন কী অবস্…",
+        "✓ Official Source: বিবিসি নিউজ বাংলা (শুক্রবার, ১ জানুয়ারি ২০২৭)"
       ]
     },
     "p3-russia-ukraine": {
@@ -421,24 +433,25 @@
       "page": 3,
       "readTime": "৩ min read",
       "sourceName": "BBC World News",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss",
-      "headline": "Trump raises US auto tariffs on Canada in trade war escalation",
-      "deck": "Experts say the levies could disrupt North America's automotive sector - the second-largest in the world behind China.",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/c6d99l5721g3o?at_medium=RSS&at_campaign=rss",
+      "headline": "Trump বলেছেন যে US Cuba থেকে আটকে পড়া আমেরিকানদের বের করার জন্য কাজ করছে",
+      "deck": "মার্কিন প্রেসিডেন্ট বলেছেন যে তাকে ইসরায়েলি গোয়েন্দাদের ব্রিফ করা হয়েছে যে Cuba তার ফ্লোরিডা এস্টেটকে লক্ষ্যবস্তু করতে পারে - যদিও ইসরায়েলের প্রাক্তন PM এই বিষয়ে জ্ঞান অস্বীকার করেছেন।",
       "byline": "Source: BBC World News",
       "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
       "image": "images/p3_intl_lead.jpg",
       "imageBase": "images/p3_intl_lead",
       "imageWidth": 1100,
       "imageHeight": 825,
-      "imageAlt": "Trump raises US auto tariffs on Canada in trade war escalation",
-      "caption": "Trump raises US auto tariffs on Canada in trade war escalation • ছবি: BBC World News",
+      "imageAlt": "Trump বলেছেন যে US Cuba থেকে আটকে পড়া আমেরিকানদের বের করার জন্য কাজ করছে",
+      "caption": "Trump বলেছেন যে US Cuba থেকে আটকে পড়া আমেরিকানদের বের করার জন্য কাজ করছে • ছবি: BBC World News",
       "highlights": [
-        "Verified Source: BBC World News (শুক্রবার, ১ জানুয়ারি ২০২৭)",
-        "Experts say the levies could disrupt North America's automotive sector - the second-largest in the world behind China."
+        "🔥 Headline Takeaway: Trump বলেছেন যে US Cuba থেকে আটকে পড়া আমেরিকানদের বের করার জন্য কাজ করছে",
+        "📌 Key Detail: মার্কিন প্রেসিডেন্ট বলেছেন যে তাকে ইসরায়েলি গোয়েন্দাদের ব্রিফ করা হয়েছে যে Cuba তার ফ্লোরিডা এস্টেটকে লক্ষ্যবস্তু করতে পারে - যদিও ইসরায়েলের …",
+        "✓ Official Source: BBC World News (শুক্রবার, ১ জানুয়ারি ২০২৭)"
       ],
       "paragraphs": [
-        "Experts say the levies could disrupt North America's automotive sector - the second-largest in the world behind China.",
-        "এই সংবাদটি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে যাচাইকৃত সংবাদমাধ্যম BBC World News-এর সর্বশেষ ফিড থেকে সংগৃহীত। বিস্তারিত জানতে উপরের '✓ Source ↗' লিঙ্কে ক্লিক করুন।"
+        "মার্কিন প্রেসিডেন্ট বলেছেন যে তাকে ইসরায়েলি গোয়েন্দাদের ব্রিফ করা হয়েছে যে Cuba তার ফ্লোরিডা এস্টেটকে লক্ষ্যবস্তু করতে পারে - যদিও ইসরায়েলের প্রাক্তন PM এই বিষয়ে জ্ঞান অস্বীকার করেছেন।",
+        "📌 Quick Context (International • Europe): BBC World News-এর সর্বশেষ verified feed থেকে এই update-টি নেওয়া হয়েছে (শুক্রবার, ১ জানুয়ারি ২০২৭)। Full details দেখতে উপরের '✓ Source ↗' link-এ tap করুন।"
       ]
     },
     "p3-cuba-us": {
@@ -448,19 +461,20 @@
       "readTime": "৩ min read",
       "sourceName": "Al Jazeera",
       "sourceUrl": "https://www.aljazeera.com/sports/2027/1/1/victor-wembanyama-san-antonio-spurs-charlotte-hornets-nba-basketball?traffic_source=rss",
-      "headline": "Wembanyama makes San Antonio Spurs history in win over Charlotte Hornets",
-      "deck": "Two-time NBA All-Star Wembanyama was devastating at the rim against the Hornets, throwing down half a dozen dunks.",
+      "headline": "শার্লট হর্নেটের বিপক্ষে জয়ে সান আন্তোনিও স্পার্সের ইতিহাস গড়েছেন ওয়েম্বানিয়ামা",
+      "deck": "দুই বারের এনবিএ অল-স্টার ওয়েম্বানিয়ামা হর্নেটদের বিরুদ্ধে রিমে বিধ্বংসী ছিল, আধা ডজন ডাঙ্ক নিক্ষেপ করেছিল।",
       "byline": "Source: Al Jazeera",
       "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
       "image": "",
       "caption": "",
       "highlights": [
-        "Verified Source: Al Jazeera (শুক্রবার, ১ জানুয়ারি ২০২৭)",
-        "Two-time NBA All-Star Wembanyama was devastating at the rim against the Hornets, throwing down half a dozen dunks."
+        "🔥 Headline Takeaway: শার্লট হর্নেটের বিপক্ষে জয়ে সান আন্তোনিও স্পার্সের ইতিহাস গড়েছেন ওয়েম্বানিয়ামা",
+        "📌 Key Detail: দুই বারের এনবিএ অল-স্টার ওয়েম্বানিয়ামা হর্নেটদের বিরুদ্ধে রিমে বিধ্বংসী ছিল, আধা ডজন ডাঙ্ক নিক্ষেপ করেছিল।",
+        "✓ Official Source: Al Jazeera (শুক্রবার, ১ জানুয়ারি ২০২৭)"
       ],
       "paragraphs": [
-        "Two-time NBA All-Star Wembanyama was devastating at the rim against the Hornets, throwing down half a dozen dunks.",
-        "এই সংবাদটি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে যাচাইকৃত সংবাদমাধ্যম Al Jazeera-এর সর্বশেষ ফিড থেকে সংগৃহীত। বিস্তারিত জানতে উপরের '✓ Source ↗' লিঙ্কে ক্লিক করুন।"
+        "দুই বারের এনবিএ অল-স্টার ওয়েম্বানিয়ামা হর্নেটদের বিরুদ্ধে রিমে বিধ্বংসী ছিল, আধা ডজন ডাঙ্ক নিক্ষেপ করেছিল।",
+        "📌 Quick Context (International • Americas): Al Jazeera-এর সর্বশেষ verified feed থেকে এই update-টি নেওয়া হয়েছে (শুক্রবার, ১ জানুয়ারি ২০২৭)। Full details দেখতে উপরের '✓ Source ↗' link-এ tap করুন।"
       ]
     },
     "p3-kashmir-snow": {
@@ -470,24 +484,25 @@
       "readTime": "২ min read",
       "sourceName": "The Guardian",
       "sourceUrl": "https://www.theguardian.com/money/2027/jan/01/energy-debt-in-2026-citizens-advice-price-rise",
-      "headline": "Record numbers sought help with energy debt in 2026, says Citizens Advice",
-      "deck": "Charity ‘bracing’ for an increase in inquiries from those on prepayment meters after Friday’s price rise Energy bills jump: how to switch providers and is it worth it? A record number of people turned to Citizens Advice …",
+      "headline": "2026 সালে Record Number Energy Debt-এর জন্য সাহায্য চেয়েছিল, Citizens Advice বলে",
+      "deck": "শুক্রবারের মূল্যবৃদ্ধির পরে প্রিপেমেন্ট মিটারে থাকা ব্যক্তিদের কাছ থেকে জিজ্ঞাসাবাদের বৃদ্ধির জন্য চ্যারিটি ‘ব্রেসিং’: এনার্জি বিলগুলি লাফিয়ে উঠছে: কীভাবে সরবরাহকারীদের পরিবর্তন করবেন এবং এটি কি মূল্যবান? 2026…",
       "byline": "Source: The Guardian",
       "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
       "image": "images/p3_intl_winter.jpg",
       "imageBase": "images/p3_intl_winter",
       "imageWidth": 840,
       "imageHeight": 630,
-      "imageAlt": "Record numbers sought help with energy debt in 2026, says Citizens Advice",
-      "caption": "Record numbers sought help with energy debt in 2026, says Citizens Advice • ছবি: The Guardian",
+      "imageAlt": "2026 সালে Record Number Energy Debt-এর জন্য সাহায্য চেয়েছিল, Citizens Advice বলে",
+      "caption": "2026 সালে Record Number Energy Debt-এর জন্য সাহায্য চেয়েছিল, Citizens Advice বলে • ছবি: The Guardian",
       "paragraphs": [
-        "Charity ‘bracing’ for an increase in inquiries from those on prepayment meters after Friday’s price rise Energy bills jump: how to switch providers and is it worth it?",
-        "A record number of people turned to Citizens Advice for help with energy debt in 2026, and the charity said it was “bracing” for an increase in inquiries from those on prepayment meters after Friday’s 26% rise in prices . More than 100,000 people sought help from the charity for ar",
-        "বিস্তারিত পূর্ণাঙ্গ প্রতিবেদনটি সরাসরি যাচাইকৃত মূল সূত্র The Guardian-এ (শুক্রবার, ১ জানুয়ারি ২০২৭) প্রকাশিত হয়েছে। উপরের '✓ Source ↗' লিঙ্কে ক্লিক করে মূল প্রতিবেদন পড়ুন।"
+        "শুক্রবারের মূল্যবৃদ্ধির পরে প্রিপেমেন্ট মিটারে থাকা ব্যক্তিদের কাছ থেকে জিজ্ঞাসাবাদের বৃদ্ধির জন্য চ্যারিটি ‘ব্রেসিং’: এনার্জি বিলগুলি লাফিয়ে উঠছে: কীভাবে সরবরাহকারীদের পরিবর্তন করবেন এবং এটি কি মূল্যবান?",
+        "2026 সালে একটি রেকর্ড সংখ্যক মানুষ শক্তির ঋণের জন্য সাহায্যের জন্য সিটিজেনস অ্যাডভাইসের দিকে ফিরেছিল এবং দাতব্য সংস্থা বলেছে যে শুক্রবারের দাম 26% বৃদ্ধির পরে প্রিপেমেন্ট মিটারে থাকা ব্যক্তিদের কাছ থেকে অনুসন্ধান বৃদ্ধির জন্য এটি \"ব্রেসিং\" করছে। 100,000 এরও বেশি মানুষ দাতব্য সংস্থার কাছে সাহায্য চেয়েছিল",
+        "📌 Full Verified Report: এই update-টি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে The Guardian-এ published হয়েছে। Original report পড়তে উপরের '✓ Source ↗' button-এ tap করুন।"
       ],
       "highlights": [
-        "Verified Source: The Guardian (শুক্রবার, ১ জানুয়ারি ২০২৭)",
-        "Charity ‘bracing’ for an increase in inquiries from those on prepayment meters after Friday’s price rise Energy bills jump: how to switch providers and is it wo…"
+        "🔥 Headline Takeaway: 2026 সালে Record Number Energy Debt-এর জন্য সাহায্য চেয়েছিল, Citizens Advice বলে",
+        "📌 Key Detail: শুক্রবারের মূল্যবৃদ্ধির পরে প্রিপেমেন্ট মিটারে থাকা ব্যক্তিদের কাছ থেকে জিজ্ঞাসাবাদের বৃদ্ধির জন্য চ্যারিটি ‘ব্রেসিং’: এনার্জি বিলগুলি লাফিয়ে উঠ…",
+        "✓ Official Source: The Guardian (শুক্রবার, ১ জানুয়ারি ২০২৭)"
       ]
     },
     "p3-us-auto-ban": {
@@ -496,20 +511,21 @@
       "page": 3,
       "readTime": "২ min read",
       "sourceName": "BBC World News",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cw622g1xkmn2o?at_medium=RSS&at_campaign=rss",
-      "headline": "Tornado hits LA as powerful storm upends California New Year celebrations",
-      "deck": "Southern California is bracing for continued excessive rainfall, high winds, and potential flooding.",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss",
+      "headline": "Trump Trade War বৃদ্ধিতে Canada-র উপর মার্কিন Auto Tariff বাড়াচ্ছেন",
+      "deck": "বিশেষজ্ঞরা বলছেন যে Tariff উত্তর আমেরিকার স্বয়ংচালিত খাতকে ব্যাহত করতে পারে - চীনের পরে বিশ্বের দ্বিতীয় বৃহত্তম।",
       "byline": "Source: BBC World News",
       "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
       "image": "",
       "caption": "",
       "paragraphs": [
-        "Southern California is bracing for continued excessive rainfall, high winds, and potential flooding.",
-        "এই সংবাদটি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে যাচাইকৃত সংবাদমাধ্যম BBC World News-এর সর্বশেষ ফিড থেকে সংগৃহীত। বিস্তারিত জানতে উপরের '✓ Source ↗' লিঙ্কে ক্লিক করুন।"
+        "বিশেষজ্ঞরা বলছেন যে Tariff উত্তর আমেরিকার স্বয়ংচালিত খাতকে ব্যাহত করতে পারে - চীনের পরে বিশ্বের দ্বিতীয় বৃহত্তম।",
+        "📌 Quick Context (International • Global Trade): BBC World News-এর সর্বশেষ verified feed থেকে এই update-টি নেওয়া হয়েছে (শুক্রবার, ১ জানুয়ারি ২০২৭)। Full details দেখতে উপরের '✓ Source ↗' link-এ tap করুন।"
       ],
       "highlights": [
-        "Verified Source: BBC World News (শুক্রবার, ১ জানুয়ারি ২০২৭)",
-        "Southern California is bracing for continued excessive rainfall, high winds, and potential flooding."
+        "🔥 Headline Takeaway: Trump Trade War বৃদ্ধিতে Canada-র উপর মার্কিন Auto Tariff বাড়াচ্ছেন",
+        "📌 Key Detail: বিশেষজ্ঞরা বলছেন যে Tariff উত্তর আমেরিকার স্বয়ংচালিত খাতকে ব্যাহত করতে পারে - চীনের পরে বিশ্বের দ্বিতীয় বৃহত্তম।",
+        "✓ Official Source: BBC World News (শুক্রবার, ১ জানুয়ারি ২০২৭)"
       ]
     },
     "p3-newyear-2027": {
@@ -519,19 +535,20 @@
       "readTime": "২ min read",
       "sourceName": "Al Jazeera",
       "sourceUrl": "https://www.aljazeera.com/opinions/2027/1/1/eisenkot-is-carrying-on-netanyahus-settlement-project?traffic_source=rss",
-      "headline": "Eisenkot is carrying on Netanyahu’s settlement project",
-      "deck": "Israel’s allies are rewarding a change in leadership without demanding a change in policy towards Palestinians.",
+      "headline": "আইসেনকোট Netanyahu-র বন্দোবস্ত Project-এর কাজ চালিয়ে যাচ্ছে",
+      "deck": "ইসরায়েলের মিত্ররা ফিলিস্তিনিদের প্রতি নীতি পরিবর্তনের দাবি না করে নেতৃত্বের পরিবর্তনকে পুরস্কৃত করছে।",
       "byline": "Source: Al Jazeera",
       "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
       "image": "",
       "caption": "",
       "paragraphs": [
-        "Israel’s allies are rewarding a change in leadership without demanding a change in policy towards Palestinians.",
-        "এই সংবাদটি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে যাচাইকৃত সংবাদমাধ্যম Al Jazeera-এর সর্বশেষ ফিড থেকে সংগৃহীত। বিস্তারিত জানতে উপরের '✓ Source ↗' লিঙ্কে ক্লিক করুন।"
+        "ইসরায়েলের মিত্ররা ফিলিস্তিনিদের প্রতি নীতি পরিবর্তনের দাবি না করে নেতৃত্বের পরিবর্তনকে পুরস্কৃত করছে।",
+        "📌 Quick Context (International • World): Al Jazeera-এর সর্বশেষ verified feed থেকে এই update-টি নেওয়া হয়েছে (শুক্রবার, ১ জানুয়ারি ২০২৭)। Full details দেখতে উপরের '✓ Source ↗' link-এ tap করুন।"
       ],
       "highlights": [
-        "Verified Source: Al Jazeera (শুক্রবার, ১ জানুয়ারি ২০২৭)",
-        "Israel’s allies are rewarding a change in leadership without demanding a change in policy towards Palestinians."
+        "🔥 Headline Takeaway: আইসেনকোট Netanyahu-র বন্দোবস্ত Project-এর কাজ চালিয়ে যাচ্ছে",
+        "📌 Key Detail: ইসরায়েলের মিত্ররা ফিলিস্তিনিদের প্রতি নীতি পরিবর্তনের দাবি না করে নেতৃত্বের পরিবর্তনকে পুরস্কৃত করছে।",
+        "✓ Official Source: Al Jazeera (শুক্রবার, ১ জানুয়ারি ২০২৭)"
       ]
     },
     "p4-agentic-quantum": {
@@ -541,23 +558,24 @@
       "readTime": "৪ min read",
       "sourceName": "BBC Technology",
       "sourceUrl": "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&at_campaign=rss",
-      "headline": "Trump signs legislation to ban Chinese cars from US market",
-      "deck": "The measure, one of the biggest motor industry actions by Washington in decades, follows concerns about national security and jobs.",
+      "headline": "US Market থেকে Chinese Cars Ban করার Law-তে স্বাক্ষর করেছেন Trump",
+      "deck": "এই পরিমাপ, কয়েক দশকের মধ্যে ওয়াশিংটনের সবচেয়ে বড় মোটর শিল্পের একটি পদক্ষেপ, জাতীয় নিরাপত্তা এবং চাকরির বিষয়ে উদ্বেগ অনুসরণ করে।",
       "byline": "Source: BBC Technology",
       "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
       "image": "images/p4_cse_ai.jpg",
       "imageBase": "images/p4_cse_ai",
       "imageWidth": 1100,
       "imageHeight": 902,
-      "imageAlt": "Trump signs legislation to ban Chinese cars from US market",
-      "caption": "Trump signs legislation to ban Chinese cars from US market • ছবি: BBC Technology",
+      "imageAlt": "US Market থেকে Chinese Cars Ban করার Law-তে স্বাক্ষর করেছেন Trump",
+      "caption": "US Market থেকে Chinese Cars Ban করার Law-তে স্বাক্ষর করেছেন Trump • ছবি: BBC Technology",
       "highlights": [
-        "Verified Source: BBC Technology (শুক্রবার, ১ জানুয়ারি ২০২৭)",
-        "The measure, one of the biggest motor industry actions by Washington in decades, follows concerns about national security and jobs."
+        "🔥 Headline Takeaway: US Market থেকে Chinese Cars Ban করার Law-তে স্বাক্ষর করেছেন Trump",
+        "📌 Key Detail: এই পরিমাপ, কয়েক দশকের মধ্যে ওয়াশিংটনের সবচেয়ে বড় মোটর শিল্পের একটি পদক্ষেপ, জাতীয় নিরাপত্তা এবং চাকরির বিষয়ে উদ্বেগ অনুসরণ করে।",
+        "✓ Official Source: BBC Technology (শুক্রবার, ১ জানুয়ারি ২০২৭)"
       ],
       "paragraphs": [
-        "The measure, one of the biggest motor industry actions by Washington in decades, follows concerns about national security and jobs.",
-        "এই সংবাদটি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে যাচাইকৃত সংবাদমাধ্যম BBC Technology-এর সর্বশেষ ফিড থেকে সংগৃহীত। বিস্তারিত জানতে উপরের '✓ Source ↗' লিঙ্কে ক্লিক করুন।"
+        "এই পরিমাপ, কয়েক দশকের মধ্যে ওয়াশিংটনের সবচেয়ে বড় মোটর শিল্পের একটি পদক্ষেপ, জাতীয় নিরাপত্তা এবং চাকরির বিষয়ে উদ্বেগ অনুসরণ করে।",
+        "📌 Quick Context (CSE & Tech • Global CS): BBC Technology-এর সর্বশেষ verified feed থেকে এই update-টি নেওয়া হয়েছে (শুক্রবার, ১ জানুয়ারি ২০২৭)। Full details দেখতে উপরের '✓ Source ↗' link-এ tap করুন।"
       ]
     },
     "p4-bd-cse-career": {
@@ -567,24 +585,25 @@
       "readTime": "৩ min read",
       "sourceName": "MIT Technology Review",
       "sourceUrl": "https://www.technologyreview.com/2026/12/31/1151823/dispatch-copenhagen-charts-path-clean-shipping/",
-      "headline": "How Copenhagen charts a path forward for clean shipping",
-      "deck": "Denmark ranks among the top five countries in the Climate Change Performance Index, which tracks nations’ efforts to mitigate warming. But international transport—including shipping—is one of the Scandinavian nation’s la…",
+      "headline": "Copenhagen কীভাবে Clean Shipping-এর জন্য এগিয়ে যাওয়ার পথ তৈরি করে",
+      "deck": "Climate Change কর্মক্ষমতা সূচকের শীর্ষ পাঁচটি দেশের মধ্যে ডেনমার্ক স্থান পেয়েছে, যা উষ্ণতা হ্রাস করার জন্য দেশগুলির প্রচেষ্টাকে ট্র্যাক করে। কিন্তু আন্তর্জাতিক পরিবহন—শিপিং সহ—স্ক্যান্ডিনেভিয়ান দেশের বৃহত্তম …",
       "byline": "Source: MIT Technology Review",
       "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
       "image": "images/p4_cse_bd.jpg",
       "imageBase": "images/p4_cse_bd",
       "imageWidth": 840,
       "imageHeight": 630,
-      "imageAlt": "How Copenhagen charts a path forward for clean shipping",
-      "caption": "How Copenhagen charts a path forward for clean shipping • ছবি: MIT Technology Review",
+      "imageAlt": "Copenhagen কীভাবে Clean Shipping-এর জন্য এগিয়ে যাওয়ার পথ তৈরি করে",
+      "caption": "Copenhagen কীভাবে Clean Shipping-এর জন্য এগিয়ে যাওয়ার পথ তৈরি করে • ছবি: MIT Technology Review",
       "highlights": [
-        "Verified Source: MIT Technology Review (শুক্রবার, ১ জানুয়ারি ২০২৭)",
-        "Denmark ranks among the top five countries in the Climate Change Performance Index, which tracks nations’ efforts to mitigate warming. But international transpo…"
+        "🔥 Headline Takeaway: Copenhagen কীভাবে Clean Shipping-এর জন্য এগিয়ে যাওয়ার পথ তৈরি করে",
+        "📌 Key Detail: Climate Change কর্মক্ষমতা সূচকের শীর্ষ পাঁচটি দেশের মধ্যে ডেনমার্ক স্থান পেয়েছে, যা উষ্ণতা হ্রাস করার জন্য দেশগুলির প্রচেষ্টাকে ট্র্যাক করে। কিন…",
+        "✓ Official Source: MIT Technology Review (শুক্রবার, ১ জানুয়ারি ২০২৭)"
       ],
       "paragraphs": [
-        "Denmark ranks among the top five countries in the Climate Change Performance Index, which tracks nations’ efforts to mitigate warming.",
-        "But international transport—including shipping—is one of the Scandinavian nation’s largest industries, and it’s a notoriously dirty sector, accounting for 57% of the country’s emissions. Waves spray up the sides of the banana-yellow electric ferry as…",
-        "বিস্তারিত পূর্ণাঙ্গ প্রতিবেদনটি সরাসরি যাচাইকৃত মূল সূত্র MIT Technology Review-এ (শুক্রবার, ১ জানুয়ারি ২০২৭) প্রকাশিত হয়েছে। উপরের '✓ Source ↗' লিঙ্কে ক্লিক করে মূল প্রতিবেদন পড়ুন।"
+        "Climate Change কর্মক্ষমতা সূচকের শীর্ষ পাঁচটি দেশের মধ্যে ডেনমার্ক স্থান পেয়েছে, যা উষ্ণতা হ্রাস করার জন্য দেশগুলির প্রচেষ্টাকে ট্র্যাক করে।",
+        "কিন্তু আন্তর্জাতিক পরিবহন—শিপিং সহ—স্ক্যান্ডিনেভিয়ান দেশের বৃহত্তম শিল্পগুলির মধ্যে একটি, এবং এটি একটি কুখ্যাতভাবে নোংরা সেক্টর, যা দেশের নির্গমনের 57% জন্য দায়ী। কলা-হলুদ বৈদ্যুতিক ফেরির পাশে ঢেউ স্প্রে করে যেমন...",
+        "📌 Full Verified Report: এই update-টি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে MIT Technology Review-এ published হয়েছে। Original report পড়তে উপরের '✓ Source ↗' button-এ tap করুন।"
       ]
     },
     "p4-cyber-hardware": {
@@ -594,20 +613,21 @@
       "readTime": "৩ min read",
       "sourceName": "IEEE Spectrum",
       "sourceUrl": "https://spectrum.ieee.org/computer-science-board-game",
-      "headline": "Engineer Turns Basic Computer Science Into a Family Board Game",
-      "deck": "Around 2002, Allan Pincus wanted to play a computer game with his young son, Jared . The family PC would allow only one person to play at a time, though, so Pincus made an offhand wish. ALLAN PINCUS EMPLOYER: Bank of Ame…",
+      "headline": "Engineer বেসিক Computer Science-কে Family Board Game-এ পরিণত করে",
+      "deck": "2002 সালের দিকে, অ্যালান পিঙ্কাস তার ছোট ছেলে জ্যারেডের সাথে একটি কম্পিউটার গেম খেলতে চেয়েছিলেন। পারিবারিক পিসি একবারে শুধুমাত্র একজনকে খেলার অনুমতি দেবে, যদিও, তাই পিঙ্কাস একটি অফহ্যান্ড ইচ্ছা করেছিলেন। ALLAN…",
       "byline": "Source: IEEE Spectrum",
       "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
       "image": "",
       "caption": "",
       "highlights": [
-        "Verified Source: IEEE Spectrum (শুক্রবার, ১ জানুয়ারি ২০২৭)",
-        "Around 2002, Allan Pincus wanted to play a computer game with his young son, Jared . The family PC would allow only one person to play at a time, though, so Pin…"
+        "🔥 Headline Takeaway: Engineer বেসিক Computer Science-কে Family Board Game-এ পরিণত করে",
+        "📌 Key Detail: 2002 সালের দিকে, অ্যালান পিঙ্কাস তার ছোট ছেলে জ্যারেডের সাথে একটি কম্পিউটার গেম খেলতে চেয়েছিলেন। পারিবারিক পিসি একবারে শুধুমাত্র একজনকে খেলার অন…",
+        "✓ Official Source: IEEE Spectrum (শুক্রবার, ১ জানুয়ারি ২০২৭)"
       ],
       "paragraphs": [
-        "Around 2002, Allan Pincus wanted to play a computer game with his young son, Jared . The family PC would allow only one person to play at a time, though, so Pincus made an offhand wish.",
-        "ALLAN PINCUS EMPLOYER: Bank of America in Hopewell, N.J. JOB TITLE: Vice president of global technology MEMBER GRADE: Member ALMA MATERS: Drexel University, Philadelphia National Technological University, Fort Collins, Colo. “I wish there were a computer-type game",
-        "বিস্তারিত পূর্ণাঙ্গ প্রতিবেদনটি সরাসরি যাচাইকৃত মূল সূত্র IEEE Spectrum-এ (শুক্রবার, ১ জানুয়ারি ২০২৭) প্রকাশিত হয়েছে। উপরের '✓ Source ↗' লিঙ্কে ক্লিক করে মূল প্রতিবেদন পড়ুন।"
+        "2002 সালের দিকে, অ্যালান পিঙ্কাস তার ছোট ছেলে জ্যারেডের সাথে একটি কম্পিউটার গেম খেলতে চেয়েছিলেন। পারিবারিক পিসি একবারে শুধুমাত্র একজনকে খেলার অনুমতি দেবে, যদিও, তাই পিঙ্কাস একটি অফহ্যান্ড ইচ্ছা করেছিলেন।",
+        "ALLAN PINCUS নিয়োগকর্তা: Hopewell, N.J. চাকরির শিরোনাম: গ্লোবাল টেকনোলজির ভাইস প্রেসিডেন্ট মেম্বার গ্রেড: সদস্য আলমা মেটার্স: ড্রেক্সেল ইউনিভার্সিটি, ফিলাডেলফিয়া ন্যাশনাল টেকনোলজিকাল ইউনিভার্সিটি, ফোর্ট কলিন্স, কোলো। “আমি চাই একটা কম্পিউটার-টাইপ গেম থাকত",
+        "📌 Full Verified Report: এই update-টি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে IEEE Spectrum-এ published হয়েছে। Original report পড়তে উপরের '✓ Source ↗' button-এ tap করুন।"
       ]
     }
   },
