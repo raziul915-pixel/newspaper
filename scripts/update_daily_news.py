@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """
-রবিরেখা (Robirekha) — Automated 8-Hour Verified News Updater
+রবিরেখা (Robirekha) — Automated 8-Hour Verified News & Weather Updater
 Runs automatically on GitHub Actions every 8 hours (06:00 AM, 02:00 PM, 10:00 PM BST).
-ONLY ingests headlines from an explicit allowlist of official public broadcasters
-and Tier-1 editorial/scientific publications.
+Refreshes Front Page (Page 1), National (Page 2), International (Page 3),
+CSE & Tech (Page 4), Top Highlights cards, and 8-hour Dhaka Weather —
+strictly from official public broadcasters and Tier-1 verified publications.
 """
 
 import argparse
@@ -23,17 +24,41 @@ ARCHIVE_DIR = DATA_DIR / "archive"
 
 # STRICT ALLOWLIST: Official public broadcasters & Tier-1 verified publications ONLY
 VERIFIED_RSS_ALLOWLIST = {
+    "bd_front": [
+        {
+            "name": "প্রথম আলো",
+            "url": "https://www.prothomalo.com/feed/",
+            "path_allow": ("/bangladesh/", "/politics/"),
+            "min_desc": 40,
+        },
+        {
+            "name": "বিবিসি নিউজ বাংলা",
+            "url": "https://feeds.bbci.co.uk/bengali/rss.xml",
+            "min_desc": 20,
+        },
+    ],
     "national": [
-        {"name": "বিবিসি নিউজ বাংলা", "url": "https://feeds.bbci.co.uk/bengali/rss.xml"},
+        {
+            "name": "প্রথম আলো",
+            "url": "https://www.prothomalo.com/feed/",
+            "path_allow": ("/business/", "/bangladesh/"),
+            "min_desc": 20,
+        },
+        {
+            "name": "বিবিসি নিউজ বাংলা",
+            "url": "https://feeds.bbci.co.uk/bengali/rss.xml",
+            "min_desc": 20,
+        },
     ],
     "international": [
-        {"name": "BBC World News", "url": "https://feeds.bbci.co.uk/news/world/rss.xml"},
-        {"name": "Al Jazeera", "url": "https://www.aljazeera.com/xml/rss/all.xml"},
+        {"name": "BBC World News", "url": "https://feeds.bbci.co.uk/news/world/rss.xml", "min_desc": 20},
+        {"name": "Al Jazeera", "url": "https://www.aljazeera.com/xml/rss/all.xml", "min_desc": 20},
+        {"name": "The Guardian", "url": "https://www.theguardian.com/world/rss", "min_desc": 20},
     ],
     "cse": [
-        {"name": "MIT Technology Review", "url": "https://www.technologyreview.com/feed/"},
-        {"name": "BBC Technology", "url": "https://feeds.bbci.co.uk/news/technology/rss.xml"},
-        {"name": "IEEE Spectrum", "url": "https://spectrum.ieee.org/feeds/feed.rss"},
+        {"name": "BBC Technology", "url": "https://feeds.bbci.co.uk/news/technology/rss.xml", "min_desc": 20},
+        {"name": "MIT Technology Review", "url": "https://www.technologyreview.com/feed/", "min_desc": 20},
+        {"name": "IEEE Spectrum", "url": "https://spectrum.ieee.org/feeds/feed.rss", "min_desc": 20},
     ],
 }
 
@@ -68,28 +93,37 @@ def is_verified_url(url: str) -> bool:
         return False
 
 
-def fetch_verified_rss(sources, limit=3):
+def fetch_verified_rss(sources, limit=6, exclude_titles=None):
     items = []
-    seen_titles = set()
-    headers = {"User-Agent": "RobirekhaVerifiedBot/3.0 (+https://raziul915-pixel.github.io/newspaper/)"}
+    seen_titles = set(exclude_titles or ())
+    headers = {"User-Agent": "RobirekhaVerifiedBot/3.1 (+https://robirekha.pages.dev/)"}
     for src in sources:
         try:
             req = urllib.request.Request(src["url"], headers=headers)
             with urllib.request.urlopen(req, timeout=14) as resp:
                 xml_bytes = resp.read()
             root = ET.fromstring(xml_bytes)
+            path_allow = src.get("path_allow")
+            min_desc = src.get("min_desc", 0)
             for item in root.findall(".//item"):
                 title = strip_html(item.findtext("title") or "")
                 desc = strip_html(item.findtext("description") or "")
                 link = (item.findtext("link") or "").strip()
-                if title and link and title not in seen_titles and is_verified_url(link):
-                    seen_titles.add(title)
-                    items.append({
-                        "title": title,
-                        "desc": desc[:340],
-                        "link": link,
-                        "sourceName": src["name"],
-                    })
+                if not (title and link and is_verified_url(link)):
+                    continue
+                if title in seen_titles:
+                    continue
+                if path_allow and not any(seg in link for seg in path_allow):
+                    continue
+                if min_desc and len(desc) < min_desc:
+                    continue
+                seen_titles.add(title)
+                items.append({
+                    "title": title,
+                    "desc": desc[:420],
+                    "link": link,
+                    "sourceName": src["name"],
+                })
                 if len(items) >= limit:
                     return items
         except Exception as exc:
@@ -106,12 +140,10 @@ def format_bn_date(dt: datetime.date):
 def format_bst_slot(now_bst: datetime.datetime) -> str:
     h = now_bst.hour
     m = now_bst.minute
-    if 5 <= h < 12:
+    if 6 <= h < 14:
         period = "Morning"
-    elif 12 <= h < 17:
+    elif 14 <= h < 22:
         period = "Afternoon"
-    elif 17 <= h < 21:
-        period = "Evening"
     else:
         period = "Night"
     h12 = h % 12 or 12
@@ -119,15 +151,38 @@ def format_bst_slot(now_bst: datetime.datetime) -> str:
     return f"{period} Update • {h12}:{m:02d} {ampm} BST"
 
 
+def split_paragraphs(desc: str, title: str, source_name: str, date_label: str):
+    body = desc if desc else title
+    sentences = [s.strip() for s in re.split(r"(?<=[।.!?])\s+", body) if s.strip()]
+    if len(sentences) >= 2:
+        mid = max(1, len(sentences) // 2)
+        p1 = " ".join(sentences[:mid])
+        p2 = " ".join(sentences[mid:])
+        p3 = f"বিস্তারিত পূর্ণাঙ্গ প্রতিবেদনটি সরাসরি যাচাইকৃত মূল সূত্র {source_name}-এ ({date_label}) প্রকাশিত হয়েছে। উপরের '✓ Source ↗' লিঙ্কে ক্লিক করে মূল প্রতিবেদন পড়ুন।"
+        return [p1, p2, p3]
+    p2 = f"এই সংবাদটি {date_label} তারিখে যাচাইকৃত আন্তর্জাতিক/জাতীয় সংবাদমাধ্যম {source_name}-এর সর্বশেষ ফিড থেকে সংগৃহীত। বিস্তারিত জানতে উপরের '✓ Source ↗' লিঙ্কে ক্লিক করুন।"
+    return [body, p2]
+
+
 def apply_item(article: dict, item: dict, date_label: str):
     article["headline"] = item["title"]
     body = item["desc"] if item["desc"] else item["title"]
-    article["deck"] = body
-    article["paragraphs"] = [body]
+    article["deck"] = body[:220] + ("…" if len(body) > 220 else "")
+    article["paragraphs"] = split_paragraphs(body, item["title"], item["sourceName"], date_label)
+    article["highlights"] = [
+        f"Verified Source: {item['sourceName']} ({date_label})",
+        body[:160] + ("…" if len(body) > 160 else ""),
+    ]
     article["sourceName"] = item["sourceName"]
     article["sourceUrl"] = item["link"]
     article["byline"] = f"Source: {item['sourceName']}"
     article["date"] = date_label
+    if article.get("image"):
+        article["caption"] = f"ফাইল ছবি • সংবাদ সূত্র: {item['sourceName']} ({date_label})"
+
+
+def short_card_title(title: str, max_len: int = 72) -> str:
+    return title if len(title) <= max_len else title[: max_len - 1].rstrip() + "…"
 
 
 WMO_CONDITIONS = {
@@ -149,7 +204,7 @@ def fetch_dhaka_weather_8h():
         "&timezone=Asia%2FDhaka&past_days=1&forecast_days=2"
     )
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "RobirekhaVerifiedBot/3.0"})
+        req = urllib.request.Request(url, headers={"User-Agent": "RobirekhaVerifiedBot/3.1"})
         raw = json.loads(urllib.request.urlopen(req, timeout=14).read().decode("utf-8"))
         cur = raw.get("current") or {}
         hr = raw.get("hourly") or {}
@@ -235,20 +290,30 @@ def main():
     editions = json.loads(editions_path.read_text(encoding="utf-8"))
 
     prev_date = latest["meta"]["date"]
-    nat_items = fetch_verified_rss(VERIFIED_RSS_ALLOWLIST["national"], limit=3)
-    intl_items = fetch_verified_rss(VERIFIED_RSS_ALLOWLIST["international"], limit=2)
-    cse_items = fetch_verified_rss(VERIFIED_RSS_ALLOWLIST["cse"], limit=3)
+
+    # Fetch deduplicated verified feeds for all 4 pages
+    used_titles = set()
+    front_items = fetch_verified_rss(VERIFIED_RSS_ALLOWLIST["bd_front"], limit=5, exclude_titles=used_titles)
+    used_titles.update(x["title"] for x in front_items)
+
+    nat_items = fetch_verified_rss(VERIFIED_RSS_ALLOWLIST["national"], limit=6, exclude_titles=used_titles)
+    used_titles.update(x["title"] for x in nat_items)
+
+    intl_items = fetch_verified_rss(VERIFIED_RSS_ALLOWLIST["international"], limit=5, exclude_titles=used_titles)
+    used_titles.update(x["title"] for x in intl_items)
+
+    cse_items = fetch_verified_rss(VERIFIED_RSS_ALLOWLIST["cse"], limit=5, exclude_titles=used_titles)
 
     print(f"Now (BST): {now_bst.isoformat(timespec='seconds')} | {slot_label}")
-    print(f"Verified items -> national={len(nat_items)}, intl={len(intl_items)}, cse={len(cse_items)}")
-    for group, arr in [("national", nat_items), ("international", intl_items), ("cse", cse_items)]:
+    print(f"Verified items -> front={len(front_items)}, national={len(nat_items)}, intl={len(intl_items)}, cse={len(cse_items)}")
+    for group, arr in [("front", front_items), ("national", nat_items), ("international", intl_items), ("cse", cse_items)]:
         for x in arr:
-            print(f"  [{group}] {x['sourceName']} -> {x['title'][:70]}")
+            print(f"  [{group}] {x['sourceName']} -> {x['title'][:72]}")
 
     if args.dry_run:
         return
 
-    if not (nat_items or intl_items or cse_items):
+    if not (front_items or nat_items or intl_items or cse_items):
         print("[warn] No verified RSS items returned; keeping current edition untouched.")
         return
 
@@ -286,28 +351,83 @@ def main():
         editions["editions"] = new_entries[:15]
         editions_path.write_text(json.dumps(editions, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    # 2. Every 8-hour cycle: refresh live verified briefs across National, World & Tech snapshots!
+    # 2. Every 8-hour cycle: refresh ALL 4 PAGES (Front Page, National, World & CSE/Tech)!
     latest["meta"]["updatedAt"] = now_bst.isoformat(timespec="seconds")
     latest["meta"]["lastUpdatedLabel"] = slot_label
 
-    if nat_items:
-        for idx, item in enumerate(nat_items[:3], start=1):
-            key = f"p2-brief-{idx}"
-            if key in latest["articles"]:
-                apply_item(latest["articles"][key], item, date_label)
+    # Page 1: Front Page headlines (Hero + Left Column + Center Bottom Sub-stories)
+    p1_keys = [
+        "p1-lead-unity",
+        "p1-border-diplomacy",
+        "p1-parliament-bill",
+        "p1-parliament-watch",
+        "p1-election-mandate",
+    ]
+    for key, item in zip(p1_keys, front_items):
+        if key in latest["articles"]:
+            apply_item(latest["articles"][key], item, date_label)
 
+    # Page 2: National Lead, Sub-stories & National Briefs
+    p2_keys = [
+        "p2-trillion-roadmap",
+        "p2-gas-wells",
+        "p2-waste-energy",
+        "p2-brief-1",
+        "p2-brief-2",
+        "p2-brief-3",
+    ]
+    for key, item in zip(p2_keys, nat_items):
+        if key in latest["articles"]:
+            apply_item(latest["articles"][key], item, date_label)
+
+    # Page 3: International Lead, Sub-stories & World Snapshot
+    p3_keys = [
+        "p3-russia-ukraine",
+        "p3-cuba-us",
+        "p3-kashmir-snow",
+        "p3-us-auto-ban",
+        "p3-newyear-2027",
+    ]
+    for key, item in zip(p3_keys, intl_items):
+        if key in latest["articles"]:
+            apply_item(latest["articles"][key], item, date_label)
     if intl_items:
-        intl_keys = ["p3-us-auto-ban", "p3-newyear-2027"]
-        for key, item in zip(intl_keys, intl_items[:2]):
-            if key in latest["articles"]:
-                apply_item(latest["articles"][key], item, date_label)
+        latest["p3WorldSnapshot"] = [
+            {"label": item["sourceName"], "text": item["title"]}
+            for item in intl_items[:3]
+        ]
 
+    # Page 4: CSE & Technology Lead, Sub-stories & Tech Snapshot
+    p4_keys = [
+        "p4-agentic-quantum",
+        "p4-bd-cse-career",
+        "p4-cyber-hardware",
+    ]
+    for key, item in zip(p4_keys, cse_items):
+        if key in latest["articles"]:
+            apply_item(latest["articles"][key], item, date_label)
     if cse_items:
         latest["p4TechSnapshot"] = [
             {"label": item["sourceName"], "text": item["title"]}
             for item in cse_items[:3]
         ]
 
+    # Sync Page 1 Top Highlights (Skybox 4 cards) to latest stories across all 4 pages!
+    cards = latest.get("skybox", {}).get("cards") or []
+    if len(cards) >= 4:
+        if nat_items:
+            cards[0]["title"] = short_card_title(nat_items[0]["title"])
+        if intl_items:
+            cards[1]["title"] = short_card_title(intl_items[0]["title"])
+        if cse_items:
+            cards[2]["title"] = short_card_title(cse_items[0]["title"])
+        if len(front_items) >= 2:
+            cards[3]["title"] = short_card_title(front_items[1]["title"])
+            cards[3]["section"] = "Front Page"
+            cards[3]["pageRef"] = "১"
+            cards[3]["openArticle"] = "p1-border-diplomacy"
+
+    # Refresh live 8-hour Dhaka Weather synced to active Morning/Afternoon/Night BST slot
     weather_8h = fetch_dhaka_weather_8h()
     if weather_8h:
         latest["weather"] = weather_8h

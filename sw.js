@@ -4,22 +4,22 @@
    Network-first for HTML & JSON freshness with offline fallback.
    ========================================================= */
 
-const CACHE_NAME = 'robirekha-202701011209-3072b8';
+const CACHE_NAME = 'robirekha-202701011315-927d49';
 const MAX_CACHE_ITEMS = 64;
 
 const CORE_ASSETS = [
   './',
   './index.html',
-  './fonts/fonts.css?v=202701011209-3072b8',
+  './fonts/fonts.css?v=202701011315-927d49',
   './fonts/noto-serif-bengali-var-bengali.woff2',
   './fonts/noto-serif-bengali-var-latin.woff2',
   './fonts/hind-siliguri-500-bengali.woff2',
   './fonts/hind-siliguri-500-latin.woff2',
   './fonts/hind-siliguri-700-bengali.woff2',
   './fonts/hind-siliguri-700-latin.woff2',
-  './styles.min.css?v=202701011209-3072b8',
-  './articles.min.js?v=202701011209-3072b8',
-  './app.min.js?v=202701011209-3072b8',
+  './styles.min.css?v=202701011315-927d49',
+  './articles.min.js?v=202701011315-927d49',
+  './app.min.js?v=202701011315-927d49',
   './manifest.json',
   './icons/favicon.svg',
   './images/p1_hero-sm.webp'
