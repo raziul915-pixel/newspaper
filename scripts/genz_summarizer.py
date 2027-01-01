@@ -11,6 +11,8 @@ import json
 import os
 import re
 import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -194,43 +196,54 @@ def _summarize_with_gemini(item: dict, section_hint: str, date_label: str):
         "system_instruction": {"parts": [{"text": SYSTEM_PROMPT}]},
         "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
         "generationConfig": {
-            "temperature": 0.2,
-            "maxOutputTokens": 650,
+            "temperature": 0.25,
+            "maxOutputTokens": 900,
             "responseMimeType": "application/json",
+            "thinkingConfig": {"thinkingBudget": 0},
         },
     }
 
-    try:
-        req = urllib.request.Request(
-            f"{GEMINI_ENDPOINT}?key={api_key}",
-            data=json.dumps(payload).encode("utf-8"),
-            headers={"Content-Type": "application/json"},
-            method="POST",
-        )
-        raw = json.loads(urllib.request.urlopen(req, timeout=14).read().decode("utf-8"))
-        text = (
-            raw.get("candidates", [{}])[0]
-            .get("content", {})
-            .get("parts", [{}])[0]
-            .get("text", "")
-            .strip()
-        )
-        parsed = json.loads(text)
-        headline = str(parsed.get("headline", "")).strip()
-        deck = str(parsed.get("deck", "")).strip()
-        paragraphs = [str(p).strip() for p in (parsed.get("paragraphs") or []) if str(p).strip()]
-        highlights = [str(h).strip() for h in (parsed.get("highlights") or []) if str(h).strip()]
-        if not headline or not paragraphs:
+    for attempt in range(2):
+        try:
+            time.sleep(2.2 if attempt == 0 else 8.0)
+            req = urllib.request.Request(
+                f"{GEMINI_ENDPOINT}?key={api_key}",
+                data=json.dumps(payload).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            raw = json.loads(urllib.request.urlopen(req, timeout=18).read().decode("utf-8"))
+            text = (
+                raw.get("candidates", [{}])[0]
+                .get("content", {})
+                .get("parts", [{}])[0]
+                .get("text", "")
+                .strip()
+            )
+            parsed = json.loads(text)
+            headline = str(parsed.get("headline", "")).strip()
+            deck = str(parsed.get("deck", "")).strip()
+            paragraphs = [str(p).strip() for p in (parsed.get("paragraphs") or []) if str(p).strip()]
+            highlights = [str(h).strip() for h in (parsed.get("highlights") or []) if str(h).strip()]
+            if not headline or not paragraphs:
+                return None
+            return {
+                "headline": headline[:120],
+                "deck": (deck or paragraphs[0])[:220],
+                "paragraphs": paragraphs[:3],
+                "highlights": highlights[:3],
+                "engine": "gemini",
+            }
+        except urllib.error.HTTPError as exc:
+            if exc.code == 429 and attempt == 0:
+                print(f"[info] Gemini 429 rate-limit — backing off 8s...", file=sys.stderr)
+                continue
+            print(f"[warn] Gemini HTTP {exc.code} fallback ({item.get('title', '')[:40]})", file=sys.stderr)
             return None
-        return {
-            "headline": headline[:120],
-            "deck": (deck or paragraphs[0])[:220],
-            "paragraphs": paragraphs[:3],
-            "highlights": highlights[:3],
-        }
-    except Exception as exc:
-        print(f"[warn] Gemini summarizer fallback ({item.get('title', '')[:40]}): {exc}", file=sys.stderr)
-        return None
+        except Exception as exc:
+            print(f"[warn] Gemini summarizer fallback ({item.get('title', '')[:40]}): {exc}", file=sys.stderr)
+            return None
+    return None
 
 
 def summarize_verified_item(item: dict, section_hint: str, date_label: str):

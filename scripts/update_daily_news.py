@@ -467,12 +467,13 @@ def split_paragraphs(desc: str, title: str, source_name: str, date_label: str):
 def apply_item(article: dict, item: dict, date_label: str, photo_slot: str = None, prefer_person: bool = False):
     prev_source_url = article.get("sourceUrl", "")
     prev_hl = article.get("headline", "")
-    unchanged = bool(
-        prev_source_url
-        and prev_source_url == item.get("link")
-        and genz_summarizer.is_mostly_bengali(prev_hl)
-        and re.search(r"[A-Za-z]{2,}", prev_hl)
+    gemini_active = genz_summarizer.is_gemini_enabled()
+    has_target_copy = (
+        article.get("aiVersion") == "gemini-v1"
+        if gemini_active
+        else (genz_summarizer.is_mostly_bengali(prev_hl) and bool(re.search(r"[A-Za-z]{2,}", prev_hl)))
     )
+    unchanged = bool(prev_source_url and prev_source_url == item.get("link") and has_target_copy)
 
     # Always adapt every verified story into Robirekha's signature Gen-Z Bangla-English mix!
     # (Uses Gemini 2.5 Flash if GEMINI_API_KEY is set, otherwise keyless Translate + Gen-Z Blend)
@@ -483,6 +484,8 @@ def apply_item(article: dict, item: dict, date_label: str, photo_slot: str = Non
         article["deck"] = ai_copy["deck"]
         article["paragraphs"] = ai_copy["paragraphs"]
         article["highlights"] = ai_copy["highlights"]
+        if ai_copy.get("engine") == "gemini":
+            article["aiVersion"] = "gemini-v1"
     elif not unchanged:
         article["headline"] = item["title"]
         body = item["desc"] if item["desc"] else item["title"]
