@@ -4,25 +4,25 @@
    Network-first for HTML & JSON freshness with offline fallback.
    ========================================================= */
 
-const CACHE_NAME = 'robirekha-202701011324-88ce83';
+const CACHE_NAME = 'robirekha-202701011336-72ef03';
 const MAX_CACHE_ITEMS = 64;
 
 const CORE_ASSETS = [
   './',
   './index.html',
-  './fonts/fonts.css?v=202701011324-88ce83',
+  './fonts/fonts.css?v=202701011336-72ef03',
   './fonts/noto-serif-bengali-var-bengali.woff2',
   './fonts/noto-serif-bengali-var-latin.woff2',
   './fonts/hind-siliguri-500-bengali.woff2',
   './fonts/hind-siliguri-500-latin.woff2',
   './fonts/hind-siliguri-700-bengali.woff2',
   './fonts/hind-siliguri-700-latin.woff2',
-  './styles.min.css?v=202701011324-88ce83',
-  './articles.min.js?v=202701011324-88ce83',
-  './app.min.js?v=202701011324-88ce83',
+  './styles.min.css?v=202701011336-72ef03',
+  './articles.min.js?v=202701011336-72ef03',
+  './app.min.js?v=202701011336-72ef03',
   './manifest.json',
   './icons/favicon.svg',
-  './images/p1_hero-sm.webp?v=202701011324-88ce83'
+  './images/p1_hero-sm.webp?v=202701011336-72ef03'
 ];
 
 async function trimCache(cache) {

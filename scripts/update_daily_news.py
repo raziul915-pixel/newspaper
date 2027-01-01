@@ -1,16 +1,21 @@
 #!/usr/bin/env python3
 """
-রবিরেখা (Robirekha) — Automated 8-Hour Verified News, Photos & Weather Updater
-Runs automatically on GitHub Actions every 8 hours (06:00 AM, 02:00 PM, 10:00 PM BST).
-Refreshes all 4 pages, Top Highlights, matching editorial photos (from the verified
-source paper's RSS feed OR official Wikipedia/Wikimedia portraits when a person is
-named), and live 8-hour Dhaka Weather.
+রবিরেখা (Robirekha) — Automated 8-Hour Verified News, Photos & Weather Updater (v4.0)
+Tier 1: Multi-source round-robin diversity, fuzzy near-duplicate removal, <pubDate>
+        freshness sorting, og:image photo extraction, aspect-ratio filtering, lean
+        skip-unchanged image updates, Special CSE Report auto-rotation.
+Tier 2: Optional zero-hallucination Gen-Z Bangla-English Gemini API summarizer
+        (when GEMINI_API_KEY is configured, with seamless RSS fallback).
+Tier 3: Optional Cloudflare R2 media upload hook + strict post-build verification.
 """
 
 import argparse
 import datetime
+import email.utils
+import html as html_lib
 import io
 import json
+import os
 import re
 import subprocess
 import sys
@@ -25,6 +30,9 @@ except ImportError:
     Image = None
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import genz_summarizer  # noqa: E402
+
 DATA_DIR = ROOT / "data"
 ARCHIVE_DIR = DATA_DIR / "archive"
 IMAGES_DIR = ROOT / "images"
@@ -49,7 +57,7 @@ VERIFIED_RSS_ALLOWLIST = {
             "name": "প্রথম আলো",
             "url": "https://www.prothomalo.com/feed/",
             "path_allow": ("/business/", "/bangladesh/"),
-            "min_desc": 20,
+            "min_desc": 25,
         },
         {
             "name": "বিবিসি নিউজ বাংলা",
@@ -59,13 +67,18 @@ VERIFIED_RSS_ALLOWLIST = {
     ],
     "international": [
         {"name": "BBC World News", "url": "https://feeds.bbci.co.uk/news/world/rss.xml", "min_desc": 20},
-        {"name": "The Guardian", "url": "https://www.theguardian.com/world/rss", "min_desc": 20},
         {"name": "Al Jazeera", "url": "https://www.aljazeera.com/xml/rss/all.xml", "min_desc": 20},
+        {"name": "The Guardian", "url": "https://www.theguardian.com/world/rss", "min_desc": 20},
     ],
     "cse": [
         {"name": "BBC Technology", "url": "https://feeds.bbci.co.uk/news/technology/rss.xml", "min_desc": 20},
         {"name": "MIT Technology Review", "url": "https://www.technologyreview.com/feed/", "min_desc": 20},
         {"name": "IEEE Spectrum", "url": "https://spectrum.ieee.org/feeds/feed.rss", "min_desc": 20},
+    ],
+    "special_cse": [
+        {"name": "MIT Technology Review", "url": "https://www.technologyreview.com/feed/", "min_desc": 30},
+        {"name": "IEEE Spectrum", "url": "https://spectrum.ieee.org/feeds/feed.rss", "min_desc": 30},
+        {"name": "BBC Technology", "url": "https://feeds.bbci.co.uk/news/technology/rss.xml", "min_desc": 30},
     ],
 }
 
@@ -77,7 +90,8 @@ ALLOWED_LINK_DOMAINS = {
 
 ALLOWED_IMAGE_HOSTS = {
     "media.prothomalo.com", "ichef.bbci.co.uk", "i.guim.co.uk",
-    "upload.wikimedia.org", "www.aljazeera.com", "wp.technologyreview.com",
+    "upload.wikimedia.org", "www.aljazeera.com", "aljazeera.com",
+    "wp.technologyreview.com", "technologyreview.com",
     "spectrum.ieee.org", "tds-images.thedailystar.net",
 }
 
@@ -111,6 +125,7 @@ BN_MONTHS = [
 ]
 BN_DAYS = ["সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার", "রবিবার"]
 BN_DIGITS = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
+STOPWORDS = {"the", "and", "for", "with", "from", "that", "this", "after", "over", "into", "says", "র", "এর", "ও", "এ", "থেকে", "নিয়ে", "করে"}
 
 
 def to_bn(val) -> str:
@@ -118,8 +133,32 @@ def to_bn(val) -> str:
 
 
 def strip_html(text: str) -> str:
-    text = re.sub(r"<[^>]+>", " ", text or "")
+    text = html_lib.unescape(text or "")
+    text = re.sub(r"<[^>]+>", " ", text)
     return re.sub(r"\s+", " ", text).strip()
+
+
+def normalize_tokens(title: str) -> set:
+    clean = re.sub(r"[^\w\u0980-\u09FF\s]", " ", (title or "").lower())
+    return {w for w in clean.split() if len(w) > 1 and w not in STOPWORDS}
+
+
+def is_near_duplicate(title: str, existing_titles: list) -> bool:
+    """Reject exact or fuzzy near-duplicate headlines (e.g. 'পদ্মা ব্যাংক কীভাবে ডুবল' vs 'যেভাবে ডুবল')."""
+    t_norm = re.sub(r"\s+", " ", (title or "").strip().lower())
+    toks = normalize_tokens(title)
+    for prev in existing_titles:
+        if t_norm == re.sub(r"\s+", " ", prev.strip().lower()):
+            return True
+        prev_toks = normalize_tokens(prev)
+        if not toks or not prev_toks:
+            continue
+        inter = len(toks & prev_toks)
+        union = len(toks | prev_toks)
+        smaller = min(len(toks), len(prev_toks))
+        if (union and inter / union >= 0.45) or (smaller >= 3 and inter / smaller >= 0.65):
+            return True
+    return False
 
 
 def is_verified_url(url: str) -> bool:
@@ -132,14 +171,40 @@ def is_verified_url(url: str) -> bool:
 
 def is_allowed_image_url(url: str) -> bool:
     try:
-        host = (urllib.parse.urlparse(url).hostname or "").lower()
+        u = urllib.parse.urlparse(url)
+        host = (u.hostname or "").lower()
+        path_low = (u.path or "").lower()
+        if any(bad in path_low for bad in ("logo", "favicon", "default-share", "placeholder", "sprite")):
+            return False
         return any(host == d or host.endswith("." + d) for d in ALLOWED_IMAGE_HOSTS)
     except Exception:
         return False
 
 
+def parse_pub_timestamp(item_el) -> float:
+    """Parse RFC-2822 or ISO-8601 publication date for freshness sorting (newest first)."""
+    for tag in ("pubDate", "{http://purl.org/dc/elements/1.1/}date", "published", "updated"):
+        raw = (item_el.findtext(tag) or "").strip()
+        if not raw:
+            continue
+        try:
+            dt = email.utils.parsedate_to_datetime(raw)
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=datetime.timezone.utc)
+            return dt.timestamp()
+        except Exception:
+            pass
+        try:
+            dt = datetime.datetime.fromisoformat(raw.replace("Z", "+00:00"))
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=datetime.timezone.utc)
+            return dt.timestamp()
+        except Exception:
+            pass
+    return 0.0
+
+
 def upgrade_rss_image_url(url: str) -> str:
-    """Upgrade low-res BBC/Prothom Alo RSS thumbnails to crisp high-res editorial photos."""
     if not url:
         return ""
     if "ichef.bbci.co.uk" in url:
@@ -157,13 +222,44 @@ def extract_rss_image(item_el) -> str:
         u = (el.attrib.get("url") or el.attrib.get("href") or "").strip()
         if not u.startswith("http"):
             continue
-        if tag.endswith("content") and ("image" in (el.attrib.get("medium", "") + el.attrib.get("type", "")).lower() or re.search(r"\.(jpe?g|png|webp)(\?|$)", u, re.I)):
+        if tag.endswith("content") and (
+            "image" in (el.attrib.get("medium", "") + el.attrib.get("type", "")).lower()
+            or re.search(r"\.(jpe?g|png|webp)(\?|$)", u, re.I)
+        ):
             best = u
         elif tag.endswith("enclosure") and "image" in (el.attrib.get("type", "")).lower():
             best = best or u
         elif tag.endswith("thumbnail"):
             thumb = thumb or u
     return upgrade_rss_image_url(best or thumb)
+
+
+def fetch_article_og_image(article_url: str) -> str:
+    """Tier-1 fallback: extract <meta property="og:image"> from verified article HTML
+    when the RSS feed omits media tags (unlocks Al Jazeera & MIT Tech Review photos!)."""
+    if not is_verified_url(article_url):
+        return ""
+    try:
+        req = urllib.request.Request(
+            article_url,
+            headers={"User-Agent": "Mozilla/5.0 (compatible; RobirekhaVerifiedBot/4.0; +https://robirekha.pages.dev/)"},
+        )
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            head_chunk = resp.read(36_000).decode("utf-8", errors="ignore")
+        patterns = [
+            r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\'](https?://[^"\']+)["\']',
+            r'<meta[^>]+content=["\'](https?://[^"\']+)["\'][^>]+property=["\']og:image["\']',
+            r'<meta[^>]+name=["\']twitter:image["\'][^>]+content=["\'](https?://[^"\']+)["\']',
+        ]
+        for pat in patterns:
+            m = re.search(pat, head_chunk, re.I)
+            if m:
+                candidate = upgrade_rss_image_url(html_lib.unescape(m.group(1).strip()))
+                if is_allowed_image_url(candidate):
+                    return candidate
+    except Exception:
+        pass
+    return ""
 
 
 def detect_person_wiki_title(text: str):
@@ -182,14 +278,13 @@ def fetch_wikipedia_portrait_url(wiki_title: str) -> str:
     try:
         req = urllib.request.Request(
             api_url,
-            headers={"User-Agent": "RobirekhaVerifiedBot/3.2 (https://robirekha.pages.dev/)"},
+            headers={"User-Agent": "RobirekhaVerifiedBot/4.0 (https://robirekha.pages.dev/)"},
         )
         data = json.loads(urllib.request.urlopen(req, timeout=10).read().decode("utf-8"))
         orig = (data.get("originalimage") or {}).get("source") or ""
         thumb = (data.get("thumbnail") or {}).get("source") or ""
         candidate = thumb if thumb else orig
         if candidate and is_allowed_image_url(candidate):
-            # Prefer ~800px thumb from Wikimedia rather than huge 10MB originals
             candidate = re.sub(r"/\d+px-", "/800px-", candidate)
             return candidate
     except Exception as exc:
@@ -197,11 +292,16 @@ def fetch_wikipedia_portrait_url(wiki_title: str) -> str:
     return ""
 
 
-def download_and_save_slot_photo(slot_base: str, item: dict, prefer_person: bool = False):
-    """Download a verified editorial photo (from source paper RSS or Wikipedia portrait if a
-    person is named) and save optimized .jpg, .webp (960w), and -sm.webp (440w) locally."""
+def download_and_save_slot_photo(slot_base: str, item: dict, prefer_person: bool = False, unchanged: bool = False):
+    """Download a verified editorial photo (RSS media -> og:image -> Wikipedia portrait),
+    validate aspect ratio & resolution, and save optimized .jpg, .webp, and -sm.webp."""
     if Image is None or not item:
         return False, ""
+
+    # Lean Git check: if story headline didn't change and optimized WebP already exists, skip re-encoding!
+    if unchanged and (IMAGES_DIR / f"{slot_base}-sm.webp").exists() and (IMAGES_DIR / f"{slot_base}.webp").exists():
+        print(f"  [photo] {slot_base} unchanged — skipped re-encode")
+        return True, f"ছবি: {item.get('sourceName', 'Verified Source')}"
 
     text_blob = f"{item.get('title', '')} {item.get('desc', '')}"
     wiki_person = detect_person_wiki_title(text_blob)
@@ -212,15 +312,21 @@ def download_and_save_slot_photo(slot_base: str, item: dict, prefer_person: bool
         wiki_url = fetch_wikipedia_portrait_url(wiki_person)
         if wiki_url:
             candidates.append((wiki_url, f"প্রতিকৃতি: Wikimedia Commons ({wiki_person.replace('_', ' ')})"))
+
     if rss_img and is_allowed_image_url(rss_img):
         candidates.append((rss_img, f"ছবি: {item.get('sourceName', 'Verified Source')}"))
+    else:
+        og_img = fetch_article_og_image(item.get("link", ""))
+        if og_img:
+            candidates.append((og_img, f"ছবি: {item.get('sourceName', 'Verified Source')}"))
+
     if not prefer_person and wiki_person:
         wiki_url = fetch_wikipedia_portrait_url(wiki_person)
         if wiki_url:
             candidates.append((wiki_url, f"প্রতিকৃতি: Wikimedia Commons ({wiki_person.replace('_', ' ')})"))
 
     headers = {
-        "User-Agent": "Mozilla/5.0 (compatible; RobirekhaVerifiedBot/3.2; +https://robirekha.pages.dev/)",
+        "User-Agent": "Mozilla/5.0 (compatible; RobirekhaVerifiedBot/4.0; +https://robirekha.pages.dev/)",
         "Accept": "image/webp,image/jpeg,image/png,*/*;q=0.8",
     }
 
@@ -228,10 +334,13 @@ def download_and_save_slot_photo(slot_base: str, item: dict, prefer_person: bool
         try:
             req = urllib.request.Request(url, headers=headers)
             raw = urllib.request.urlopen(req, timeout=14).read()
-            if len(raw) < 4000 or len(raw) > 12_000_000:
+            if len(raw) < 4500 or len(raw) > 12_000_000:
                 continue
             im = Image.open(io.BytesIO(raw))
-            if im.width < 260 or im.height < 150:
+            w, h = im.size
+            ratio = w / max(h, 1)
+            # Reject tiny thumbnails and awkward tall screenshots / ultra-wide banners
+            if w < 280 or h < 150 or ratio < 0.55 or ratio > 2.4:
                 continue
             im = im.convert("RGB")
 
@@ -255,11 +364,16 @@ def download_and_save_slot_photo(slot_base: str, item: dict, prefer_person: bool
     return False, ""
 
 
-def fetch_verified_rss(sources, limit=6, exclude_titles=None):
-    items = []
-    seen_titles = set(exclude_titles or ())
-    headers = {"User-Agent": "RobirekhaVerifiedBot/3.2 (+https://robirekha.pages.dev/)"}
+def fetch_verified_rss(sources, limit=6, exclude_titles=None, max_age_hours=72):
+    """Multi-source round-robin RSS fetcher with <pubDate> freshness sorting and
+    fuzzy near-duplicate removal so every page blends multiple verified publications."""
+    now_ts = datetime.datetime.now(datetime.timezone.utc).timestamp()
+    min_fresh_ts = now_ts - max_age_hours * 3600
+    headers = {"User-Agent": "RobirekhaVerifiedBot/4.0 (+https://robirekha.pages.dev/)"}
+
+    per_source_buckets = []
     for src in sources:
+        bucket = []
         try:
             req = urllib.request.Request(src["url"], headers=headers)
             with urllib.request.urlopen(req, timeout=14) as resp:
@@ -273,25 +387,48 @@ def fetch_verified_rss(sources, limit=6, exclude_titles=None):
                 link = (item.findtext("link") or "").strip()
                 if not (title and link and is_verified_url(link)):
                     continue
-                if title in seen_titles:
-                    continue
                 if path_allow and not any(seg in link for seg in path_allow):
                     continue
                 if min_desc and len(desc) < min_desc:
                     continue
-                seen_titles.add(title)
-                items.append({
+                pub_ts = parse_pub_timestamp(item)
+                bucket.append({
                     "title": title,
-                    "desc": desc[:420],
+                    "desc": desc[:450],
                     "link": link,
                     "sourceName": src["name"],
                     "imageUrl": extract_rss_image(item),
+                    "pubTs": pub_ts,
                 })
-                if len(items) >= limit:
-                    return items
+            # Prefer fresh stories within max_age_hours, sorted newest-first
+            fresh = [x for x in bucket if x["pubTs"] >= min_fresh_ts]
+            ordered = sorted(fresh if fresh else bucket, key=lambda x: x["pubTs"], reverse=True)
+            if ordered:
+                per_source_buckets.append(ordered)
         except Exception as exc:
             print(f"[warn] Verified feed skipped ({src['url']}): {exc}", file=sys.stderr)
-    return items
+
+    # Round-robin across all verified sources with fuzzy near-duplicate protection
+    chosen = []
+    seen_titles = list(exclude_titles or [])
+    cursors = [0] * len(per_source_buckets)
+    while len(chosen) < limit:
+        progressed = False
+        for b_idx, bucket in enumerate(per_source_buckets):
+            while cursors[b_idx] < len(bucket):
+                cand = bucket[cursors[b_idx]]
+                cursors[b_idx] += 1
+                if is_near_duplicate(cand["title"], seen_titles):
+                    continue
+                seen_titles.append(cand["title"])
+                chosen.append(cand)
+                progressed = True
+                break
+            if len(chosen) >= limit:
+                break
+        if not progressed:
+            break
+    return chosen
 
 
 def format_bn_date(dt: datetime.date):
@@ -323,29 +460,46 @@ def split_paragraphs(desc: str, title: str, source_name: str, date_label: str):
         p2 = " ".join(sentences[mid:])
         p3 = f"বিস্তারিত পূর্ণাঙ্গ প্রতিবেদনটি সরাসরি যাচাইকৃত মূল সূত্র {source_name}-এ ({date_label}) প্রকাশিত হয়েছে। উপরের '✓ Source ↗' লিঙ্কে ক্লিক করে মূল প্রতিবেদন পড়ুন।"
         return [p1, p2, p3]
-    p2 = f"এই সংবাদটি {date_label} তারিখে যাচাইকৃত আন্তর্জাতিক/জাতীয় সংবাদমাধ্যম {source_name}-এর সর্বশেষ ফিড থেকে সংগৃহীত। বিস্তারিত জানতে উপরের '✓ Source ↗' লিঙ্কে ক্লিক করুন।"
+    p2 = f"এই সংবাদটি {date_label} তারিখে যাচাইকৃত সংবাদমাধ্যম {source_name}-এর সর্বশেষ ফিড থেকে সংগৃহীত। বিস্তারিত জানতে উপরের '✓ Source ↗' লিঙ্কে ক্লিক করুন।"
     return [body, p2]
 
 
 def apply_item(article: dict, item: dict, date_label: str, photo_slot: str = None, prefer_person: bool = False):
-    article["headline"] = item["title"]
-    body = item["desc"] if item["desc"] else item["title"]
-    article["deck"] = body[:220] + ("…" if len(body) > 220 else "")
-    article["paragraphs"] = split_paragraphs(body, item["title"], item["sourceName"], date_label)
-    article["highlights"] = [
-        f"Verified Source: {item['sourceName']} ({date_label})",
-        body[:160] + ("…" if len(body) > 160 else ""),
-    ]
+    prev_source_url = article.get("sourceUrl", "")
+    unchanged = bool(prev_source_url and prev_source_url == item.get("link"))
+
+    # Tier 2: Optional Gen-Z Bangla-English Gemini summarizer (skipped if unchanged or GEMINI_API_KEY unset)
+    ai_copy = None
+    if not unchanged and genz_summarizer.is_enabled():
+        ai_copy = genz_summarizer.summarize_verified_item(item, article.get("section", "News"), date_label)
+
+    if ai_copy:
+        article["headline"] = ai_copy["headline"]
+        article["deck"] = ai_copy["deck"]
+        article["paragraphs"] = ai_copy["paragraphs"]
+        article["highlights"] = ai_copy["highlights"]
+    else:
+        article["headline"] = item["title"]
+        body = item["desc"] if item["desc"] else item["title"]
+        article["deck"] = body[:220] + ("…" if len(body) > 220 else "")
+        article["paragraphs"] = split_paragraphs(body, item["title"], item["sourceName"], date_label)
+        article["highlights"] = [
+            f"Verified Source: {item['sourceName']} ({date_label})",
+            body[:160] + ("…" if len(body) > 160 else ""),
+        ]
+
     article["sourceName"] = item["sourceName"]
     article["sourceUrl"] = item["link"]
     article["byline"] = f"Source: {item['sourceName']}"
     article["date"] = date_label
 
     if photo_slot and article.get("image"):
-        ok, credit = download_and_save_slot_photo(photo_slot, item, prefer_person=prefer_person)
+        ok, credit = download_and_save_slot_photo(
+            photo_slot, item, prefer_person=prefer_person, unchanged=unchanged
+        )
         if ok:
-            article["caption"] = f"{item['title'][:95]} • {credit}"
-            article["imageAlt"] = item["title"][:110]
+            article["caption"] = f"{article['headline'][:95]} • {credit}"
+            article["imageAlt"] = article["headline"][:110]
         else:
             article["caption"] = f"ফাইল ছবি • সংবাদ সূত্র: {item['sourceName']} ({date_label})"
     elif article.get("image"):
@@ -375,7 +529,7 @@ def fetch_dhaka_weather_8h():
         "&timezone=Asia%2FDhaka&past_days=1&forecast_days=2"
     )
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "RobirekhaVerifiedBot/3.2"})
+        req = urllib.request.Request(url, headers={"User-Agent": "RobirekhaVerifiedBot/4.0"})
         raw = json.loads(urllib.request.urlopen(req, timeout=14).read().decode("utf-8"))
         cur = raw.get("current") or {}
         hr = raw.get("hourly") or {}
@@ -462,24 +616,36 @@ def main():
 
     prev_date = latest["meta"]["date"]
 
-    # Fetch deduplicated verified feeds for all 4 pages
-    used_titles = set()
+    # Tier 1: Multi-source round-robin + fuzzy near-duplicate filtering across ALL 4 pages!
+    used_titles = []
     front_items = fetch_verified_rss(VERIFIED_RSS_ALLOWLIST["bd_front"], limit=5, exclude_titles=used_titles)
-    used_titles.update(x["title"] for x in front_items)
+    used_titles.extend(x["title"] for x in front_items)
 
     nat_items = fetch_verified_rss(VERIFIED_RSS_ALLOWLIST["national"], limit=6, exclude_titles=used_titles)
-    used_titles.update(x["title"] for x in nat_items)
+    used_titles.extend(x["title"] for x in nat_items)
 
     intl_items = fetch_verified_rss(VERIFIED_RSS_ALLOWLIST["international"], limit=5, exclude_titles=used_titles)
-    used_titles.update(x["title"] for x in intl_items)
+    used_titles.extend(x["title"] for x in intl_items)
 
     cse_items = fetch_verified_rss(VERIFIED_RSS_ALLOWLIST["cse"], limit=5, exclude_titles=used_titles)
+    used_titles.extend(x["title"] for x in cse_items)
 
-    print(f"Now (BST): {now_bst.isoformat(timespec='seconds')} | {slot_label}")
-    print(f"Verified items -> front={len(front_items)}, national={len(nat_items)}, intl={len(intl_items)}, cse={len(cse_items)}")
-    for group, arr in [("front", front_items), ("national", nat_items), ("international", intl_items), ("cse", cse_items)]:
+    special_items = fetch_verified_rss(VERIFIED_RSS_ALLOWLIST["special_cse"], limit=1, exclude_titles=used_titles)
+
+    print(f"Now (BST): {now_bst.isoformat(timespec='seconds')} | {slot_label} | Gen-Z AI: {genz_summarizer.is_enabled()}")
+    print(
+        f"Verified items -> front={len(front_items)}, national={len(nat_items)}, "
+        f"intl={len(intl_items)}, cse={len(cse_items)}, special={len(special_items)}"
+    )
+    for group, arr in [
+        ("front", front_items),
+        ("national", nat_items),
+        ("international", intl_items),
+        ("cse", cse_items),
+        ("special", special_items),
+    ]:
         for x in arr:
-            img_flag = "IMG" if x.get("imageUrl") else "---"
+            img_flag = "IMG" if x.get("imageUrl") else "OG?"
             print(f"  [{group}|{img_flag}] {x['sourceName']} -> {x['title'][:66]}")
 
     if args.dry_run:
@@ -523,11 +689,10 @@ def main():
         editions["editions"] = new_entries[:15]
         editions_path.write_text(json.dumps(editions, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    # 2. Every 8-hour cycle: refresh ALL 4 PAGES + MATCHING NEWS/PERSON PHOTOS!
+    # 2. Every 8-hour cycle: refresh ALL 4 PAGES + SPECIAL REPORT + MATCHING PHOTOS!
     latest["meta"]["updatedAt"] = now_bst.isoformat(timespec="seconds")
     latest["meta"]["lastUpdatedLabel"] = slot_label
 
-    # Page 1: Front Page headlines + Hero photo
     p1_slots = [
         ("p1-lead-unity", "p1_hero"),
         ("p1-border-diplomacy", None),
@@ -539,7 +704,10 @@ def main():
         if key in latest["articles"]:
             apply_item(latest["articles"][key], item, date_label, photo_slot=photo_slot)
 
-    # Page 2: National Lead + Sub-stories + Photos + Briefs
+    # Auto-rotate Page 1 Right-Column Special CSE Deep-Dive Report!
+    if special_items and "p1-special-cse" in latest["articles"]:
+        apply_item(latest["articles"]["p1-special-cse"], special_items[0], date_label, photo_slot="p1_interview")
+
     p2_slots = [
         ("p2-trillion-roadmap", "p2_national_lead"),
         ("p2-gas-wells", "p2_national_energy"),
@@ -552,7 +720,6 @@ def main():
         if key in latest["articles"]:
             apply_item(latest["articles"][key], item, date_label, photo_slot=photo_slot)
 
-    # Page 3: International Lead + Sub-stories + Photos + World Snapshot
     p3_slots = [
         ("p3-russia-ukraine", "p3_intl_lead"),
         ("p3-cuba-us", None),
@@ -569,7 +736,6 @@ def main():
             for item in intl_items[:3]
         ]
 
-    # Page 4: CSE & Technology Lead + Sub-stories + Photos + Tech Snapshot
     p4_slots = [
         ("p4-agentic-quantum", "p4_cse_ai"),
         ("p4-bd-cse-career", "p4_cse_bd"),
@@ -584,23 +750,22 @@ def main():
             for item in cse_items[:3]
         ]
 
-    # Sync Page 1 Skybox 4 Cards + Left/Right Promo Photos (preferring named-person portrait on Left!)
+    # Sync Page 1 Skybox 4 Cards + Left/Right Promo Photos (distinct sources/people!)
     sky = latest.get("skybox") or {}
     cards = sky.get("cards") or []
     if len(cards) >= 4:
         if nat_items:
-            cards[0]["title"] = short_card_title(nat_items[0]["title"])
+            cards[0]["title"] = short_card_title(latest["articles"]["p2-trillion-roadmap"]["headline"])
         if intl_items:
-            cards[1]["title"] = short_card_title(intl_items[0]["title"])
+            cards[1]["title"] = short_card_title(latest["articles"]["p3-russia-ukraine"]["headline"])
         if cse_items:
-            cards[2]["title"] = short_card_title(cse_items[0]["title"])
+            cards[2]["title"] = short_card_title(latest["articles"]["p4-agentic-quantum"]["headline"])
         if len(front_items) >= 2:
-            cards[3]["title"] = short_card_title(front_items[1]["title"])
+            cards[3]["title"] = short_card_title(latest["articles"]["p1-border-diplomacy"]["headline"])
             cards[3]["section"] = "Front Page"
             cards[3]["pageRef"] = "১"
             cards[3]["openArticle"] = "p1-border-diplomacy"
 
-    # Update Left Skybox Promo Photo: pick first story mentioning a named person (or Front #2)
     all_fresh = front_items + intl_items + nat_items + cse_items
     person_item = next((x for x in all_fresh if detect_person_wiki_title(f"{x['title']} {x['desc']}")), None)
     left_candidate = person_item or (front_items[1] if len(front_items) >= 2 else (front_items[0] if front_items else None))
@@ -610,7 +775,6 @@ def main():
             sky["leftPhoto"]["alt"] = left_candidate["title"][:90]
             sky["leftPhoto"]["title"] = f"{left_candidate['title'][:90]} ({cred_l})"
 
-    # Update Right Skybox Promo Photo from a distinct CSE/Tech or World story (never duplicate same person!)
     left_person = detect_person_wiki_title(f"{left_candidate['title']} {left_candidate['desc']}") if left_candidate else None
     right_pool = [
         x for x in (cse_items + intl_items)
@@ -632,6 +796,10 @@ def main():
 
     # 3. Rebuild per-article SEO share pages, sitemap.xml, minified JS/CSS & versioned cache tokens
     subprocess.run([sys.executable, str(ROOT / "scripts" / "build_edition.py")], check=True)
+
+    # 4. Tier 3 optional R2 upload hook (runs cleanly only if R2_* env vars are configured)
+    if os.environ.get("R2_BUCKET") and os.environ.get("R2_ENDPOINT"):
+        subprocess.run([sys.executable, str(ROOT / "scripts" / "r2_sync.py")], check=True)
 
 
 if __name__ == "__main__":

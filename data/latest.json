@@ -6,34 +6,34 @@
     "date": "2027-01-01",
     "issueNumber": 1,
     "issueLabel": "Vol. 27, Issue 01",
-    "updatedAt": "2027-01-01T13:24:11+06:00",
-    "lastUpdatedLabel": "Morning Update • 1:24 PM BST",
-    "imgVersion": "202701011324-88ce83"
+    "updatedAt": "2027-01-01T13:36:28+06:00",
+    "lastUpdatedLabel": "Morning Update • 1:36 PM BST",
+    "imgVersion": "202701011336-72ef03"
   },
   "skybox": {
     "leftPhoto": {
       "base": "images/p1_promo_left",
       "width": 514,
       "height": 690,
-      "alt": "Trump raises US auto tariffs on Canada in trade war escalation",
-      "title": "Trump raises US auto tariffs on Canada in trade war escalation (ছবি: BBC World News)"
+      "alt": "কানাডার গাড়ির ওপর কেন শুল্ক বাড়ালেন ট্রাম্প?",
+      "title": "কানাডার গাড়ির ওপর কেন শুল্ক বাড়ালেন ট্রাম্প? (ছবি: বিবিসি নিউজ বাংলা)"
     },
     "rightPhoto": {
       "base": "images/p1_promo_right",
       "width": 640,
       "height": 426,
-      "alt": "Woolworths says cyber-attack cost the Australian supermarket giant $647m",
-      "title": "Woolworths says cyber-attack cost the Australian supermarket giant $647m (ছবি: BBC Technology)"
+      "alt": "How Copenhagen charts a path forward for clean shipping",
+      "title": "How Copenhagen charts a path forward for clean shipping (ছবি: MIT Technology Review)"
     },
     "cards": [
       {
-        "title": "পদ্মা ব্যাংক কীভাবে ডুবল",
+        "title": "৪০ কোটি টাকা মূল্যের ১৫ লাখ করোনার টিকা নষ্ট হলো",
         "section": "National",
         "pageRef": "২",
         "goPage": 2
       },
       {
-        "title": "At least 60 dead after avalanche buries Kashmir village",
+        "title": "Trump raises US auto tariffs on Canada in trade war escalation",
         "section": "World",
         "pageRef": "৩",
         "goPage": 3
@@ -45,7 +45,7 @@
         "goPage": 4
       },
       {
-        "title": "৪০ কোটি টাকা মূল্যের ১৫ লাখ করোনার টিকা নষ্ট হলো",
+        "title": "ভারত-শাসিত কাশ্মীরে তুষারধসে ৬৫ জনের মৃত্যু, বিপর্যয়ের খবর পেতে কেন এত…",
         "section": "Front Page",
         "pageRef": "১",
         "openArticle": "p1-border-diplomacy"
@@ -81,15 +81,15 @@
   "p3WorldSnapshot": [
     {
       "label": "BBC World News",
-      "text": "At least 60 dead after avalanche buries Kashmir village"
-    },
-    {
-      "label": "BBC World News",
       "text": "Trump raises US auto tariffs on Canada in trade war escalation"
     },
     {
-      "label": "BBC World News",
-      "text": "'The toughest year for Cubans' - BBC reports from Havana"
+      "label": "Al Jazeera",
+      "text": "Wembanyama makes San Antonio Spurs history in win over Charlotte Hornets"
+    },
+    {
+      "label": "The Guardian",
+      "text": "Record numbers sought help with energy debt in 2026, says Citizens Advice"
     }
   ],
   "p4TechSnapshot": [
@@ -98,12 +98,12 @@
       "text": "Trump signs legislation to ban Chinese cars from US market"
     },
     {
-      "label": "BBC Technology",
-      "text": "Woolworths says cyber-attack cost the Australian supermarket giant $647m"
+      "label": "MIT Technology Review",
+      "text": "How Copenhagen charts a path forward for clean shipping"
     },
     {
-      "label": "BBC Technology",
-      "text": "Snapchat owner agrees to pay up to $500m in US child safety settlement"
+      "label": "IEEE Spectrum",
+      "text": "Engineer Turns Basic Computer Science Into a Family Board Game"
     }
   ],
   "p4CseSkills": [
@@ -139,38 +139,159 @@
       "page": 1,
       "readTime": "৩ min read",
       "sourceName": "প্রথম আলো",
-      "sourceUrl": "https://www.prothomalo.com/bangladesh/district/84dlxw07vm",
-      "headline": "ধর্মমন্ত্রীর উপস্থিতিতে হেফাজত আমিরের কাছে ক্ষমা চাইলেন সংসদ সদস্য সরোয়ার আলমগীর",
-      "deck": "সংসদ সদস্য সরোয়ার আলমগীর যখন বাবুনগর মাদ্রাসায় বৈঠকে বসার জন্য আসছিলেন, তখন হেফাজতে ইসলাম বাংলাদেশের কিছু কর্মী ‘ভুয়া’ ‘ভুয়া’ স্লোগান দিতে থাকেন।",
+      "sourceUrl": "https://www.prothomalo.com/bangladesh/district/jxcqua0s8t",
+      "headline": "গোপালগঞ্জে খুলছে দোকানপাট, সড়কে ফিরেছে যানবাহন, জনজীবনে স্বস্তি",
+      "deck": "কার্যক্রম নিষিদ্ধ আওয়ামী লীগের ডাকা টানা লকডাউন ও অবরোধ কর্মসূচির পর ধীরে ধীরে স্বাভাবিক হচ্ছে গোপালগঞ্জের জনজীবন। শহরের সড়কে বেড়েছে যানবাহন ও মানুষের চলাচল। খুলতে শুরু করেছে দোকানপাট ও বিপণিবিতান। কর্মচাঞ্চল্য ফিরছে বিভ…",
       "byline": "Source: প্রথম আলো",
       "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
       "image": "images/p1_hero.jpg",
       "imageBase": "images/p1_hero",
       "imageWidth": 1100,
       "imageHeight": 681,
-      "imageAlt": "ধর্মমন্ত্রীর উপস্থিতিতে হেফাজত আমিরের কাছে ক্ষমা চাইলেন সংসদ সদস্য সরোয়ার আলমগীর",
-      "caption": "ধর্মমন্ত্রীর উপস্থিতিতে হেফাজত আমিরের কাছে ক্ষমা চাইলেন সংসদ সদস্য সরোয়ার আলমগীর • ছবি: প্রথম আলো",
+      "imageAlt": "গোপালগঞ্জে খুলছে দোকানপাট, সড়কে ফিরেছে যানবাহন, জনজীবনে স্বস্তি",
+      "caption": "গোপালগঞ্জে খুলছে দোকানপাট, সড়কে ফিরেছে যানবাহন, জনজীবনে স্বস্তি • ছবি: প্রথম আলো",
       "highlights": [
         "Verified Source: প্রথম আলো (শুক্রবার, ১ জানুয়ারি ২০২৭)",
-        "সংসদ সদস্য সরোয়ার আলমগীর যখন বাবুনগর মাদ্রাসায় বৈঠকে বসার জন্য আসছিলেন, তখন হেফাজতে ইসলাম বাংলাদেশের কিছু কর্মী ‘ভুয়া’ ‘ভুয়া’ স্লোগান দিতে থাকেন।"
+        "কার্যক্রম নিষিদ্ধ আওয়ামী লীগের ডাকা টানা লকডাউন ও অবরোধ কর্মসূচির পর ধীরে ধীরে স্বাভাবিক হচ্ছে গোপালগঞ্জের জনজীবন। শহরের সড়কে বেড়েছে যানবাহন ও মানুষের চলাচল। খু…"
       ],
       "paragraphs": [
-        "সংসদ সদস্য সরোয়ার আলমগীর যখন বাবুনগর মাদ্রাসায় বৈঠকে বসার জন্য আসছিলেন, তখন হেফাজতে ইসলাম বাংলাদেশের কিছু কর্মী ‘ভুয়া’ ‘ভুয়া’ স্লোগান দিতে থাকেন।",
-        "এই সংবাদটি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে যাচাইকৃত আন্তর্জাতিক/জাতীয় সংবাদমাধ্যম প্রথম আলো-এর সর্বশেষ ফিড থেকে সংগৃহীত। বিস্তারিত জানতে উপরের '✓ Source ↗' লিঙ্কে ক্লিক করুন।"
+        "কার্যক্রম নিষিদ্ধ আওয়ামী লীগের ডাকা টানা লকডাউন ও অবরোধ কর্মসূচির পর ধীরে ধীরে স্বাভাবিক হচ্ছে গোপালগঞ্জের জনজীবন। শহরের সড়কে বেড়েছে যানবাহন ও মানুষের চলাচল।",
+        "খুলতে শুরু করেছে দোকানপাট ও বিপণিবিতান। কর্মচাঞ্চল্য ফিরছে বিভিন্ন পেশার মানুষের মধ্যে।",
+        "বিস্তারিত পূর্ণাঙ্গ প্রতিবেদনটি সরাসরি যাচাইকৃত মূল সূত্র প্রথম আলো-এ (শুক্রবার, ১ জানুয়ারি ২০২৭) প্রকাশিত হয়েছে। উপরের '✓ Source ↗' লিঙ্কে ক্লিক করে মূল প্রতিবেদন পড়ুন।"
       ]
     },
     "p1-border-diplomacy": {
       "section": "Front Page • Diplomacy",
       "page": 1,
       "readTime": "২ min read",
+      "sourceName": "বিবিসি নিউজ বাংলা",
+      "sourceUrl": "https://www.bbc.com/bengali/articles/cqn00w05yg52o?at_medium=RSS&at_campaign=rss",
+      "headline": "ভারত-শাসিত কাশ্মীরে তুষারধসে ৬৫ জনের মৃত্যু, বিপর্যয়ের খবর পেতে কেন এত দেরি?",
+      "deck": "২৬ ও ২৭শে ডিসেম্বরের মধ্যবর্তী রাতে এই দুর্ঘটনা ঘটেছিল। কিন্তু যোগাযোগ ব্যবস্থা বিচ্ছিন্ন হয়ে যাওয়ায় বৃহস্পতিবার এই বিপর্যয়ের খবর সামনে আসে।",
+      "byline": "Source: বিবিসি নিউজ বাংলা",
+      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "image": "",
+      "caption": "",
+      "highlights": [
+        "Verified Source: বিবিসি নিউজ বাংলা (শুক্রবার, ১ জানুয়ারি ২০২৭)",
+        "২৬ ও ২৭শে ডিসেম্বরের মধ্যবর্তী রাতে এই দুর্ঘটনা ঘটেছিল। কিন্তু যোগাযোগ ব্যবস্থা বিচ্ছিন্ন হয়ে যাওয়ায় বৃহস্পতিবার এই বিপর্যয়ের খবর সামনে আসে।"
+      ],
+      "paragraphs": [
+        "২৬ ও ২৭শে ডিসেম্বরের মধ্যবর্তী রাতে এই দুর্ঘটনা ঘটেছিল।",
+        "কিন্তু যোগাযোগ ব্যবস্থা বিচ্ছিন্ন হয়ে যাওয়ায় বৃহস্পতিবার এই বিপর্যয়ের খবর সামনে আসে।",
+        "বিস্তারিত পূর্ণাঙ্গ প্রতিবেদনটি সরাসরি যাচাইকৃত মূল সূত্র বিবিসি নিউজ বাংলা-এ (শুক্রবার, ১ জানুয়ারি ২০২৭) প্রকাশিত হয়েছে। উপরের '✓ Source ↗' লিঙ্কে ক্লিক করে মূল প্রতিবেদন পড়ুন।"
+      ]
+    },
+    "p1-parliament-bill": {
+      "section": "Front Page • Parliament",
+      "page": 1,
+      "readTime": "২ min read",
+      "sourceName": "প্রথম আলো",
+      "sourceUrl": "https://www.prothomalo.com/bangladesh/district/loosfd3hty",
+      "headline": "হবিগঞ্জে মাইকে ঘোষণা দিয়ে দুই এলাকাবাসীর সংঘর্ষ, আহত অন্তত ৫০",
+      "deck": "রাত ১১টার দিকে মসজিদের মাইকে ঘোষণা দেওয়া হয়। এরপর উভয় পক্ষের লোকজন দেশীয় অস্ত্র ও টর্চলাইট জ্বালিয়ে সংঘর্ষে জড়িয়ে পড়েন।",
+      "byline": "Source: প্রথম আলো",
+      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "image": "",
+      "caption": "",
+      "paragraphs": [
+        "রাত ১১টার দিকে মসজিদের মাইকে ঘোষণা দেওয়া হয়।",
+        "এরপর উভয় পক্ষের লোকজন দেশীয় অস্ত্র ও টর্চলাইট জ্বালিয়ে সংঘর্ষে জড়িয়ে পড়েন।",
+        "বিস্তারিত পূর্ণাঙ্গ প্রতিবেদনটি সরাসরি যাচাইকৃত মূল সূত্র প্রথম আলো-এ (শুক্রবার, ১ জানুয়ারি ২০২৭) প্রকাশিত হয়েছে। উপরের '✓ Source ↗' লিঙ্কে ক্লিক করে মূল প্রতিবেদন পড়ুন।"
+      ],
+      "highlights": [
+        "Verified Source: প্রথম আলো (শুক্রবার, ১ জানুয়ারি ২০২৭)",
+        "রাত ১১টার দিকে মসজিদের মাইকে ঘোষণা দেওয়া হয়। এরপর উভয় পক্ষের লোকজন দেশীয় অস্ত্র ও টর্চলাইট জ্বালিয়ে সংঘর্ষে জড়িয়ে পড়েন।"
+      ]
+    },
+    "p1-parliament-watch": {
+      "section": "Front Page • Accountability",
+      "page": 1,
+      "readTime": "২ min read",
+      "sourceName": "বিবিসি নিউজ বাংলা",
+      "sourceUrl": "https://www.bbc.com/bengali/articles/c64gg9nl25g7o?at_medium=RSS&at_campaign=rss",
+      "headline": "কানাডার গাড়ির ওপর কেন শুল্ক বাড়ালেন ট্রাম্প?",
+      "deck": "কানাডায় তৈরি যানবাহনের ওপর যুক্তরাষ্ট্রের নতুন করে ১০ শতাংশ শুল্ক বৃদ্ধির পর প্রতিবেশী দুই দেশের মধ্যে বাণিজ্যযুদ্ধ আরও তীব্র হওয়ার ইঙ্গিত মিলেছে। এই সিদ্ধান্ত কার্যকর হলে, সমগ্র উত্তর আমেরিকার অটোমোবাইল শিল্পের ব্যাপক ক…",
+      "byline": "Source: বিবিসি নিউজ বাংলা",
+      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "image": "",
+      "caption": "",
+      "paragraphs": [
+        "কানাডায় তৈরি যানবাহনের ওপর যুক্তরাষ্ট্রের নতুন করে ১০ শতাংশ শুল্ক বৃদ্ধির পর প্রতিবেশী দুই দেশের মধ্যে বাণিজ্যযুদ্ধ আরও তীব্র হওয়ার ইঙ্গিত মিলেছে।",
+        "এই সিদ্ধান্ত কার্যকর হলে, সমগ্র উত্তর আমেরিকার অটোমোবাইল শিল্পের ব্যাপক ক্ষতি হবে বলেও মনে করা হচ্ছে।",
+        "বিস্তারিত পূর্ণাঙ্গ প্রতিবেদনটি সরাসরি যাচাইকৃত মূল সূত্র বিবিসি নিউজ বাংলা-এ (শুক্রবার, ১ জানুয়ারি ২০২৭) প্রকাশিত হয়েছে। উপরের '✓ Source ↗' লিঙ্কে ক্লিক করে মূল প্রতিবেদন পড়ুন।"
+      ],
+      "highlights": [
+        "Verified Source: বিবিসি নিউজ বাংলা (শুক্রবার, ১ জানুয়ারি ২০২৭)",
+        "কানাডায় তৈরি যানবাহনের ওপর যুক্তরাষ্ট্রের নতুন করে ১০ শতাংশ শুল্ক বৃদ্ধির পর প্রতিবেশী দুই দেশের মধ্যে বাণিজ্যযুদ্ধ আরও তীব্র হওয়ার ইঙ্গিত মিলেছে। এই সিদ্ধান্ত …"
+      ]
+    },
+    "p1-election-mandate": {
+      "section": "Front Page • Parliament Map",
+      "page": 1,
+      "readTime": "২ min read",
+      "sourceName": "প্রথম আলো",
+      "sourceUrl": "https://www.prothomalo.com/bangladesh/district/84dlxw07vm",
+      "headline": "ধর্মমন্ত্রীর উপস্থিতিতে হেফাজত আমিরের কাছে ক্ষমা চাইলেন সংসদ সদস্য সরোয়ার আলমগীর",
+      "deck": "সংসদ সদস্য সরোয়ার আলমগীর যখন বাবুনগর মাদ্রাসায় বৈঠকে বসার জন্য আসছিলেন, তখন হেফাজতে ইসলাম বাংলাদেশের কিছু কর্মী ‘ভুয়া’ ‘ভুয়া’ স্লোগান দিতে থাকেন।",
+      "byline": "Source: প্রথম আলো",
+      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "image": "",
+      "caption": "",
+      "paragraphs": [
+        "সংসদ সদস্য সরোয়ার আলমগীর যখন বাবুনগর মাদ্রাসায় বৈঠকে বসার জন্য আসছিলেন, তখন হেফাজতে ইসলাম বাংলাদেশের কিছু কর্মী ‘ভুয়া’ ‘ভুয়া’ স্লোগান দিতে থাকেন।",
+        "এই সংবাদটি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে যাচাইকৃত সংবাদমাধ্যম প্রথম আলো-এর সর্বশেষ ফিড থেকে সংগৃহীত। বিস্তারিত জানতে উপরের '✓ Source ↗' লিঙ্কে ক্লিক করুন।"
+      ],
+      "highlights": [
+        "Verified Source: প্রথম আলো (শুক্রবার, ১ জানুয়ারি ২০২৭)",
+        "সংসদ সদস্য সরোয়ার আলমগীর যখন বাবুনগর মাদ্রাসায় বৈঠকে বসার জন্য আসছিলেন, তখন হেফাজতে ইসলাম বাংলাদেশের কিছু কর্মী ‘ভুয়া’ ‘ভুয়া’ স্লোগান দিতে থাকেন।"
+      ]
+    },
+    "p1-special-cse": {
+      "section": "Special Report • Page 1 & 4",
+      "page": 1,
+      "readTime": "৪ min read",
+      "sourceName": "MIT Technology Review",
+      "sourceUrl": "https://www.technologyreview.com/2026/12/30/1153957/climate-good-news-bad-news-2026/",
+      "person": "Tech Deep Dive",
+      "personFull": "BD CSE & Semiconductor Shift",
+      "headline": "Here are the climate highs and lows of 2026",
+      "deck": "Covering climate change in any given year requires making sense of a mishmash of advances and setbacks. We’re constantly bombarded with news of technological breakthroughs, market stumbles, policy progress, and worsening…",
+      "byline": "Source: MIT Technology Review",
+      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "image": "images/p1_interview.jpg",
+      "imageBase": "images/p1_interview",
+      "imageWidth": 760,
+      "imageHeight": 1014,
+      "imageAlt": "Here are the climate highs and lows of 2026",
+      "caption": "Here are the climate highs and lows of 2026 • ছবি: MIT Technology Review",
+      "highlights": [
+        "Verified Source: MIT Technology Review (শুক্রবার, ১ জানুয়ারি ২০২৭)",
+        "Covering climate change in any given year requires making sense of a mishmash of advances and setbacks. We’re constantly bombarded with news of technological br…"
+      ],
+      "paragraphs": [
+        "Covering climate change in any given year requires making sense of a mishmash of advances and setbacks. We’re constantly bombarded with news of technological breakthroughs, market stumbles, policy progress, and worsening climate impacts.",
+        "But 2026 was a particularly whiplash-inducing year. Renewable power smashed records around the world, and support for climate action is growing in…",
+        "বিস্তারিত পূর্ণাঙ্গ প্রতিবেদনটি সরাসরি যাচাইকৃত মূল সূত্র MIT Technology Review-এ (শুক্রবার, ১ জানুয়ারি ২০২৭) প্রকাশিত হয়েছে। উপরের '✓ Source ↗' লিঙ্কে ক্লিক করে মূল প্রতিবেদন পড়ুন।"
+      ]
+    },
+    "p2-trillion-roadmap": {
+      "section": "National • Economy & Infra",
+      "badge": "Economy",
+      "page": 2,
+      "readTime": "৩ min read",
       "sourceName": "প্রথম আলো",
       "sourceUrl": "https://www.prothomalo.com/bangladesh/wgcrhnw1s7",
       "headline": "৪০ কোটি টাকা মূল্যের ১৫ লাখ করোনার টিকা নষ্ট হলো",
       "deck": "দুই বছরে দেশে ৩২ জনের শরীরে করোনা শনাক্ত হয়েছে। এ পরিস্থিতিতে পরিকল্পনা ছাড়া টিকা আনার বিষয়ে প্রশ্ন উঠেছে।",
       "byline": "Source: প্রথম আলো",
       "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
-      "image": "",
-      "caption": "",
+      "image": "images/p2_national_lead.jpg",
+      "imageBase": "images/p2_national_lead",
+      "imageWidth": 1100,
+      "imageHeight": 619,
+      "imageAlt": "৪০ কোটি টাকা মূল্যের ১৫ লাখ করোনার টিকা নষ্ট হলো",
+      "caption": "৪০ কোটি টাকা মূল্যের ১৫ লাখ করোনার টিকা নষ্ট হলো • ছবি: প্রথম আলো",
       "highlights": [
         "Verified Source: প্রথম আলো (শুক্রবার, ১ জানুয়ারি ২০২৭)",
         "দুই বছরে দেশে ৩২ জনের শরীরে করোনা শনাক্ত হয়েছে। এ পরিস্থিতিতে পরিকল্পনা ছাড়া টিকা আনার বিষয়ে প্রশ্ন উঠেছে।"
@@ -181,9 +302,36 @@
         "বিস্তারিত পূর্ণাঙ্গ প্রতিবেদনটি সরাসরি যাচাইকৃত মূল সূত্র প্রথম আলো-এ (শুক্রবার, ১ জানুয়ারি ২০২৭) প্রকাশিত হয়েছে। উপরের '✓ Source ↗' লিঙ্কে ক্লিক করে মূল প্রতিবেদন পড়ুন।"
       ]
     },
-    "p1-parliament-bill": {
-      "section": "Front Page • Parliament",
-      "page": 1,
+    "p2-gas-wells": {
+      "section": "National • Energy Security",
+      "badge": "Energy",
+      "page": 2,
+      "readTime": "২ min read",
+      "sourceName": "বিবিসি নিউজ বাংলা",
+      "sourceUrl": "https://www.bbc.com/bengali/articles/cm5yy4nx2lngo?at_medium=RSS&at_campaign=rss",
+      "headline": "পত্রিকা: 'দিল্লির সঙ্গে টানাপোড়েনের মাঝে নতুন বন্ধু বাড়াচ্ছে ঢাকা'",
+      "deck": "শুধু একটি দেশের ওপর নির্ভর না করে বিশ্বের অন্যান্য দেশের সঙ্গেও সম্পর্ক বাড়াচ্ছে বাংলাদেশ; গোপালগঞ্জ হয়ে ১১ জেলার যান চলাচল স্বাভাবিক হয়েছে; রাঙ্গামাটিতে অপহরণের প্রায় এক মাস পরও উদ্ধার হয়নি বিজিবি সদস্যসহ অপহৃত তিনজন- ঢ…",
+      "byline": "Source: বিবিসি নিউজ বাংলা",
+      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "image": "images/p2_national_energy.jpg",
+      "imageBase": "images/p2_national_energy",
+      "imageWidth": 840,
+      "imageHeight": 630,
+      "imageAlt": "পত্রিকা: 'দিল্লির সঙ্গে টানাপোড়েনের মাঝে নতুন বন্ধু বাড়াচ্ছে ঢাকা'",
+      "caption": "পত্রিকা: 'দিল্লির সঙ্গে টানাপোড়েনের মাঝে নতুন বন্ধু বাড়াচ্ছে ঢাকা' • ছবি: বিবিসি নিউজ বাংলা",
+      "highlights": [
+        "Verified Source: বিবিসি নিউজ বাংলা (শুক্রবার, ১ জানুয়ারি ২০২৭)",
+        "শুধু একটি দেশের ওপর নির্ভর না করে বিশ্বের অন্যান্য দেশের সঙ্গেও সম্পর্ক বাড়াচ্ছে বাংলাদেশ; গোপালগঞ্জ হয়ে ১১ জেলার যান চলাচল স্বাভাবিক হয়েছে; রাঙ্গামাটিতে অপহরণে…"
+      ],
+      "paragraphs": [
+        "শুধু একটি দেশের ওপর নির্ভর না করে বিশ্বের অন্যান্য দেশের সঙ্গেও সম্পর্ক বাড়াচ্ছে বাংলাদেশ; গোপালগঞ্জ হয়ে ১১ জেলার যান চলাচল স্বাভাবিক হয়েছে; রাঙ্গামাটিতে অপহরণের প্রায় এক মাস পরও উদ্ধার হয়নি বিজিবি সদস্যসহ অপহৃত তিনজন- ঢাকা থেকে প্রকাশিত আজকের সংবাদপত্রে এসব খবর গুরুত্ব পেয়েছে।",
+        "এই সংবাদটি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে যাচাইকৃত সংবাদমাধ্যম বিবিসি নিউজ বাংলা-এর সর্বশেষ ফিড থেকে সংগৃহীত। বিস্তারিত জানতে উপরের '✓ Source ↗' লিঙ্কে ক্লিক করুন।"
+      ]
+    },
+    "p2-waste-energy": {
+      "section": "National • Power & Green Tech",
+      "badge": "Power & Green",
+      "page": 2,
       "readTime": "২ min read",
       "sourceName": "প্রথম আলো",
       "sourceUrl": "https://www.prothomalo.com/bangladesh/district/yk1af6b00d",
@@ -195,117 +343,37 @@
       "caption": "",
       "paragraphs": [
         "দলীয় শৃঙ্খলাভঙ্গ, অসাংগঠনিক কার্যক্রম পরিচালনা ও দলীয় ভাবমূর্তি ক্ষুণ্ন করার অভিযোগে শরীয়তপুর সদর উপজেলা বিএনপির সাধারণ সম্পাদক মাহবুব মোর্শেদকে সাময়িক বহিষ্কার করেছে জেলা বিএনপি।",
-        "এই সংবাদটি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে যাচাইকৃত আন্তর্জাতিক/জাতীয় সংবাদমাধ্যম প্রথম আলো-এর সর্বশেষ ফিড থেকে সংগৃহীত। বিস্তারিত জানতে উপরের '✓ Source ↗' লিঙ্কে ক্লিক করুন।"
+        "এই সংবাদটি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে যাচাইকৃত সংবাদমাধ্যম প্রথম আলো-এর সর্বশেষ ফিড থেকে সংগৃহীত। বিস্তারিত জানতে উপরের '✓ Source ↗' লিঙ্কে ক্লিক করুন।"
       ],
       "highlights": [
         "Verified Source: প্রথম আলো (শুক্রবার, ১ জানুয়ারি ২০২৭)",
         "দলীয় শৃঙ্খলাভঙ্গ, অসাংগঠনিক কার্যক্রম পরিচালনা ও দলীয় ভাবমূর্তি ক্ষুণ্ন করার অভিযোগে শরীয়তপুর সদর উপজেলা বিএনপির সাধারণ সম্পাদক মাহবুব মোর্শেদকে সাময়িক বহিষ্কার…"
       ]
     },
-    "p1-parliament-watch": {
-      "section": "Front Page • Accountability",
-      "page": 1,
-      "readTime": "২ min read",
-      "sourceName": "প্রথম আলো",
-      "sourceUrl": "https://www.prothomalo.com/bangladesh/environment/s0360pkei7",
-      "headline": "রাজধানীসহ বিভিন্ন স্থানে বেড়েছে শীত",
-      "deck": "আবহাওয়াবিদ মো. ওমর ফারুক বলেন, আগামীকাল থেকে উত্তরাঞ্চলে তাপমাত্রা আরও বেড়ে যেতে পারে। তবে দক্ষিণ বা দক্ষিণ-পশ্চিমাঞ্চলে তা কমতে পারে।",
-      "byline": "Source: প্রথম আলো",
-      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
-      "image": "",
-      "caption": "",
-      "paragraphs": [
-        "আবহাওয়াবিদ মো.",
-        "ওমর ফারুক বলেন, আগামীকাল থেকে উত্তরাঞ্চলে তাপমাত্রা আরও বেড়ে যেতে পারে। তবে দক্ষিণ বা দক্ষিণ-পশ্চিমাঞ্চলে তা কমতে পারে।",
-        "বিস্তারিত পূর্ণাঙ্গ প্রতিবেদনটি সরাসরি যাচাইকৃত মূল সূত্র প্রথম আলো-এ (শুক্রবার, ১ জানুয়ারি ২০২৭) প্রকাশিত হয়েছে। উপরের '✓ Source ↗' লিঙ্কে ক্লিক করে মূল প্রতিবেদন পড়ুন।"
-      ],
-      "highlights": [
-        "Verified Source: প্রথম আলো (শুক্রবার, ১ জানুয়ারি ২০২৭)",
-        "আবহাওয়াবিদ মো. ওমর ফারুক বলেন, আগামীকাল থেকে উত্তরাঞ্চলে তাপমাত্রা আরও বেড়ে যেতে পারে। তবে দক্ষিণ বা দক্ষিণ-পশ্চিমাঞ্চলে তা কমতে পারে।"
-      ]
-    },
-    "p1-election-mandate": {
-      "section": "Front Page • Parliament Map",
-      "page": 1,
-      "readTime": "২ min read",
-      "sourceName": "প্রথম আলো",
-      "sourceUrl": "https://www.prothomalo.com/bangladesh/district/f65m14wwk8",
-      "headline": "৬১৭ দিন পর বাড়ি ফিরলেন মাসুম, সঙ্গে নিয়ে গেলেন বাবার ‘ঈদ’",
-      "deck": "সাতক্ষীরার মাসুম বিল্লাহ ৫০তম বিসিএসের নন-ক্যাডার ফলাফলে পরিসংখ্যান কর্মকর্তা পদে সুপারিশ পেয়েছেন। ৬১৭ দিন পর বাড়ি ফিরে বাবার দীর্ঘদিনের অপেক্ষা পূরণ করেছেন তিনি।",
-      "byline": "Source: প্রথম আলো",
-      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
-      "image": "",
-      "caption": "",
-      "paragraphs": [
-        "সাতক্ষীরার মাসুম বিল্লাহ ৫০তম বিসিএসের নন-ক্যাডার ফলাফলে পরিসংখ্যান কর্মকর্তা পদে সুপারিশ পেয়েছেন।",
-        "৬১৭ দিন পর বাড়ি ফিরে বাবার দীর্ঘদিনের অপেক্ষা পূরণ করেছেন তিনি।",
-        "বিস্তারিত পূর্ণাঙ্গ প্রতিবেদনটি সরাসরি যাচাইকৃত মূল সূত্র প্রথম আলো-এ (শুক্রবার, ১ জানুয়ারি ২০২৭) প্রকাশিত হয়েছে। উপরের '✓ Source ↗' লিঙ্কে ক্লিক করে মূল প্রতিবেদন পড়ুন।"
-      ],
-      "highlights": [
-        "Verified Source: প্রথম আলো (শুক্রবার, ১ জানুয়ারি ২০২৭)",
-        "সাতক্ষীরার মাসুম বিল্লাহ ৫০তম বিসিএসের নন-ক্যাডার ফলাফলে পরিসংখ্যান কর্মকর্তা পদে সুপারিশ পেয়েছেন। ৬১৭ দিন পর বাড়ি ফিরে বাবার দীর্ঘদিনের অপেক্ষা পূরণ করেছেন তিন…"
-      ]
-    },
-    "p1-special-cse": {
-      "section": "Special Report • Page 1 & 4",
-      "page": 1,
-      "readTime": "৪ min read",
-      "sourceName": "BSS, New Age & TBS",
-      "sourceUrl": "https://www.bssnews.net/",
-      "person": "Tech Deep Dive",
-      "personFull": "BD CSE & Semiconductor Shift",
-      "headline": "Agentic AI-এর যুগে বাংলাদেশের CSE ও Semiconductor Sector-এর নতুন Challenge",
-      "deck": "Low-cost coding outsourcing ছেড়ে local AI infrastructure, data sovereignty আর chip design-এর দিকে shift হচ্ছে দেশের tech industry",
-      "byline": "Source: BSS, New Age & TBS",
-      "date": "Friday, 1 Jan 2027",
-      "image": "images/p1_interview.jpg",
-      "imageBase": "images/p1_interview",
-      "imageWidth": 760,
-      "imageHeight": 1014,
-      "imageAlt": "Quantum & AI Computing Showcase",
-      "caption": "Quantum ও modern computing tech showcase। File Photo: Wikimedia Commons",
-      "highlights": [
-        "Agentic AI-এর কারণে traditional fresher outsourcing hiring tight হয়েছে; এখন demand হচ্ছে system design আর strong logic-এর (New Age / TBS)।",
-        "Software-এর পাশাপাশি semiconductor chip design-কে নতুন growth pillar বানাতে কাজ করছে govt ও BSIA (BSS)।",
-        "নতুন GitHub account growth-এ global top list-এ আছে বাংলাদেশ।",
-        "Sensitive data বিদেশি server-এ না পাঠিয়ে দেশেই local AI training infra ও Draft National AI Policy-র কাজ চলছে।"
-      ],
-      "paragraphs": [
-        "AI এখন simple chatbot phase পার করে autonomous 'Agentic AI' era-তে ঢুকে পড়ায় বাংলাদেশের software আর CSE industry-তে বড় structural shift চলছে। New Age আর The Business Standard-এর report অনুযায়ী, একজন senior engineer advanced AI agent (যেমন Claude বা autonomous coding workflows) use করে আগে কয়েকজন junior dev যা করত তা একাই করে ফেলছে—ফলে traditional fresher outsourcing hiring অনেকটা tight হয়ে গেছে।",
-        "Industry analyst-রা এটাকে বলছেন 'Capabilities vs. Access Gap'। সবার হাতেই এখন AI tools আছে, কিন্তু market-এ stand out করতে হলে শুধু syntax জানা enough না—দরকার strong logical reasoning, critical thinking, system architecture এবং clear English communication।",
-        "Good news হলো, বাংলাদেশের Gen-Z dev community খুব দ্রুত adapt করছে। Global level-এ নতুন GitHub account growth-এ বাংলাদেশ অন্যতম fastest-growing দেশ। পাশাপাশি 'MillionX Bangladesh AI Build-a-thon' এবং university-গুলোর নতুন AI ও Data Engineering tracks সারাদেশের students-দের real-world AI app বানাতে push করছে।",
-        "Bangladesh Sangbad Sangstha (BSS)-এর report অনুযায়ী, শুধু software service-এ আটকে না থেকে high-value semiconductor chip design ও hardware electronics-কে next big export sector বানাতে সরকার ও Bangladesh Semiconductor Industry Association (BSIA) কাজ করছে। সাথে data sovereignty বজায় রাখতে দেশেই local AI model training infrastructure এবং Draft National AI Policy এগিয়ে নেওয়া হচ্ছে।"
-      ]
-    },
-    "p2-trillion-roadmap": {
-      "section": "National • Economy & Infra",
-      "badge": "Economy",
+    "p2-brief-1": {
+      "section": "National • Trade Infra",
       "page": 2,
-      "readTime": "৩ min read",
-      "sourceName": "প্রথম আলো",
-      "sourceUrl": "https://www.prothomalo.com/business/bank/pdmaa-byaank-kiibhaabe-ddubl",
-      "headline": "পদ্মা ব্যাংক কীভাবে ডুবল",
-      "deck": "পদ্মা ব্যাংক কীভাবে ডুবল",
-      "byline": "Source: প্রথম আলো",
+      "readTime": "২ min read",
+      "sourceName": "বিবিসি নিউজ বাংলা",
+      "sourceUrl": "https://www.bbc.com/bengali/articles/cmlyyvr2zkgyo?at_medium=RSS&at_campaign=rss",
+      "headline": "করাচির রাম বাগ যেভাবে হয়ে উঠল আরাম বাগ",
+      "deck": "পাকিস্তানের করাচির ব্যস্ত ও বিখ্যাত এলাকাগুলোর মধ্যে অন্যতম আরাম বাগ। স্থানীয় এক বাগান থেকেই এলাকার এই না নামকরণ। তবে একসময় এই এলাকার নাম ছিল রাম বাগ।",
+      "byline": "Source: বিবিসি নিউজ বাংলা",
       "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
-      "image": "images/p2_national_lead.jpg",
-      "imageBase": "images/p2_national_lead",
-      "imageWidth": 1100,
-      "imageHeight": 619,
-      "imageAlt": "পদ্মা ব্যাংক কীভাবে ডুবল",
-      "caption": "পদ্মা ব্যাংক কীভাবে ডুবল • ছবি: প্রথম আলো",
-      "highlights": [
-        "Verified Source: প্রথম আলো (শুক্রবার, ১ জানুয়ারি ২০২৭)",
-        "পদ্মা ব্যাংক কীভাবে ডুবল"
-      ],
+      "image": "",
+      "caption": "",
       "paragraphs": [
-        "পদ্মা ব্যাংক কীভাবে ডুবল",
-        "এই সংবাদটি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে যাচাইকৃত আন্তর্জাতিক/জাতীয় সংবাদমাধ্যম প্রথম আলো-এর সর্বশেষ ফিড থেকে সংগৃহীত। বিস্তারিত জানতে উপরের '✓ Source ↗' লিঙ্কে ক্লিক করুন।"
+        "পাকিস্তানের করাচির ব্যস্ত ও বিখ্যাত এলাকাগুলোর মধ্যে অন্যতম আরাম বাগ।",
+        "স্থানীয় এক বাগান থেকেই এলাকার এই না নামকরণ। তবে একসময় এই এলাকার নাম ছিল রাম বাগ।",
+        "বিস্তারিত পূর্ণাঙ্গ প্রতিবেদনটি সরাসরি যাচাইকৃত মূল সূত্র বিবিসি নিউজ বাংলা-এ (শুক্রবার, ১ জানুয়ারি ২০২৭) প্রকাশিত হয়েছে। উপরের '✓ Source ↗' লিঙ্কে ক্লিক করে মূল প্রতিবেদন পড়ুন।"
+      ],
+      "highlights": [
+        "Verified Source: বিবিসি নিউজ বাংলা (শুক্রবার, ১ জানুয়ারি ২০২৭)",
+        "পাকিস্তানের করাচির ব্যস্ত ও বিখ্যাত এলাকাগুলোর মধ্যে অন্যতম আরাম বাগ। স্থানীয় এক বাগান থেকেই এলাকার এই না নামকরণ। তবে একসময় এই এলাকার নাম ছিল রাম বাগ।"
       ]
     },
-    "p2-gas-wells": {
-      "section": "National • Energy Security",
-      "badge": "Energy",
+    "p2-brief-2": {
+      "section": "National • Energy Market",
       "page": 2,
       "readTime": "২ min read",
       "sourceName": "প্রথম আলো",
@@ -314,107 +382,37 @@
       "deck": "মানব উন্নয়নের গতি বাড়িয়ে জনমিতিক সুবিধাকে বুদ্ধিবৃত্তিক ও উদ্ভাবনী শক্তিতে রূপান্তরের অসাধারণ সুযোগ দিয়েছে এআই। এ প্রতিযোগিতায় পিছিয়ে পড়ার অবকাশ আমাদের নেই।",
       "byline": "Source: প্রথম আলো",
       "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
-      "image": "images/p2_national_energy.jpg",
-      "imageBase": "images/p2_national_energy",
-      "imageWidth": 840,
-      "imageHeight": 630,
-      "imageAlt": "মানুষের সম্ভাবনা নিয়ে নতুন ভাবনা",
-      "caption": "মানুষের সম্ভাবনা নিয়ে নতুন ভাবনা • ছবি: প্রথম আলো",
-      "highlights": [
-        "Verified Source: প্রথম আলো (শুক্রবার, ১ জানুয়ারি ২০২৭)",
-        "মানব উন্নয়নের গতি বাড়িয়ে জনমিতিক সুবিধাকে বুদ্ধিবৃত্তিক ও উদ্ভাবনী শক্তিতে রূপান্তরের অসাধারণ সুযোগ দিয়েছে এআই। এ প্রতিযোগিতায় পিছিয়ে পড়ার অবকাশ আমাদের নেই।"
-      ],
+      "image": "",
+      "caption": "",
       "paragraphs": [
         "মানব উন্নয়নের গতি বাড়িয়ে জনমিতিক সুবিধাকে বুদ্ধিবৃত্তিক ও উদ্ভাবনী শক্তিতে রূপান্তরের অসাধারণ সুযোগ দিয়েছে এআই।",
         "এ প্রতিযোগিতায় পিছিয়ে পড়ার অবকাশ আমাদের নেই।",
         "বিস্তারিত পূর্ণাঙ্গ প্রতিবেদনটি সরাসরি যাচাইকৃত মূল সূত্র প্রথম আলো-এ (শুক্রবার, ১ জানুয়ারি ২০২৭) প্রকাশিত হয়েছে। উপরের '✓ Source ↗' লিঙ্কে ক্লিক করে মূল প্রতিবেদন পড়ুন।"
-      ]
-    },
-    "p2-waste-energy": {
-      "section": "National • Power & Green Tech",
-      "badge": "Power & Green",
-      "page": 2,
-      "readTime": "২ min read",
-      "sourceName": "প্রথম আলো",
-      "sourceUrl": "https://www.prothomalo.com/bangladesh/district/g19hgbdzc5",
-      "headline": "‘মাসের শুরুতে এক হিসাব করি, মাসের শেষ দিকে এসে আর তা মেলে না’",
-      "deck": "কোন মাছের দাম কত, আজ কোন সবজি কেনা যায়, চাল-তেলের দাম কতটা বেড়েছে—এসব হিসাব করতে করতেই দিনের শুরু হয়। মাসের শুরুতে এক হিসাব করি, মাসের শেষ দিকে এসে আর তা মেলে না।",
-      "byline": "Source: প্রথম আলো",
-      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
-      "image": "",
-      "caption": "",
-      "paragraphs": [
-        "কোন মাছের দাম কত, আজ কোন সবজি কেনা যায়, চাল-তেলের দাম কতটা বেড়েছে—এসব হিসাব করতে করতেই দিনের শুরু হয়।",
-        "মাসের শুরুতে এক হিসাব করি, মাসের শেষ দিকে এসে আর তা মেলে না।",
-        "বিস্তারিত পূর্ণাঙ্গ প্রতিবেদনটি সরাসরি যাচাইকৃত মূল সূত্র প্রথম আলো-এ (শুক্রবার, ১ জানুয়ারি ২০২৭) প্রকাশিত হয়েছে। উপরের '✓ Source ↗' লিঙ্কে ক্লিক করে মূল প্রতিবেদন পড়ুন।"
       ],
       "highlights": [
         "Verified Source: প্রথম আলো (শুক্রবার, ১ জানুয়ারি ২০২৭)",
-        "কোন মাছের দাম কত, আজ কোন সবজি কেনা যায়, চাল-তেলের দাম কতটা বেড়েছে—এসব হিসাব করতে করতেই দিনের শুরু হয়। মাসের শুরুতে এক হিসাব করি, মাসের শেষ দিকে এসে আর তা মেলে ন…"
-      ]
-    },
-    "p2-brief-1": {
-      "section": "National • Trade Infra",
-      "page": 2,
-      "readTime": "২ min read",
-      "sourceName": "প্রথম আলো",
-      "sourceUrl": "https://www.prothomalo.com/business/bank/s4li5ne5tj",
-      "headline": "পদ্মা ব্যাংক যেভাবে ডুবল",
-      "deck": "আ.লীগ সরকারের সময় প্রভাব খাটিয়ে সরকারি প্রতিষ্ঠান থেকে টাকা এনে টিকিয়ে রাখা হয় ব্যাংকটিকে। বিনিয়োগ ও নীতি ছাড় দিয়েও শেষ রক্ষা হয়নি।",
-      "byline": "Source: প্রথম আলো",
-      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
-      "image": "",
-      "caption": "",
-      "paragraphs": [
-        "আ.লীগ সরকারের সময় প্রভাব খাটিয়ে সরকারি প্রতিষ্ঠান থেকে টাকা এনে টিকিয়ে রাখা হয় ব্যাংকটিকে।",
-        "বিনিয়োগ ও নীতি ছাড় দিয়েও শেষ রক্ষা হয়নি।",
-        "বিস্তারিত পূর্ণাঙ্গ প্রতিবেদনটি সরাসরি যাচাইকৃত মূল সূত্র প্রথম আলো-এ (শুক্রবার, ১ জানুয়ারি ২০২৭) প্রকাশিত হয়েছে। উপরের '✓ Source ↗' লিঙ্কে ক্লিক করে মূল প্রতিবেদন পড়ুন।"
-      ],
-      "highlights": [
-        "Verified Source: প্রথম আলো (শুক্রবার, ১ জানুয়ারি ২০২৭)",
-        "আ.লীগ সরকারের সময় প্রভাব খাটিয়ে সরকারি প্রতিষ্ঠান থেকে টাকা এনে টিকিয়ে রাখা হয় ব্যাংকটিকে। বিনিয়োগ ও নীতি ছাড় দিয়েও শেষ রক্ষা হয়নি।"
-      ]
-    },
-    "p2-brief-2": {
-      "section": "National • Energy Market",
-      "page": 2,
-      "readTime": "২ min read",
-      "sourceName": "প্রথম আলো",
-      "sourceUrl": "https://www.prothomalo.com/bangladesh/capital/78gecypfrj",
-      "headline": "যানজটের কারণে জবির ‘এ’ ইউনিটের ভর্তি পরীক্ষা আধা ঘণ্টা পেছাল",
-      "deck": "বিজ্ঞান ও লাইফ অ্যান্ড আর্থ সায়েন্স অনুষদভুক্ত ‘এ’ ইউনিটের এই ভর্তি পরীক্ষায় প্রতি আসনের বিপরীতে লড়ছেন প্রায় ৭৪ শিক্ষার্থী।",
-      "byline": "Source: প্রথম আলো",
-      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
-      "image": "",
-      "caption": "",
-      "paragraphs": [
-        "বিজ্ঞান ও লাইফ অ্যান্ড আর্থ সায়েন্স অনুষদভুক্ত ‘এ’ ইউনিটের এই ভর্তি পরীক্ষায় প্রতি আসনের বিপরীতে লড়ছেন প্রায় ৭৪ শিক্ষার্থী।",
-        "এই সংবাদটি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে যাচাইকৃত আন্তর্জাতিক/জাতীয় সংবাদমাধ্যম প্রথম আলো-এর সর্বশেষ ফিড থেকে সংগৃহীত। বিস্তারিত জানতে উপরের '✓ Source ↗' লিঙ্কে ক্লিক করুন।"
-      ],
-      "highlights": [
-        "Verified Source: প্রথম আলো (শুক্রবার, ১ জানুয়ারি ২০২৭)",
-        "বিজ্ঞান ও লাইফ অ্যান্ড আর্থ সায়েন্স অনুষদভুক্ত ‘এ’ ইউনিটের এই ভর্তি পরীক্ষায় প্রতি আসনের বিপরীতে লড়ছেন প্রায় ৭৪ শিক্ষার্থী।"
+        "মানব উন্নয়নের গতি বাড়িয়ে জনমিতিক সুবিধাকে বুদ্ধিবৃত্তিক ও উদ্ভাবনী শক্তিতে রূপান্তরের অসাধারণ সুযোগ দিয়েছে এআই। এ প্রতিযোগিতায় পিছিয়ে পড়ার অবকাশ আমাদের নেই।"
       ]
     },
     "p2-brief-3": {
       "section": "National • Regional Power",
       "page": 2,
       "readTime": "২ min read",
-      "sourceName": "প্রথম আলো",
-      "sourceUrl": "https://www.prothomalo.com/bangladesh/district/l86ci28g9k",
-      "headline": "চা-বাগানের নারীদের নীরব সংকটে পাশে আছে তরুণদের ‘নির্ভয়া’",
-      "deck": "শুধু সচেতনতা তৈরি নয়, সাশ্রয়ী পুনর্ব্যবহারযোগ্য প্যাড তৈরি, নারীদের প্রশিক্ষণ এবং প্রযুক্তির মাধ্যমে স্বাস্থ্যসেবা পৌঁছে দেওয়ার পরিকল্পনা নিয়েও এগোচ্ছে ‘নির্ভয়া’।",
-      "byline": "Source: প্রথম আলো",
+      "sourceName": "বিবিসি নিউজ বাংলা",
+      "sourceUrl": "https://www.bbc.com/bengali/articles/cqkggxzlnr86o?at_medium=RSS&at_campaign=rss",
+      "headline": "সেনা মোতায়েন, অভিযান: গোপালগঞ্জসহ দক্ষিণাঞ্চলের পরিস্থিতি এখন কেমন?",
+      "deck": "বাংলাদেশের ক্ষমতাচ্যুত সাবেক প্রধানমন্ত্রী শেখ হাসিনার দেশে ফেরার চেষ্টা ঘিরে কয়েক দিনের সংঘাতের পর বাংলাদেশের দক্ষিণ ও দক্ষিণাঞ্চলের জেলাগুলোতে এখন কী অবস্থা, সরকারের ঘোষিত যৌথ অভিযানই বা কতটা বিস্তৃত হয়েছে?",
+      "byline": "Source: বিবিসি নিউজ বাংলা",
       "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
       "image": "",
       "caption": "",
       "paragraphs": [
-        "শুধু সচেতনতা তৈরি নয়, সাশ্রয়ী পুনর্ব্যবহারযোগ্য প্যাড তৈরি, নারীদের প্রশিক্ষণ এবং প্রযুক্তির মাধ্যমে স্বাস্থ্যসেবা পৌঁছে দেওয়ার পরিকল্পনা নিয়েও এগোচ্ছে ‘নির্ভয়া’।",
-        "এই সংবাদটি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে যাচাইকৃত আন্তর্জাতিক/জাতীয় সংবাদমাধ্যম প্রথম আলো-এর সর্বশেষ ফিড থেকে সংগৃহীত। বিস্তারিত জানতে উপরের '✓ Source ↗' লিঙ্কে ক্লিক করুন।"
+        "বাংলাদেশের ক্ষমতাচ্যুত সাবেক প্রধানমন্ত্রী শেখ হাসিনার দেশে ফেরার চেষ্টা ঘিরে কয়েক দিনের সংঘাতের পর বাংলাদেশের দক্ষিণ ও দক্ষিণাঞ্চলের জেলাগুলোতে এখন কী অবস্থা, সরকারের ঘোষিত যৌথ অভিযানই বা কতটা বিস্তৃত হয়েছে?",
+        "এই সংবাদটি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে যাচাইকৃত সংবাদমাধ্যম বিবিসি নিউজ বাংলা-এর সর্বশেষ ফিড থেকে সংগৃহীত। বিস্তারিত জানতে উপরের '✓ Source ↗' লিঙ্কে ক্লিক করুন।"
       ],
       "highlights": [
-        "Verified Source: প্রথম আলো (শুক্রবার, ১ জানুয়ারি ২০২৭)",
-        "শুধু সচেতনতা তৈরি নয়, সাশ্রয়ী পুনর্ব্যবহারযোগ্য প্যাড তৈরি, নারীদের প্রশিক্ষণ এবং প্রযুক্তির মাধ্যমে স্বাস্থ্যসেবা পৌঁছে দেওয়ার পরিকল্পনা নিয়েও এগোচ্ছে ‘নির্ভয়া…"
+        "Verified Source: বিবিসি নিউজ বাংলা (শুক্রবার, ১ জানুয়ারি ২০২৭)",
+        "বাংলাদেশের ক্ষমতাচ্যুত সাবেক প্রধানমন্ত্রী শেখ হাসিনার দেশে ফেরার চেষ্টা ঘিরে কয়েক দিনের সংঘাতের পর বাংলাদেশের দক্ষিণ ও দক্ষিণাঞ্চলের জেলাগুলোতে এখন কী অবস্থা, …"
       ]
     },
     "p3-russia-ukraine": {
@@ -423,24 +421,24 @@
       "page": 3,
       "readTime": "৩ min read",
       "sourceName": "BBC World News",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cw0778394981o?at_medium=RSS&at_campaign=rss",
-      "headline": "At least 60 dead after avalanche buries Kashmir village",
-      "deck": "The recovery of bodies \"is proving difficult\" because of extreme weather conditions, a minister has said.",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss",
+      "headline": "Trump raises US auto tariffs on Canada in trade war escalation",
+      "deck": "Experts say the levies could disrupt North America's automotive sector - the second-largest in the world behind China.",
       "byline": "Source: BBC World News",
       "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
       "image": "images/p3_intl_lead.jpg",
       "imageBase": "images/p3_intl_lead",
       "imageWidth": 1100,
       "imageHeight": 825,
-      "imageAlt": "At least 60 dead after avalanche buries Kashmir village",
-      "caption": "At least 60 dead after avalanche buries Kashmir village • ছবি: BBC World News",
+      "imageAlt": "Trump raises US auto tariffs on Canada in trade war escalation",
+      "caption": "Trump raises US auto tariffs on Canada in trade war escalation • ছবি: BBC World News",
       "highlights": [
         "Verified Source: BBC World News (শুক্রবার, ১ জানুয়ারি ২০২৭)",
-        "The recovery of bodies \"is proving difficult\" because of extreme weather conditions, a minister has said."
+        "Experts say the levies could disrupt North America's automotive sector - the second-largest in the world behind China."
       ],
       "paragraphs": [
-        "The recovery of bodies \"is proving difficult\" because of extreme weather conditions, a minister has said.",
-        "এই সংবাদটি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে যাচাইকৃত আন্তর্জাতিক/জাতীয় সংবাদমাধ্যম BBC World News-এর সর্বশেষ ফিড থেকে সংগৃহীত। বিস্তারিত জানতে উপরের '✓ Source ↗' লিঙ্কে ক্লিক করুন।"
+        "Experts say the levies could disrupt North America's automotive sector - the second-largest in the world behind China.",
+        "এই সংবাদটি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে যাচাইকৃত সংবাদমাধ্যম BBC World News-এর সর্বশেষ ফিড থেকে সংগৃহীত। বিস্তারিত জানতে উপরের '✓ Source ↗' লিঙ্কে ক্লিক করুন।"
       ]
     },
     "p3-cuba-us": {
@@ -448,21 +446,21 @@
       "badge": "Global Analysis",
       "page": 3,
       "readTime": "৩ min read",
-      "sourceName": "BBC World News",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss",
-      "headline": "Trump raises US auto tariffs on Canada in trade war escalation",
-      "deck": "Experts say the levies could disrupt North America's automotive sector - the second-largest in the world behind China.",
-      "byline": "Source: BBC World News",
+      "sourceName": "Al Jazeera",
+      "sourceUrl": "https://www.aljazeera.com/sports/2027/1/1/victor-wembanyama-san-antonio-spurs-charlotte-hornets-nba-basketball?traffic_source=rss",
+      "headline": "Wembanyama makes San Antonio Spurs history in win over Charlotte Hornets",
+      "deck": "Two-time NBA All-Star Wembanyama was devastating at the rim against the Hornets, throwing down half a dozen dunks.",
+      "byline": "Source: Al Jazeera",
       "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
       "image": "",
       "caption": "",
       "highlights": [
-        "Verified Source: BBC World News (শুক্রবার, ১ জানুয়ারি ২০২৭)",
-        "Experts say the levies could disrupt North America's automotive sector - the second-largest in the world behind China."
+        "Verified Source: Al Jazeera (শুক্রবার, ১ জানুয়ারি ২০২৭)",
+        "Two-time NBA All-Star Wembanyama was devastating at the rim against the Hornets, throwing down half a dozen dunks."
       ],
       "paragraphs": [
-        "Experts say the levies could disrupt North America's automotive sector - the second-largest in the world behind China.",
-        "এই সংবাদটি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে যাচাইকৃত আন্তর্জাতিক/জাতীয় সংবাদমাধ্যম BBC World News-এর সর্বশেষ ফিড থেকে সংগৃহীত। বিস্তারিত জানতে উপরের '✓ Source ↗' লিঙ্কে ক্লিক করুন।"
+        "Two-time NBA All-Star Wembanyama was devastating at the rim against the Hornets, throwing down half a dozen dunks.",
+        "এই সংবাদটি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে যাচাইকৃত সংবাদমাধ্যম Al Jazeera-এর সর্বশেষ ফিড থেকে সংগৃহীত। বিস্তারিত জানতে উপরের '✓ Source ↗' লিঙ্কে ক্লিক করুন।"
       ]
     },
     "p3-kashmir-snow": {
@@ -470,52 +468,31 @@
       "badge": "South Asia",
       "page": 3,
       "readTime": "২ min read",
-      "sourceName": "BBC World News",
-      "sourceUrl": "https://www.bbc.co.uk/news/videos/crx22yjz8q5eo?at_medium=RSS&at_campaign=rss",
-      "headline": "'The toughest year for Cubans' - BBC reports from Havana",
-      "deck": "The BBC's Will Grant reports from the streets of Havana, Cuba, where tensions remain high following US strikes.",
-      "byline": "Source: BBC World News",
+      "sourceName": "The Guardian",
+      "sourceUrl": "https://www.theguardian.com/money/2027/jan/01/energy-debt-in-2026-citizens-advice-price-rise",
+      "headline": "Record numbers sought help with energy debt in 2026, says Citizens Advice",
+      "deck": "Charity ‘bracing’ for an increase in inquiries from those on prepayment meters after Friday’s price rise Energy bills jump: how to switch providers and is it worth it? A record number of people turned to Citizens Advice …",
+      "byline": "Source: The Guardian",
       "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
       "image": "images/p3_intl_winter.jpg",
       "imageBase": "images/p3_intl_winter",
       "imageWidth": 840,
       "imageHeight": 630,
-      "imageAlt": "'The toughest year for Cubans' - BBC reports from Havana",
-      "caption": "'The toughest year for Cubans' - BBC reports from Havana • ছবি: BBC World News",
+      "imageAlt": "Record numbers sought help with energy debt in 2026, says Citizens Advice",
+      "caption": "Record numbers sought help with energy debt in 2026, says Citizens Advice • ছবি: The Guardian",
       "paragraphs": [
-        "The BBC's Will Grant reports from the streets of Havana, Cuba, where tensions remain high following US strikes.",
-        "এই সংবাদটি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে যাচাইকৃত আন্তর্জাতিক/জাতীয় সংবাদমাধ্যম BBC World News-এর সর্বশেষ ফিড থেকে সংগৃহীত। বিস্তারিত জানতে উপরের '✓ Source ↗' লিঙ্কে ক্লিক করুন।"
+        "Charity ‘bracing’ for an increase in inquiries from those on prepayment meters after Friday’s price rise Energy bills jump: how to switch providers and is it worth it?",
+        "A record number of people turned to Citizens Advice for help with energy debt in 2026, and the charity said it was “bracing” for an increase in inquiries from those on prepayment meters after Friday’s 26% rise in prices . More than 100,000 people sought help from the charity for ar",
+        "বিস্তারিত পূর্ণাঙ্গ প্রতিবেদনটি সরাসরি যাচাইকৃত মূল সূত্র The Guardian-এ (শুক্রবার, ১ জানুয়ারি ২০২৭) প্রকাশিত হয়েছে। উপরের '✓ Source ↗' লিঙ্কে ক্লিক করে মূল প্রতিবেদন পড়ুন।"
       ],
       "highlights": [
-        "Verified Source: BBC World News (শুক্রবার, ১ জানুয়ারি ২০২৭)",
-        "The BBC's Will Grant reports from the streets of Havana, Cuba, where tensions remain high following US strikes."
+        "Verified Source: The Guardian (শুক্রবার, ১ জানুয়ারি ২০২৭)",
+        "Charity ‘bracing’ for an increase in inquiries from those on prepayment meters after Friday’s price rise Energy bills jump: how to switch providers and is it wo…"
       ]
     },
     "p3-us-auto-ban": {
       "section": "International • Global Trade",
       "badge": "US Trade Policy",
-      "page": 3,
-      "readTime": "২ min read",
-      "sourceName": "BBC World News",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/c6d99l5721g3o?at_medium=RSS&at_campaign=rss",
-      "headline": "Trump says US working to get stranded Americans out of Cuba",
-      "deck": "The US president said he had been briefed on Israeli intelligence that Cuba could target his Florida estate - though Israel's former prime minister has denied knowledge of this.",
-      "byline": "Source: BBC World News",
-      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
-      "image": "",
-      "caption": "",
-      "paragraphs": [
-        "The US president said he had been briefed on Israeli intelligence that Cuba could target his Florida estate - though Israel's former prime minister has denied knowledge of this.",
-        "এই সংবাদটি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে যাচাইকৃত আন্তর্জাতিক/জাতীয় সংবাদমাধ্যম BBC World News-এর সর্বশেষ ফিড থেকে সংগৃহীত। বিস্তারিত জানতে উপরের '✓ Source ↗' লিঙ্কে ক্লিক করুন।"
-      ],
-      "highlights": [
-        "Verified Source: BBC World News (শুক্রবার, ১ জানুয়ারি ২০২৭)",
-        "The US president said he had been briefed on Israeli intelligence that Cuba could target his Florida estate - though Israel's former prime minister has denied k…"
-      ]
-    },
-    "p3-newyear-2027": {
-      "section": "International • World",
-      "badge": "New Year 2027",
       "page": 3,
       "readTime": "২ min read",
       "sourceName": "BBC World News",
@@ -528,11 +505,33 @@
       "caption": "",
       "paragraphs": [
         "Southern California is bracing for continued excessive rainfall, high winds, and potential flooding.",
-        "এই সংবাদটি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে যাচাইকৃত আন্তর্জাতিক/জাতীয় সংবাদমাধ্যম BBC World News-এর সর্বশেষ ফিড থেকে সংগৃহীত। বিস্তারিত জানতে উপরের '✓ Source ↗' লিঙ্কে ক্লিক করুন।"
+        "এই সংবাদটি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে যাচাইকৃত সংবাদমাধ্যম BBC World News-এর সর্বশেষ ফিড থেকে সংগৃহীত। বিস্তারিত জানতে উপরের '✓ Source ↗' লিঙ্কে ক্লিক করুন।"
       ],
       "highlights": [
         "Verified Source: BBC World News (শুক্রবার, ১ জানুয়ারি ২০২৭)",
         "Southern California is bracing for continued excessive rainfall, high winds, and potential flooding."
+      ]
+    },
+    "p3-newyear-2027": {
+      "section": "International • World",
+      "badge": "New Year 2027",
+      "page": 3,
+      "readTime": "২ min read",
+      "sourceName": "Al Jazeera",
+      "sourceUrl": "https://www.aljazeera.com/opinions/2027/1/1/eisenkot-is-carrying-on-netanyahus-settlement-project?traffic_source=rss",
+      "headline": "Eisenkot is carrying on Netanyahu’s settlement project",
+      "deck": "Israel’s allies are rewarding a change in leadership without demanding a change in policy towards Palestinians.",
+      "byline": "Source: Al Jazeera",
+      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "image": "",
+      "caption": "",
+      "paragraphs": [
+        "Israel’s allies are rewarding a change in leadership without demanding a change in policy towards Palestinians.",
+        "এই সংবাদটি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে যাচাইকৃত সংবাদমাধ্যম Al Jazeera-এর সর্বশেষ ফিড থেকে সংগৃহীত। বিস্তারিত জানতে উপরের '✓ Source ↗' লিঙ্কে ক্লিক করুন।"
+      ],
+      "highlights": [
+        "Verified Source: Al Jazeera (শুক্রবার, ১ জানুয়ারি ২০২৭)",
+        "Israel’s allies are rewarding a change in leadership without demanding a change in policy towards Palestinians."
       ]
     },
     "p4-agentic-quantum": {
@@ -558,7 +557,7 @@
       ],
       "paragraphs": [
         "The measure, one of the biggest motor industry actions by Washington in decades, follows concerns about national security and jobs.",
-        "এই সংবাদটি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে যাচাইকৃত আন্তর্জাতিক/জাতীয় সংবাদমাধ্যম BBC Technology-এর সর্বশেষ ফিড থেকে সংগৃহীত। বিস্তারিত জানতে উপরের '✓ Source ↗' লিঙ্কে ক্লিক করুন।"
+        "এই সংবাদটি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে যাচাইকৃত সংবাদমাধ্যম BBC Technology-এর সর্বশেষ ফিড থেকে সংগৃহীত। বিস্তারিত জানতে উপরের '✓ Source ↗' লিঙ্কে ক্লিক করুন।"
       ]
     },
     "p4-bd-cse-career": {
@@ -566,25 +565,26 @@
       "badge": "BD IT & Career",
       "page": 4,
       "readTime": "৩ min read",
-      "sourceName": "BBC Technology",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cm933gg8dwl2o?at_medium=RSS&at_campaign=rss",
-      "headline": "Woolworths says cyber-attack cost the Australian supermarket giant $647m",
-      "deck": "The retailer shut down its website earlier this month after hackers gained access to its systems.",
-      "byline": "Source: BBC Technology",
+      "sourceName": "MIT Technology Review",
+      "sourceUrl": "https://www.technologyreview.com/2026/12/31/1151823/dispatch-copenhagen-charts-path-clean-shipping/",
+      "headline": "How Copenhagen charts a path forward for clean shipping",
+      "deck": "Denmark ranks among the top five countries in the Climate Change Performance Index, which tracks nations’ efforts to mitigate warming. But international transport—including shipping—is one of the Scandinavian nation’s la…",
+      "byline": "Source: MIT Technology Review",
       "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
       "image": "images/p4_cse_bd.jpg",
       "imageBase": "images/p4_cse_bd",
       "imageWidth": 840,
       "imageHeight": 630,
-      "imageAlt": "Woolworths says cyber-attack cost the Australian supermarket giant $647m",
-      "caption": "Woolworths says cyber-attack cost the Australian supermarket giant $647m • ছবি: BBC Technology",
+      "imageAlt": "How Copenhagen charts a path forward for clean shipping",
+      "caption": "How Copenhagen charts a path forward for clean shipping • ছবি: MIT Technology Review",
       "highlights": [
-        "Verified Source: BBC Technology (শুক্রবার, ১ জানুয়ারি ২০২৭)",
-        "The retailer shut down its website earlier this month after hackers gained access to its systems."
+        "Verified Source: MIT Technology Review (শুক্রবার, ১ জানুয়ারি ২০২৭)",
+        "Denmark ranks among the top five countries in the Climate Change Performance Index, which tracks nations’ efforts to mitigate warming. But international transpo…"
       ],
       "paragraphs": [
-        "The retailer shut down its website earlier this month after hackers gained access to its systems.",
-        "এই সংবাদটি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে যাচাইকৃত আন্তর্জাতিক/জাতীয় সংবাদমাধ্যম BBC Technology-এর সর্বশেষ ফিড থেকে সংগৃহীত। বিস্তারিত জানতে উপরের '✓ Source ↗' লিঙ্কে ক্লিক করুন।"
+        "Denmark ranks among the top five countries in the Climate Change Performance Index, which tracks nations’ efforts to mitigate warming.",
+        "But international transport—including shipping—is one of the Scandinavian nation’s largest industries, and it’s a notoriously dirty sector, accounting for 57% of the country’s emissions. Waves spray up the sides of the banana-yellow electric ferry as…",
+        "বিস্তারিত পূর্ণাঙ্গ প্রতিবেদনটি সরাসরি যাচাইকৃত মূল সূত্র MIT Technology Review-এ (শুক্রবার, ১ জানুয়ারি ২০২৭) প্রকাশিত হয়েছে। উপরের '✓ Source ↗' লিঙ্কে ক্লিক করে মূল প্রতিবেদন পড়ুন।"
       ]
     },
     "p4-cyber-hardware": {
@@ -592,21 +592,22 @@
       "badge": "Cyber & Hardware",
       "page": 4,
       "readTime": "৩ min read",
-      "sourceName": "BBC Technology",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cwm22x8rrjvgo?at_medium=RSS&at_campaign=rss",
-      "headline": "Snapchat owner agrees to pay up to $500m in US child safety settlement",
-      "deck": "The firm said it would introduce features such as daily screen-time limits to teens in some US states.",
-      "byline": "Source: BBC Technology",
+      "sourceName": "IEEE Spectrum",
+      "sourceUrl": "https://spectrum.ieee.org/computer-science-board-game",
+      "headline": "Engineer Turns Basic Computer Science Into a Family Board Game",
+      "deck": "Around 2002, Allan Pincus wanted to play a computer game with his young son, Jared . The family PC would allow only one person to play at a time, though, so Pincus made an offhand wish. ALLAN PINCUS EMPLOYER: Bank of Ame…",
+      "byline": "Source: IEEE Spectrum",
       "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
       "image": "",
       "caption": "",
       "highlights": [
-        "Verified Source: BBC Technology (শুক্রবার, ১ জানুয়ারি ২০২৭)",
-        "The firm said it would introduce features such as daily screen-time limits to teens in some US states."
+        "Verified Source: IEEE Spectrum (শুক্রবার, ১ জানুয়ারি ২০২৭)",
+        "Around 2002, Allan Pincus wanted to play a computer game with his young son, Jared . The family PC would allow only one person to play at a time, though, so Pin…"
       ],
       "paragraphs": [
-        "The firm said it would introduce features such as daily screen-time limits to teens in some US states.",
-        "এই সংবাদটি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে যাচাইকৃত আন্তর্জাতিক/জাতীয় সংবাদমাধ্যম BBC Technology-এর সর্বশেষ ফিড থেকে সংগৃহীত। বিস্তারিত জানতে উপরের '✓ Source ↗' লিঙ্কে ক্লিক করুন।"
+        "Around 2002, Allan Pincus wanted to play a computer game with his young son, Jared . The family PC would allow only one person to play at a time, though, so Pincus made an offhand wish.",
+        "ALLAN PINCUS EMPLOYER: Bank of America in Hopewell, N.J. JOB TITLE: Vice president of global technology MEMBER GRADE: Member ALMA MATERS: Drexel University, Philadelphia National Technological University, Fort Collins, Colo. “I wish there were a computer-type game",
+        "বিস্তারিত পূর্ণাঙ্গ প্রতিবেদনটি সরাসরি যাচাইকৃত মূল সূত্র IEEE Spectrum-এ (শুক্রবার, ১ জানুয়ারি ২০২৭) প্রকাশিত হয়েছে। উপরের '✓ Source ↗' লিঙ্কে ক্লিক করে মূল প্রতিবেদন পড়ুন।"
       ]
     }
   },
@@ -615,13 +616,13 @@
     "slotName": "Morning",
     "slotRange": "6 AM – 2 PM",
     "tempC": 22,
-    "humidity": 66,
+    "humidity": 65,
     "precip": 0,
     "wind": 6,
-    "code": 3,
+    "code": 2,
     "isDay": 1,
-    "condition": "Overcast",
-    "observedAt": "2027-01-01T13:15",
+    "condition": "Partly cloudy",
+    "observedAt": "2027-01-01T13:30",
     "hourly8h": [
       {
         "time": "6 AM",

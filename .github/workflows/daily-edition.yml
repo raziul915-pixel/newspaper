@@ -2,13 +2,14 @@ name: Auto-Update News Every 8 Hours (Robirekha)
 
 on:
   schedule:
-    # Runs automatically every 8 hours:
-    # 00:00 UTC (6:00 AM BST), 08:00 UTC (2:00 PM BST), 16:00 UTC (10:00 PM BST)
-    - cron: '0 */8 * * *'
+    # Off-peak minute (:07) avoids GitHub Actions top-of-hour queue congestion:
+    # 00:07 UTC (6:07 AM BST), 08:07 UTC (2:07 PM BST), 16:07 UTC (10:07 PM BST)
+    - cron: '7 0,8,16 * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
   update-edition:
@@ -25,14 +26,18 @@ jobs:
       - name: Install Pillow for WebP photo optimization
         run: python3 -m pip install --quiet pillow
 
-      - name: Fetch verified RSS news, photos & rebuild edition
+      - name: Fetch verified RSS news, photos, Gen-Z summaries & rebuild edition
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_PUBLIC_URL: ${{ secrets.R2_PUBLIC_URL }}
         run: python3 scripts/update_daily_news.py
 
-      - name: Validate JSON and generated SEO/minified bundles
-        run: |
-          python3 -c "import json; json.load(open('data/latest.json')); json.load(open('data/editions.json')); print('JSON valid')"
-          test -f sitemap.xml && test -f robots.txt && test -f styles.min.css && test -f app.min.js && test -f articles.min.js
-          ls articles/*.html | wc -l
+      - name: Tier-3 Automated Pre-Publish Quality Gate
+        run: python3 scripts/verify_edition.py
 
       - name: Commit and push updated 8-hour edition
         run: |
@@ -45,3 +50,15 @@ jobs:
             git commit -m "chore(news): auto 8-hour verified update $(date -u +%Y-%m-%dT%H:%MZ)"
             git push origin main
           fi
+
+      - name: Notify search engines via IndexNow
+        run: python3 scripts/ping_indexnow.py
+
+      - name: Tier-3 Automated Failure Alert (Opens GitHub Issue only on failure)
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue create \
+            --title "⚠️ Robirekha 8-Hour Auto-Update Failed ($(date -u +%Y-%m-%dT%H:%MZ))" \
+            --body "The scheduled 8-hour newspaper update failed. Inspect the workflow logs here: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

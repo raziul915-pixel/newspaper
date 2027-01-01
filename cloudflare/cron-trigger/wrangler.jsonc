@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "robirekha-cron-trigger",
+  "main": "worker.js",
+  "compatibility_date": "2026-01-01",
+  "vars": {
+    "GITHUB_REPO": "raziul915-pixel/newspaper",
+    "WORKFLOW_FILE": "daily-edition.yml"
+  },
+  "triggers": {
+    "crons": [
+      "0 0,8,16 * * *"
+    ]
+  }
+}
