@@ -16,8 +16,60 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
-GEMINI_ENDPOINT = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
+_RESOLVED_MODEL = None
+
+
+def _resolve_gemini_model(api_key: str) -> str:
+    """Auto-discover the best active Gemini Flash model from Google's live /v1beta/models
+    endpoint so model version renames/retirements never cause HTTP 404."""
+    global _RESOLVED_MODEL
+    if _RESOLVED_MODEL:
+        return _RESOLVED_MODEL
+
+    env_model = os.environ.get("GEMINI_MODEL", "").strip()
+    if env_model:
+        _RESOLVED_MODEL = env_model
+        return _RESOLVED_MODEL
+
+    preferred = [
+        "gemini-2.5-flash",
+        "gemini-2.5-flash-lite",
+        "gemini-flash-latest",
+        "gemini-3-flash-preview",
+        "gemini-3.0-flash",
+        "gemini-2.0-flash",
+        "gemini-2.0-flash-lite",
+    ]
+    try:
+        req = urllib.request.Request(
+            f"https://generativelanguage.googleapis.com/v1beta/models?key={api_key}",
+            headers={"Accept": "application/json"},
+        )
+        data = json.loads(urllib.request.urlopen(req, timeout=12).read().decode("utf-8"))
+        available = [
+            (m.get("name") or "").replace("models/", "")
+            for m in (data.get("models") or [])
+            if "generateContent" in (m.get("supportedGenerationMethods") or [])
+        ]
+        for cand in preferred:
+            if cand in available:
+                _RESOLVED_MODEL = cand
+                print(f"[info] Auto-selected live Gemini model: {_RESOLVED_MODEL}", file=sys.stderr)
+                return _RESOLVED_MODEL
+        flash_any = [m for m in available if "flash" in m.lower() and "tts" not in m.lower() and "image" not in m.lower() and "audio" not in m.lower()]
+        if flash_any:
+            _RESOLVED_MODEL = flash_any[0]
+            print(f"[info] Auto-selected live Gemini model: {_RESOLVED_MODEL}", file=sys.stderr)
+            return _RESOLVED_MODEL
+        if available:
+            _RESOLVED_MODEL = available[0]
+            print(f"[info] Auto-selected live Gemini model: {_RESOLVED_MODEL}", file=sys.stderr)
+            return _RESOLVED_MODEL
+    except Exception as exc:
+        print(f"[warn] Gemini model discovery skipped: {exc}", file=sys.stderr)
+
+    _RESOLVED_MODEL = "gemini-flash-latest"
+    return _RESOLVED_MODEL
 
 SYSTEM_PROMPT = (
     "You are an editorial copywriter for Robirekha (রবিরেখা), a verified Bangladeshi digital newspaper "
@@ -192,22 +244,27 @@ def _summarize_with_gemini(item: dict, section_hint: str, date_label: str):
         "Rewrite faithfully into Robirekha's crisp Gen-Z Bangla-English JSON format."
     )
 
+    model_name = _resolve_gemini_model(api_key)
+    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent"
+    gen_cfg = {
+        "temperature": 0.25,
+        "maxOutputTokens": 900,
+        "responseMimeType": "application/json",
+    }
+    if "2.5" in model_name or "3" in model_name:
+        gen_cfg["thinkingConfig"] = {"thinkingBudget": 0}
+
     payload = {
         "system_instruction": {"parts": [{"text": SYSTEM_PROMPT}]},
         "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
-        "generationConfig": {
-            "temperature": 0.25,
-            "maxOutputTokens": 900,
-            "responseMimeType": "application/json",
-            "thinkingConfig": {"thinkingBudget": 0},
-        },
+        "generationConfig": gen_cfg,
     }
 
     for attempt in range(2):
         try:
             time.sleep(2.2 if attempt == 0 else 8.0)
             req = urllib.request.Request(
-                f"{GEMINI_ENDPOINT}?key={api_key}",
+                f"{endpoint}?key={api_key}",
                 data=json.dumps(payload).encode("utf-8"),
                 headers={"Content-Type": "application/json"},
                 method="POST",
@@ -235,10 +292,18 @@ def _summarize_with_gemini(item: dict, section_hint: str, date_label: str):
                 "engine": "gemini",
             }
         except urllib.error.HTTPError as exc:
-            if exc.code == 429 and attempt == 0:
-                print(f"[info] Gemini 429 rate-limit — backing off 8s...", file=sys.stderr)
+            err_body = ""
+            try:
+                err_body = exc.read().decode("utf-8", errors="ignore")[:180]
+            except Exception:
+                pass
+            if exc.code == 400 and "thinkingConfig" in gen_cfg and attempt == 0:
+                gen_cfg.pop("thinkingConfig", None)
                 continue
-            print(f"[warn] Gemini HTTP {exc.code} fallback ({item.get('title', '')[:40]})", file=sys.stderr)
+            if exc.code == 429 and attempt == 0:
+                print("[info] Gemini 429 rate-limit — backing off 8s...", file=sys.stderr)
+                continue
+            print(f"[warn] Gemini HTTP {exc.code} ({model_name}) fallback: {err_body}", file=sys.stderr)
             return None
         except Exception as exc:
             print(f"[warn] Gemini summarizer fallback ({item.get('title', '')[:40]}): {exc}", file=sys.stderr)
