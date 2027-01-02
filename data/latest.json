@@ -3,37 +3,37 @@
     "brand": "রবিরেখা",
     "domain": "robirekha.pages.dev",
     "editionTag": "Dhaka Edition • Verified News",
-    "date": "2027-01-01",
-    "issueNumber": 1,
-    "issueLabel": "Vol. 27, Issue 01",
-    "updatedAt": "2027-01-01T22:32:56+06:00",
-    "lastUpdatedLabel": "Night Update • 10:32 PM BST",
-    "imgVersion": "202701012232-afd29c"
+    "date": "2027-01-02",
+    "issueNumber": 2,
+    "issueLabel": "Vol. 27, Issue 02",
+    "updatedAt": "2027-01-02T11:52:21+06:00",
+    "lastUpdatedLabel": "Morning Update • 11:52 AM BST",
+    "imgVersion": "202701021152-47e522"
   },
   "skybox": {
     "leftPhoto": {
       "base": "images/p1_promo_left",
       "width": 514,
       "height": 690,
-      "alt": "মোদিকে তারেক রহমানের উপহার কূটনৈতিক শিষ্টাচার: জয়সোয়াল",
-      "title": "মোদিকে তারেক রহমানের উপহার কূটনৈতিক শিষ্টাচার: জয়সোয়াল (ছবি: প্রথম আলো)"
+      "alt": "ইরানজুড়ে ব্যাপক হামলা শুরু করেছে যুক্তরাষ্ট্র ও ইসরায়েল, মোজতবা খামেনি প্রধান লক্ষ্য",
+      "title": "ইরানজুড়ে ব্যাপক হামলা শুরু করেছে যুক্তরাষ্ট্র ও ইসরায়েল, মোজতবা খামেনি প্রধান লক্ষ্য (ছবি: বিবিসি নিউজ বাংলা)"
     },
     "rightPhoto": {
       "base": "images/p1_promo_right",
       "width": 640,
       "height": 426,
-      "alt": "Trump signs legislation to ban Chinese cars from US market",
-      "title": "Trump signs legislation to ban Chinese cars from US market (ছবি: BBC Technology)"
+      "alt": "The Trillion-Dollar Dead Heat in R&D Spending",
+      "title": "The Trillion-Dollar Dead Heat in R&D Spending (ছবি: IEEE Spectrum)"
     },
     "cards": [
       {
-        "title": "চালু হলো ট্রেনের টিকিট কাটার নতুন নিয়ম",
+        "title": "ঘন কুয়াশায় পাটুরিয়া–দৌলতদিয়া নৌপথে চার ঘণ্টা ফেরি চলাচল বন্ধ, ভোগান্তি",
         "section": "National",
         "pageRef": "২",
         "goPage": 2
       },
       {
-        "title": "Israeli attacks kill 18 Palestinians in Gaza, medics and witnesses say",
+        "title": "Burnham urged alternative to Iran strikes in Trump call, No 10 says",
         "section": "World",
         "pageRef": "৩",
         "goPage": 3
@@ -45,7 +45,7 @@
         "goPage": 4
       },
       {
-        "title": "অবৈধ আগ্নেয়াস্ত্র উদ্ধার কতটা সম্ভব, চ্যালেঞ্জ কোথায়?",
+        "title": "ইরানজুড়ে ব্যাপক Attack শুরু করেছে US ও ইসরায়েল, মোজতবা খামেনি প্রধান ল…",
         "section": "Front Page",
         "pageRef": "১",
         "openArticle": "p1-border-diplomacy"
@@ -81,15 +81,15 @@
   "p3WorldSnapshot": [
     {
       "label": "BBC World News",
-      "text": "Israeli attacks kill 18 Palestinians in Gaza, medics and witnesses say"
+      "text": "Burnham urged alternative to Iran strikes in Trump call, No 10 says"
     },
     {
       "label": "Al Jazeera",
-      "text": "Franklin expedition wreck dives paused: What it means for the mystery"
+      "text": "Lamine Yamal available for Barcelona derby after month out with injury"
     },
     {
       "label": "The Guardian",
-      "text": "Icy weather warnings in place across UK as Storm Eric leaves drivers stranded"
+      "text": "Middle East crisis live: Iran’s supreme leader Mojtaba Khamenei reportedly targeted; US deploys ‘mother of all bombs’ in attacks"
     }
   ],
   "p4TechSnapshot": [
@@ -99,7 +99,7 @@
     },
     {
       "label": "IEEE Spectrum",
-      "text": "Engineer Turns Basic Computer Science Into a Family Board Game"
+      "text": "The Trillion-Dollar Dead Heat in R&D Spending"
     },
     {
       "label": "BBC Technology",
@@ -139,25 +139,26 @@
       "page": 1,
       "readTime": "৩ min read",
       "sourceName": "প্রথম আলো",
-      "sourceUrl": "https://www.prothomalo.com/politics/ttunggipaarraayy-aainshrngkhlaa-baahiniir-sngge-snghrss-niht-1",
-      "headline": "টুঙ্গিপাড়ায় আইনশৃঙ্খলা বাহিনীর সঙ্গে Clash, নিহত ১",
-      "deck": "টুঙ্গিপাড়ায় আইনশৃঙ্খলা বাহিনীর সঙ্গে Clash, নিহত ১",
+      "sourceUrl": "https://www.prothomalo.com/bangladesh/o6e83cw7k5",
+      "headline": "কুড়িয়ে পাওয়া সোনার আংটি ও মায়ের শিক্ষা",
+      "deck": "আমি আংটিটা হাতে উঁচিয়ে ধরে চেঁচিয়ে বললাম, ‘সোনার আংটি, সোনার আংটি! পেয়েছি, পেয়েছি!’",
       "byline": "Source: প্রথম আলো",
-      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "date": "শনিবার, ২ জানুয়ারি ২০২৭",
       "image": "images/p1_hero.jpg",
       "imageBase": "images/p1_hero",
       "imageWidth": 1100,
       "imageHeight": 681,
-      "imageAlt": "টুঙ্গিপাড়ায় আইনশৃঙ্খলা বাহিনীর সঙ্গে Clash, নিহত ১",
-      "caption": "টুঙ্গিপাড়ায় আইনশৃঙ্খলা বাহিনীর সঙ্গে Clash, নিহত ১ • ছবি: প্রথম আলো",
+      "imageAlt": "কুড়িয়ে পাওয়া সোনার আংটি ও মায়ের শিক্ষা",
+      "caption": "কুড়িয়ে পাওয়া সোনার আংটি ও মায়ের শিক্ষা • ছবি: প্রথম আলো",
       "highlights": [
-        "🔥 Headline Takeaway: টুঙ্গিপাড়ায় আইনশৃঙ্খলা বাহিনীর সঙ্গে Clash, নিহত ১",
-        "📌 Key Detail: টুঙ্গিপাড়ায় আইনশৃঙ্খলা বাহিনীর সঙ্গে Clash, নিহত ১",
-        "✓ Official Source: প্রথম আলো (শুক্রবার, ১ জানুয়ারি ২০২৭)"
+        "🔥 Headline Takeaway: কুড়িয়ে পাওয়া সোনার আংটি ও মায়ের শিক্ষা",
+        "📌 Key Detail: আমি আংটিটা হাতে উঁচিয়ে ধরে চেঁচিয়ে বললাম, ‘সোনার আংটি, সোনার আংটি! পেয়েছি, পেয়েছি!’",
+        "✓ Official Source: প্রথম আলো (শনিবার, ২ জানুয়ারি ২০২৭)"
       ],
       "paragraphs": [
-        "টুঙ্গিপাড়ায় আইনশৃঙ্খলা বাহিনীর সঙ্গে Clash, নিহত ১",
-        "📌 Quick Context (Front Page • Politics): প্রথম আলো-এর সর্বশেষ verified feed থেকে এই update-টি নেওয়া হয়েছে (শুক্রবার, ১ জানুয়ারি ২০২৭)। Full details দেখতে উপরের '✓ Source ↗' link-এ tap করুন।"
+        "আমি আংটিটা হাতে উঁচিয়ে ধরে চেঁচিয়ে বললাম, ‘সোনার আংটি, সোনার আংটি!",
+        "পেয়েছি, পেয়েছি!’",
+        "📌 Full Verified Report: এই update-টি শনিবার, ২ জানুয়ারি ২০২৭ তারিখে প্রথম আলো-এ published হয়েছে। Original report পড়তে উপরের '✓ Source ↗' button-এ tap করুন।"
       ]
     },
     "p1-border-diplomacy": {
@@ -165,22 +166,22 @@
       "page": 1,
       "readTime": "২ min read",
       "sourceName": "বিবিসি নিউজ বাংলা",
-      "sourceUrl": "https://www.bbc.com/bengali/articles/cqn44gxw1d2ko?at_medium=RSS&at_campaign=rss",
-      "headline": "অবৈধ আগ্নেয়াস্ত্র উদ্ধার কতটা সম্ভব, চ্যালেঞ্জ কোথায়?",
-      "deck": "বাংলাদেশে রাজনৈতিক কর্মসূচিতে প্রকাশ্যে আগ্নেয়াস্ত্রের প্রদর্শন কিংবা ব্যবহারের ঘটনা সাধারণ মানুষের মধ্যে উদ্বেগ তৈরি করেছে। আইনশৃঙ্খলা বাহিনীর পক্ষ থেকে বারবার অবৈধ অস্ত্র উদ্ধারে Operation-এর বার্তা দেওয়া হলে…",
+      "sourceUrl": "https://www.bbc.com/bengali/articles/c6m223l83173o?at_medium=RSS&at_campaign=rss",
+      "headline": "ইরানজুড়ে ব্যাপক Attack শুরু করেছে US ও ইসরায়েল, মোজতবা খামেনি প্রধান লক্ষ্য",
+      "deck": "US ও ইসরায়েল ইরানের বিরুদ্ধে ক্ষেপণাস্ত্র ও ড্রোন Attack চালিয়েছে, এতে তেহরানসহ প্রধান শহরগুলোতে বিস্ফোরণের শব্দ শোনা গেছে। এই Attack-এর অন্যতম লক্ষ্যবস্তু ছিলেন ইরানের সর্বোচ্চ নেতা মোজতবা খামেনি। মার্কিন প্…",
       "byline": "Source: বিবিসি নিউজ বাংলা",
-      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "date": "শনিবার, ২ জানুয়ারি ২০২৭",
       "image": "",
       "caption": "",
       "highlights": [
-        "🔥 Headline Takeaway: অবৈধ আগ্নেয়াস্ত্র উদ্ধার কতটা সম্ভব, চ্যালেঞ্জ কোথায়?",
-        "📌 Key Detail: বাংলাদেশে রাজনৈতিক কর্মসূচিতে প্রকাশ্যে আগ্নেয়াস্ত্রের প্রদর্শন কিংবা ব্যবহারের ঘটনা সাধারণ মানুষের মধ্যে উদ্বেগ তৈরি করেছে। আইনশৃঙ্খলা বাহিনীর প…",
-        "✓ Official Source: বিবিসি নিউজ বাংলা (শুক্রবার, ১ জানুয়ারি ২০২৭)"
+        "🔥 Headline Takeaway: ইরানজুড়ে ব্যাপক Attack শুরু করেছে US ও ইসরায়েল, মোজতবা খামেনি প্রধান লক্ষ্য",
+        "📌 Key Detail: US ও ইসরায়েল ইরানের বিরুদ্ধে ক্ষেপণাস্ত্র ও ড্রোন Attack চালিয়েছে, এতে তেহরানসহ প্রধান শহরগুলোতে বিস্ফোরণের শব্দ শোনা গেছে। এই Attack-এর অন্যতম…",
+        "✓ Official Source: বিবিসি নিউজ বাংলা (শনিবার, ২ জানুয়ারি ২০২৭)"
       ],
       "paragraphs": [
-        "বাংলাদেশে রাজনৈতিক কর্মসূচিতে প্রকাশ্যে আগ্নেয়াস্ত্রের প্রদর্শন কিংবা ব্যবহারের ঘটনা সাধারণ মানুষের মধ্যে উদ্বেগ তৈরি করেছে।",
-        "আইনশৃঙ্খলা বাহিনীর পক্ষ থেকে বারবার অবৈধ অস্ত্র উদ্ধারে Operation-এর বার্তা দেওয়া হলেও, এত অস্ত্র আসছে কিভাবে, এমন প্রশ্নও তুলেছেন অনেকে?",
-        "📌 Full Verified Report: এই update-টি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে বিবিসি নিউজ বাংলা-এ published হয়েছে। Original report পড়তে উপরের '✓ Source ↗' button-এ tap করুন।"
+        "US ও ইসরায়েল ইরানের বিরুদ্ধে ক্ষেপণাস্ত্র ও ড্রোন Attack চালিয়েছে, এতে তেহরানসহ প্রধান শহরগুলোতে বিস্ফোরণের শব্দ শোনা গেছে।",
+        "এই Attack-এর অন্যতম লক্ষ্যবস্তু ছিলেন ইরানের সর্বোচ্চ নেতা মোজতবা খামেনি। মার্কিন প্রেসিডেন্ট Trump বলেছেন, এই Attack বেশ কয়েকদিন ধরে চলবে।",
+        "📌 Full Verified Report: এই update-টি শনিবার, ২ জানুয়ারি ২০২৭ তারিখে বিবিসি নিউজ বাংলা-এ published হয়েছে। Original report পড়তে উপরের '✓ Source ↗' button-এ tap করুন।"
       ]
     },
     "p1-parliament-bill": {
@@ -188,22 +189,22 @@
       "page": 1,
       "readTime": "২ min read",
       "sourceName": "প্রথম আলো",
-      "sourceUrl": "https://www.prothomalo.com/bangladesh/district/v8fx2oyti9",
-      "headline": "সীমান্ত এক্সপ্রেস ট্রেনে পেট্রলবোমা Attack-এর ঘটনায় কার্যক্রম Ban যুবলীগ কর্মী গ্রেপ্তার, Court-এ স্বীকারোক্তি",
-      "deck": "খুলনায় সীমান্ত এক্সপ্রেস ট্রেনে পেট্রলবোমা নিক্ষেপের ঘটনায় আবুল কালাম (৩৫) নামের এক ব্যক্তিকে গ্রেপ্তার করেছে রেলওয়ে Police। তিনি নগরের ২১ নম্বর ওয়ার্ডের যুবলীগের কর্মী বলে Police জানিয়েছে।",
+      "sourceUrl": "https://www.prothomalo.com/bangladesh/district/d6a95myl5w",
+      "headline": "তেঁতুলিয়া সীমান্তে আটক বিএসএফ সদস্যকে ফেরত দিল বিজিবি",
+      "deck": "পতাকা বৈঠকে বিএসএফের পক্ষ থেকে দাবি করা হয়, তাঁদের সদস্য ভুল করে বাংলাদেশে ঢুকে পড়েছিলেন। এ ঘটনায় বিএসএফ দুঃখ প্রকাশ করেছে।",
       "byline": "Source: প্রথম আলো",
-      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "date": "শনিবার, ২ জানুয়ারি ২০২৭",
       "image": "",
       "caption": "",
       "paragraphs": [
-        "খুলনায় সীমান্ত এক্সপ্রেস ট্রেনে পেট্রলবোমা নিক্ষেপের ঘটনায় আবুল কালাম (৩৫) নামের এক ব্যক্তিকে গ্রেপ্তার করেছে রেলওয়ে Police।",
-        "তিনি নগরের ২১ নম্বর ওয়ার্ডের যুবলীগের কর্মী বলে Police জানিয়েছে।",
-        "📌 Full Verified Report: এই update-টি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে প্রথম আলো-এ published হয়েছে। Original report পড়তে উপরের '✓ Source ↗' button-এ tap করুন।"
+        "পতাকা বৈঠকে বিএসএফের পক্ষ থেকে দাবি করা হয়, তাঁদের সদস্য ভুল করে বাংলাদেশে ঢুকে পড়েছিলেন।",
+        "এ ঘটনায় বিএসএফ দুঃখ প্রকাশ করেছে।",
+        "📌 Full Verified Report: এই update-টি শনিবার, ২ জানুয়ারি ২০২৭ তারিখে প্রথম আলো-এ published হয়েছে। Original report পড়তে উপরের '✓ Source ↗' button-এ tap করুন।"
       ],
       "highlights": [
-        "🔥 Headline Takeaway: সীমান্ত এক্সপ্রেস ট্রেনে পেট্রলবোমা Attack-এর ঘটনায় কার্যক্রম Ban যুবলীগ কর্মী গ্রেপ্তার, Court-এ স্বীকারোক্তি",
-        "📌 Key Detail: খুলনায় সীমান্ত এক্সপ্রেস ট্রেনে পেট্রলবোমা নিক্ষেপের ঘটনায় আবুল কালাম (৩৫) নামের এক ব্যক্তিকে গ্রেপ্তার করেছে রেলওয়ে Police। তিনি নগরের ২১ নম্বর …",
-        "✓ Official Source: প্রথম আলো (শুক্রবার, ১ জানুয়ারি ২০২৭)"
+        "🔥 Headline Takeaway: তেঁতুলিয়া সীমান্তে আটক বিএসএফ সদস্যকে ফেরত দিল বিজিবি",
+        "📌 Key Detail: পতাকা বৈঠকে বিএসএফের পক্ষ থেকে দাবি করা হয়, তাঁদের সদস্য ভুল করে বাংলাদেশে ঢুকে পড়েছিলেন। এ ঘটনায় বিএসএফ দুঃখ প্রকাশ করেছে।",
+        "✓ Official Source: প্রথম আলো (শনিবার, ২ জানুয়ারি ২০২৭)"
       ]
     },
     "p1-parliament-watch": {
@@ -211,21 +212,22 @@
       "page": 1,
       "readTime": "২ min read",
       "sourceName": "বিবিসি নিউজ বাংলা",
-      "sourceUrl": "https://www.bbc.com/bengali/articles/cmlyyv4kqjl2o?at_medium=RSS&at_campaign=rss",
-      "headline": "এমন কোনো খাবার আছে যা মেজাজ ভালো রাখতে পারে?",
-      "deck": "আমাদের মন এবং পরিপাকতন্ত্রের মধ্যে একটি গভীর সংযোগ রয়েছে - তাহলে সঠিক খাবার কি আমাদের মানসিক স্বাস্থ্যের উন্নতি ঘটাতে পারে?",
+      "sourceUrl": "https://www.bbc.com/bengali/articles/cjg44v203yd5o?at_medium=RSS&at_campaign=rss",
+      "headline": "পত্রিকা: 'আলোচিত 'যশোর ষড়যন্ত্র'; কী ঘটেছিল পর্দার আড়ালে'",
+      "deck": "আজ শনিবার, দোসরা জানুয়ারি ঢাকা থেকে প্রকাশিত পত্রিকার পাতাজুড়ে গোপালগঞ্জের টুঙ্গিপাড়ায় কার্যক্রম Ban আওয়ামী লীগের নেতাকর্মীদের সঙ্গে যৌথবাহিনীর Clash-এর খবর গুরুত্ব পেয়েছে। Operation-এর পাশাপাশি মাঠ প্রশাসন …",
       "byline": "Source: বিবিসি নিউজ বাংলা",
-      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "date": "শনিবার, ২ জানুয়ারি ২০২৭",
       "image": "",
       "caption": "",
       "paragraphs": [
-        "আমাদের মন এবং পরিপাকতন্ত্রের মধ্যে একটি গভীর সংযোগ রয়েছে - তাহলে সঠিক খাবার কি আমাদের মানসিক স্বাস্থ্যের উন্নতি ঘটাতে পারে?",
-        "📌 Quick Context (Front Page • Accountability): বিবিসি নিউজ বাংলা-এর সর্বশেষ verified feed থেকে এই update-টি নেওয়া হয়েছে (শুক্রবার, ১ জানুয়ারি ২০২৭)। Full details দেখতে উপরের '✓ Source ↗' link-এ tap করুন।"
+        "আজ শনিবার, দোসরা জানুয়ারি ঢাকা থেকে প্রকাশিত পত্রিকার পাতাজুড়ে গোপালগঞ্জের টুঙ্গিপাড়ায় কার্যক্রম Ban আওয়ামী লীগের নেতাকর্মীদের সঙ্গে যৌথবাহিনীর Clash-এর খবর গুরুত্ব পেয়েছে।",
+        "Operation-এর পাশাপাশি মাঠ প্রশাসন পুনগর্ঠন; সংসদের জমি ভাড়া দিয়ে Crore Taka আয় করতে চায় দুই ক্লাব এবং ঢাকা-দিল্লির সম্পর্ক এগিয়ে নেওয়ার প্রত্যাশা ব্যক্তের খবরও রয়েছে।",
+        "📌 Full Verified Report: এই update-টি শনিবার, ২ জানুয়ারি ২০২৭ তারিখে বিবিসি নিউজ বাংলা-এ published হয়েছে। Original report পড়তে উপরের '✓ Source ↗' button-এ tap করুন।"
       ],
       "highlights": [
-        "🔥 Headline Takeaway: এমন কোনো খাবার আছে যা মেজাজ ভালো রাখতে পারে?",
-        "📌 Key Detail: আমাদের মন এবং পরিপাকতন্ত্রের মধ্যে একটি গভীর সংযোগ রয়েছে - তাহলে সঠিক খাবার কি আমাদের মানসিক স্বাস্থ্যের উন্নতি ঘটাতে পারে?",
-        "✓ Official Source: বিবিসি নিউজ বাংলা (শুক্রবার, ১ জানুয়ারি ২০২৭)"
+        "🔥 Headline Takeaway: পত্রিকা: 'আলোচিত 'যশোর ষড়যন্ত্র'; কী ঘটেছিল পর্দার আড়ালে'",
+        "📌 Key Detail: আজ শনিবার, দোসরা জানুয়ারি ঢাকা থেকে প্রকাশিত পত্রিকার পাতাজুড়ে গোপালগঞ্জের টুঙ্গিপাড়ায় কার্যক্রম Ban আওয়ামী লীগের নেতাকর্মীদের সঙ্গে যৌথবাহিনী…",
+        "✓ Official Source: বিবিসি নিউজ বাংলা (শনিবার, ২ জানুয়ারি ২০২৭)"
       ]
     },
     "p1-election-mandate": {
@@ -233,21 +235,22 @@
       "page": 1,
       "readTime": "২ min read",
       "sourceName": "প্রথম আলো",
-      "sourceUrl": "https://www.prothomalo.com/bangladesh/modike-taarek-rhmaaner-uphaar-kuuttnaitik-shissttaacaar-jyysoyyaal",
-      "headline": "মোদিকে তারেক রহমানের উপহার কূটনৈতিক শিষ্টাচার: জয়সোয়াল",
-      "deck": "মোদিকে তারেক রহমানের উপহার কূটনৈতিক শিষ্টাচার: জয়সোয়াল",
+      "sourceUrl": "https://www.prothomalo.com/bangladesh/crime/xvfs0gbulf",
+      "headline": "‘তিন দিনে ফ্লাইট, পৌঁছানোর পর পেমেন্ট’, চটকদার বিজ্ঞাপনে প্রতারিত অভিবাসন প্রত্যাশীরা",
+      "deck": "Law-তে আছে লাইসেন্স ছাড়া রিক্রুটমেন্ট–সংক্রান্ত কোনো কাজ করা যায় না। অন্যদিকে বিদেশে পাঠানোর নামে প্রতারণার ঘটনা নিয়মিত ঘটছে।",
       "byline": "Source: প্রথম আলো",
-      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "date": "শনিবার, ২ জানুয়ারি ২০২৭",
       "image": "",
       "caption": "",
       "paragraphs": [
-        "মোদিকে তারেক রহমানের উপহার কূটনৈতিক শিষ্টাচার: জয়সোয়াল",
-        "📌 Quick Context (Front Page • Parliament Map): প্রথম আলো-এর সর্বশেষ verified feed থেকে এই update-টি নেওয়া হয়েছে (শুক্রবার, ১ জানুয়ারি ২০২৭)। Full details দেখতে উপরের '✓ Source ↗' link-এ tap করুন।"
+        "Law-তে আছে লাইসেন্স ছাড়া রিক্রুটমেন্ট–সংক্রান্ত কোনো কাজ করা যায় না।",
+        "অন্যদিকে বিদেশে পাঠানোর নামে প্রতারণার ঘটনা নিয়মিত ঘটছে।",
+        "📌 Full Verified Report: এই update-টি শনিবার, ২ জানুয়ারি ২০২৭ তারিখে প্রথম আলো-এ published হয়েছে। Original report পড়তে উপরের '✓ Source ↗' button-এ tap করুন।"
       ],
       "highlights": [
-        "🔥 Headline Takeaway: মোদিকে তারেক রহমানের উপহার কূটনৈতিক শিষ্টাচার: জয়সোয়াল",
-        "📌 Key Detail: মোদিকে তারেক রহমানের উপহার কূটনৈতিক শিষ্টাচার: জয়সোয়াল",
-        "✓ Official Source: প্রথম আলো (শুক্রবার, ১ জানুয়ারি ২০২৭)"
+        "🔥 Headline Takeaway: ‘তিন দিনে ফ্লাইট, পৌঁছানোর পর পেমেন্ট’, চটকদার বিজ্ঞাপনে প্রতারিত অভিবাসন প্রত্যাশীরা",
+        "📌 Key Detail: Law-তে আছে লাইসেন্স ছাড়া রিক্রুটমেন্ট–সংক্রান্ত কোনো কাজ করা যায় না। অন্যদিকে বিদেশে পাঠানোর নামে প্রতারণার ঘটনা নিয়মিত ঘটছে।",
+        "✓ Official Source: প্রথম আলো (শনিবার, ২ জানুয়ারি ২০২৭)"
       ]
     },
     "p1-special-cse": {
@@ -255,28 +258,28 @@
       "page": 1,
       "readTime": "৪ min read",
       "sourceName": "IEEE Spectrum",
-      "sourceUrl": "https://spectrum.ieee.org/engineering-milestones-in-2027",
+      "sourceUrl": "https://spectrum.ieee.org/weird-times-in-tech",
       "person": "Tech Deep Dive",
       "personFull": "BD CSE & Semiconductor Shift",
-      "headline": "11 Engineering Milestones to Expect in 2027",
-      "deck": "Sunlike Fusion Reactors Practical fusion reactors have been an elusive goal for decades. But in 2027, two test facilities may finally demonstrate net energy generation. In Devens, Mass., Commonwealth Fusion Sys…",
+      "headline": "Here’s to a Year of Innovating Interestingly",
+      "deck": "I’ve been seeing a lot of live comedy lately. By “a lot,” I mean three shows in the last two months, which is more than the sum total in my life up to now. Why comedy? Because these are weird, often troubling t…",
       "byline": "Source: IEEE Spectrum",
-      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "date": "শনিবার, ২ জানুয়ারি ২০২৭",
       "image": "images/p1_interview.jpg",
       "imageBase": "images/p1_interview",
       "imageWidth": 760,
       "imageHeight": 1014,
-      "imageAlt": "11 Engineering Milestones to Expect in 2027",
-      "caption": "11 Engineering Milestones to Expect in 2027 • ছবি: IEEE Spectrum",
+      "imageAlt": "Here’s to a Year of Innovating Interestingly",
+      "caption": "Here’s to a Year of Innovating Interestingly • ছবি: IEEE Spectrum",
       "highlights": [
-        "🔥 Headline Takeaway: 11 Engineering Milestones to Expect in 2027",
-        "📌 Key Detail: Sunlike Fusion Reactors Practical fusion reactors have been an elusive goal for decades. But in 2027, two test facilities may finally demonstrate…",
-        "✓ Official Source: IEEE Spectrum (শুক্রবার, ১ জানুয়ারি ২০২৭)"
+        "🔥 Headline Takeaway: Here’s to a Year of Innovating Interestingly",
+        "📌 Key Detail: I’ve been seeing a lot of live comedy lately. By “a lot,” I mean three shows in the last two months, which is more than the sum total in my life …",
+        "✓ Official Source: IEEE Spectrum (শনিবার, ২ জানুয়ারি ২০২৭)"
       ],
       "paragraphs": [
-        "Sunlike Fusion Reactors Practical fusion reactors have been an elusive goal for decades. But in 2027, two test facilities may finally demonstrate net energy generation.",
-        "In Devens, Mass., Commonwealth Fusion Systems plans to switch on its Sparc test reactor. If successful, it will be the first fusion reactor from a commercial company to reach this milestone. Meanwhile, the Chinese Academy of Sciences expects to go one step further and record the f",
-        "📌 Full Verified Report: এই update-টি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে IEEE Spectrum-এ published হয়েছে। Original report পড়তে উপরের '✓ Source ↗' button-এ tap করুন।"
+        "I’ve been seeing a lot of live comedy lately. By “a lot,” I mean three shows in the last two months, which is more than the sum total in my life up to now. Why comedy?",
+        "Because these are weird, often troubling times, and I’m choosing to laugh instead of cry, or collapse, or binge-watch whatever. At last night’s show, generational rifts were a rich source of humor. Alpha, Z, millennials, X. As a late baby boomer, I’m pretty sure I was the oldest pe",
+        "📌 Full Verified Report: এই update-টি শনিবার, ২ জানুয়ারি ২০২৭ তারিখে IEEE Spectrum-এ published হয়েছে। Original report পড়তে উপরের '✓ Source ↗' button-এ tap করুন।"
       ]
     },
     "p2-trillion-roadmap": {
@@ -285,25 +288,25 @@
       "page": 2,
       "readTime": "৩ min read",
       "sourceName": "প্রথম আলো",
-      "sourceUrl": "https://www.prothomalo.com/bangladesh/caalu-hlo-ttrener-ttikitt-kaattaar-ntun-niyym",
-      "headline": "চালু হলো ট্রেনের টিকিট কাটার নতুন নিয়ম",
-      "deck": "চালু হলো ট্রেনের টিকিট কাটার নতুন নিয়ম",
+      "sourceUrl": "https://www.prothomalo.com/bangladesh/district/73suy7royc",
+      "headline": "ঘন কুয়াশায় পাটুরিয়া–দৌলতদিয়া নৌপথে চার ঘণ্টা ফেরি চলাচল বন্ধ, ভোগান্তি",
+      "deck": "ঘন কুয়াশার কারণে পদ্মা নদীর মানিকগঞ্জের পাটুরিয়া ও রাজবাড়ীর দৌলতদিয়া এবং মানিকগঞ্জের আরিচা ও পাবনার কাজিরহাট নৌপথে ফেরি চলাচল বন্ধ রেখেছে বাংলাদেশ অভ্যন্তরীণ নৌপরিবহন করপোরেশন।",
       "byline": "Source: প্রথম আলো",
-      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "date": "শনিবার, ২ জানুয়ারি ২০২৭",
       "image": "images/p2_national_lead.jpg",
       "imageBase": "images/p2_national_lead",
       "imageWidth": 1100,
       "imageHeight": 619,
-      "imageAlt": "চালু হলো ট্রেনের টিকিট কাটার নতুন নিয়ম",
-      "caption": "চালু হলো ট্রেনের টিকিট কাটার নতুন নিয়ম • ছবি: প্রথম আলো",
+      "imageAlt": "ঘন কুয়াশায় পাটুরিয়া–দৌলতদিয়া নৌপথে চার ঘণ্টা ফেরি চলাচল বন্ধ, ভোগান্তি",
+      "caption": "ঘন কুয়াশায় পাটুরিয়া–দৌলতদিয়া নৌপথে চার ঘণ্টা ফেরি চলাচল বন্ধ, ভোগান্তি • ছবি: প্রথম আলো",
       "highlights": [
-        "🔥 Headline Takeaway: চালু হলো ট্রেনের টিকিট কাটার নতুন নিয়ম",
-        "📌 Key Detail: চালু হলো ট্রেনের টিকিট কাটার নতুন নিয়ম",
-        "✓ Official Source: প্রথম আলো (শুক্রবার, ১ জানুয়ারি ২০২৭)"
+        "🔥 Headline Takeaway: ঘন কুয়াশায় পাটুরিয়া–দৌলতদিয়া নৌপথে চার ঘণ্টা ফেরি চলাচল বন্ধ, ভোগান্তি",
+        "📌 Key Detail: ঘন কুয়াশার কারণে পদ্মা নদীর মানিকগঞ্জের পাটুরিয়া ও রাজবাড়ীর দৌলতদিয়া এবং মানিকগঞ্জের আরিচা ও পাবনার কাজিরহাট নৌপথে ফেরি চলাচল বন্ধ রেখেছে বাংলাদে…",
+        "✓ Official Source: প্রথম আলো (শনিবার, ২ জানুয়ারি ২০২৭)"
       ],
       "paragraphs": [
-        "চালু হলো ট্রেনের টিকিট কাটার নতুন নিয়ম",
-        "📌 Quick Context (National • Economy & Infra): প্রথম আলো-এর সর্বশেষ verified feed থেকে এই update-টি নেওয়া হয়েছে (শুক্রবার, ১ জানুয়ারি ২০২৭)। Full details দেখতে উপরের '✓ Source ↗' link-এ tap করুন।"
+        "ঘন কুয়াশার কারণে পদ্মা নদীর মানিকগঞ্জের পাটুরিয়া ও রাজবাড়ীর দৌলতদিয়া এবং মানিকগঞ্জের আরিচা ও পাবনার কাজিরহাট নৌপথে ফেরি চলাচল বন্ধ রেখেছে বাংলাদেশ অভ্যন্তরীণ নৌপরিবহন করপোরেশন।",
+        "📌 Quick Context (National • Economy & Infra): প্রথম আলো-এর সর্বশেষ verified feed থেকে এই update-টি নেওয়া হয়েছে (শনিবার, ২ জানুয়ারি ২০২৭)। Full details দেখতে উপরের '✓ Source ↗' link-এ tap করুন।"
       ]
     },
     "p2-gas-wells": {
@@ -312,26 +315,26 @@
       "page": 2,
       "readTime": "২ min read",
       "sourceName": "বিবিসি নিউজ বাংলা",
-      "sourceUrl": "https://www.bbc.com/bengali/articles/crx22y81e0zeo?at_medium=RSS&at_campaign=rss",
-      "headline": "আওয়ামী লীগের ভবিষ্যৎ এখন কী?",
-      "deck": "বাংলাদেশের ক্ষমতাচ্যুত PM শেখ হাসিনা দেশে ফিরতে পারবেন- তার সমর্থকরা এমন আশা করলেও সেটা বাস্তব হয়নি। অন্যদিকে, যৌথ বাহিনীর Operation শুরু হওয়ায় নতুন করে চাপে পড়েছেন দেশে থাকা নেতা-কর্মীরা। এমন অবস্থায় কার্যক্রম…",
+      "sourceUrl": "https://www.bbc.com/bengali/articles/ck200xzw651vo?at_medium=RSS&at_campaign=rss",
+      "headline": "'বাংলাদেশের Politics চব্বিশের গণ-অভ্যুত্থানের পক্ষ-বিপক্ষ শক্তির দ্বন্দ্বে আবর্তিত'",
+      "deck": "ক্ষমতাচ্যুত আওয়ামী লীগের একটি সমর্থকগোষ্ঠী রয়েছে এবং দলটি আবারও রাজনৈতিক অবস্থান ফিরে পেতে চাইবে বলে মনে করেন মহিউদ্দিন আহমদ। অন্যদিকে যারা আওয়ামী লীগকে ক্ষমতাচ্যুত করেছে, তারাও নিজেদের রাজনৈতিক অবস্থান ধরে রাখ…",
       "byline": "Source: বিবিসি নিউজ বাংলা",
-      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "date": "শনিবার, ২ জানুয়ারি ২০২৭",
       "image": "images/p2_national_energy.jpg",
       "imageBase": "images/p2_national_energy",
       "imageWidth": 840,
       "imageHeight": 630,
-      "imageAlt": "আওয়ামী লীগের ভবিষ্যৎ এখন কী?",
-      "caption": "আওয়ামী লীগের ভবিষ্যৎ এখন কী? • ছবি: বিবিসি নিউজ বাংলা",
+      "imageAlt": "'বাংলাদেশের Politics চব্বিশের গণ-অভ্যুত্থানের পক্ষ-বিপক্ষ শক্তির দ্বন্দ্বে আবর্তিত'",
+      "caption": "'বাংলাদেশের Politics চব্বিশের গণ-অভ্যুত্থানের পক্ষ-বিপক্ষ শক্তির দ্বন্দ্বে আবর্তিত' • ছবি: বিবিসি নিউজ বাংলা",
       "highlights": [
-        "🔥 Headline Takeaway: আওয়ামী লীগের ভবিষ্যৎ এখন কী?",
-        "📌 Key Detail: বাংলাদেশের ক্ষমতাচ্যুত PM শেখ হাসিনা দেশে ফিরতে পারবেন- তার সমর্থকরা এমন আশা করলেও সেটা বাস্তব হয়নি। অন্যদিকে, যৌথ বাহিনীর Operation শুরু হওয়ায় ন…",
-        "✓ Official Source: বিবিসি নিউজ বাংলা (শুক্রবার, ১ জানুয়ারি ২০২৭)"
+        "🔥 Headline Takeaway: 'বাংলাদেশের Politics চব্বিশের গণ-অভ্যুত্থানের পক্ষ-বিপক্ষ শক্তির দ্বন্দ্বে আবর্তিত'",
+        "📌 Key Detail: ক্ষমতাচ্যুত আওয়ামী লীগের একটি সমর্থকগোষ্ঠী রয়েছে এবং দলটি আবারও রাজনৈতিক অবস্থান ফিরে পেতে চাইবে বলে মনে করেন মহিউদ্দিন আহমদ। অন্যদিকে যারা আওয়াম…",
+        "✓ Official Source: বিবিসি নিউজ বাংলা (শনিবার, ২ জানুয়ারি ২০২৭)"
       ],
       "paragraphs": [
-        "বাংলাদেশের ক্ষমতাচ্যুত PM শেখ হাসিনা দেশে ফিরতে পারবেন- তার সমর্থকরা এমন আশা করলেও সেটা বাস্তব হয়নি। অন্যদিকে, যৌথ বাহিনীর Operation শুরু হওয়ায় নতুন করে চাপে পড়েছেন দেশে থাকা নেতা-কর্মীরা।",
-        "এমন অবস্থায় কার্যক্রম Ban আওয়ামী লীগের ভবিষ্যত কী? দলটির নেতা-কর্মীরাই বা কী ভাবছেন?",
-        "📌 Full Verified Report: এই update-টি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে বিবিসি নিউজ বাংলা-এ published হয়েছে। Original report পড়তে উপরের '✓ Source ↗' button-এ tap করুন।"
+        "ক্ষমতাচ্যুত আওয়ামী লীগের একটি সমর্থকগোষ্ঠী রয়েছে এবং দলটি আবারও রাজনৈতিক অবস্থান ফিরে পেতে চাইবে বলে মনে করেন মহিউদ্দিন আহমদ।",
+        "অন্যদিকে যারা আওয়ামী লীগকে ক্ষমতাচ্যুত করেছে, তারাও নিজেদের রাজনৈতিক অবস্থান ধরে রাখতে চাইবে।",
+        "📌 Full Verified Report: এই update-টি শনিবার, ২ জানুয়ারি ২০২৭ তারিখে বিবিসি নিউজ বাংলা-এ published হয়েছে। Original report পড়তে উপরের '✓ Source ↗' button-এ tap করুন।"
       ]
     },
     "p2-waste-energy": {
@@ -340,22 +343,22 @@
       "page": 2,
       "readTime": "২ min read",
       "sourceName": "প্রথম আলো",
-      "sourceUrl": "https://www.prothomalo.com/bangladesh/capital/9asiz0mr3z",
-      "headline": "জাতির মননশীলতা নির্মাণে চিত্তরঞ্জন সাহার অবদান অসামান্য",
-      "deck": "সভায় মুক্তিযুদ্ধ জাদুঘরের ট্রাস্টি মফিদুল হক বলেন, প্রকাশকেরা ব্যবসায় একে অপরের প্রতিদ্বন্দ্বী হলেও তাঁরা সবাই আলোর পথের যাত্রী। চিত্তরঞ্জন সাহা সেই জায়গায় পথ দেখিয়ে গেছেন।",
+      "sourceUrl": "https://www.prothomalo.com/bangladesh/district/p07k4ecqv5",
+      "headline": "শেরপুরে মাদক কারবারের প্রতিবাদ করায় যুবদল কর্মীকে কুপিয়ে হত্যা",
+      "deck": "শেরপুরের নালিতাবাড়ী উপজেলায় মাদক কারবারের প্রতিবাদ করায় যুবদলের এক কর্মীকে কুপিয়ে হত্যা করা হয়েছে। গতকাল শুক্রবার সন্ধ্যায় নালিতাবাড়ী শহরের দক্ষিণ Market-এর ছিটপাড়া মহল্লায় তাঁর ওপর Attack-এর ঘটনা ঘটে।",
       "byline": "Source: প্রথম আলো",
-      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "date": "শনিবার, ২ জানুয়ারি ২০২৭",
       "image": "",
       "caption": "",
       "paragraphs": [
-        "সভায় মুক্তিযুদ্ধ জাদুঘরের ট্রাস্টি মফিদুল হক বলেন, প্রকাশকেরা ব্যবসায় একে অপরের প্রতিদ্বন্দ্বী হলেও তাঁরা সবাই আলোর পথের যাত্রী।",
-        "চিত্তরঞ্জন সাহা সেই জায়গায় পথ দেখিয়ে গেছেন।",
-        "📌 Full Verified Report: এই update-টি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে প্রথম আলো-এ published হয়েছে। Original report পড়তে উপরের '✓ Source ↗' button-এ tap করুন।"
+        "শেরপুরের নালিতাবাড়ী উপজেলায় মাদক কারবারের প্রতিবাদ করায় যুবদলের এক কর্মীকে কুপিয়ে হত্যা করা হয়েছে।",
+        "গতকাল শুক্রবার সন্ধ্যায় নালিতাবাড়ী শহরের দক্ষিণ Market-এর ছিটপাড়া মহল্লায় তাঁর ওপর Attack-এর ঘটনা ঘটে।",
+        "📌 Full Verified Report: এই update-টি শনিবার, ২ জানুয়ারি ২০২৭ তারিখে প্রথম আলো-এ published হয়েছে। Original report পড়তে উপরের '✓ Source ↗' button-এ tap করুন।"
       ],
       "highlights": [
-        "🔥 Headline Takeaway: জাতির মননশীলতা নির্মাণে চিত্তরঞ্জন সাহার অবদান অসামান্য",
-        "📌 Key Detail: সভায় মুক্তিযুদ্ধ জাদুঘরের ট্রাস্টি মফিদুল হক বলেন, প্রকাশকেরা ব্যবসায় একে অপরের প্রতিদ্বন্দ্বী হলেও তাঁরা সবাই আলোর পথের যাত্রী। চিত্তরঞ্জন সাহা …",
-        "✓ Official Source: প্রথম আলো (শুক্রবার, ১ জানুয়ারি ২০২৭)"
+        "🔥 Headline Takeaway: শেরপুরে মাদক কারবারের প্রতিবাদ করায় যুবদল কর্মীকে কুপিয়ে হত্যা",
+        "📌 Key Detail: শেরপুরের নালিতাবাড়ী উপজেলায় মাদক কারবারের প্রতিবাদ করায় যুবদলের এক কর্মীকে কুপিয়ে হত্যা করা হয়েছে। গতকাল শুক্রবার সন্ধ্যায় নালিতাবাড়ী শহরের দক্ষি…",
+        "✓ Official Source: প্রথম আলো (শনিবার, ২ জানুয়ারি ২০২৭)"
       ]
     },
     "p2-brief-1": {
@@ -363,22 +366,22 @@
       "page": 2,
       "readTime": "২ min read",
       "sourceName": "বিবিসি নিউজ বাংলা",
-      "sourceUrl": "https://www.bbc.com/bengali/articles/cqn00w05yg52o?at_medium=RSS&at_campaign=rss",
-      "headline": "ভারত-শাসিত কাশ্মীরে তুষারধসে ৬৫ জনের মৃত্যু, Disaster-এর খবর পেতে কেন এত দেরি?",
-      "deck": "২৬ ও ২৭শে ডিসেম্বরের মধ্যবর্তী রাতে এই দুর্ঘটনা ঘটেছিল। কিন্তু যোগাযোগ ব্যবস্থা বিচ্ছিন্ন হয়ে যাওয়ায় বৃহস্পতিবার এই Disaster-এর খবর সামনে আসে।",
+      "sourceUrl": "https://www.bbc.com/bengali/articles/crwyy67lde4do?at_medium=RSS&at_campaign=rss",
+      "headline": "গোপালগঞ্জে যৌথবাহিনী-আওয়ামী লীগ Clash-এ নিহত ছয়, ১৪৪ ধারা জারি",
+      "deck": "বাংলাদেশের গোপালগঞ্জের টুঙ্গিপাড়া উপজেলায় কার্যক্রম Ban আওয়ামী লীগের নেতা-কর্মীদের সাথে যৌথ বাহিনীর সদস্যদের Clash হয়েছে। এতে গুলিবিদ্ধ হয়ে একজন নিহত হয়েছে বলে জানা গেছে। শুক্রবার সন্ধ্যার এই ঘটনার প্রেক্ষাপট…",
       "byline": "Source: বিবিসি নিউজ বাংলা",
-      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "date": "শনিবার, ২ জানুয়ারি ২০২৭",
       "image": "",
       "caption": "",
       "paragraphs": [
-        "২৬ ও ২৭শে ডিসেম্বরের মধ্যবর্তী রাতে এই দুর্ঘটনা ঘটেছিল।",
-        "কিন্তু যোগাযোগ ব্যবস্থা বিচ্ছিন্ন হয়ে যাওয়ায় বৃহস্পতিবার এই Disaster-এর খবর সামনে আসে।",
-        "📌 Full Verified Report: এই update-টি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে বিবিসি নিউজ বাংলা-এ published হয়েছে। Original report পড়তে উপরের '✓ Source ↗' button-এ tap করুন।"
+        "বাংলাদেশের গোপালগঞ্জের টুঙ্গিপাড়া উপজেলায় কার্যক্রম Ban আওয়ামী লীগের নেতা-কর্মীদের সাথে যৌথ বাহিনীর সদস্যদের Clash হয়েছে।",
+        "এতে গুলিবিদ্ধ হয়ে একজন নিহত হয়েছে বলে জানা গেছে। শুক্রবার সন্ধ্যার এই ঘটনার প্রেক্ষাপটে স্থানীয় প্রশাসন জেলায় ১৪৪ ধারা জারি করেছে।",
+        "📌 Full Verified Report: এই update-টি শনিবার, ২ জানুয়ারি ২০২৭ তারিখে বিবিসি নিউজ বাংলা-এ published হয়েছে। Original report পড়তে উপরের '✓ Source ↗' button-এ tap করুন।"
       ],
       "highlights": [
-        "🔥 Headline Takeaway: ভারত-শাসিত কাশ্মীরে তুষারধসে ৬৫ জনের মৃত্যু, Disaster-এর খবর পেতে কেন এত দেরি?",
-        "📌 Key Detail: ২৬ ও ২৭শে ডিসেম্বরের মধ্যবর্তী রাতে এই দুর্ঘটনা ঘটেছিল। কিন্তু যোগাযোগ ব্যবস্থা বিচ্ছিন্ন হয়ে যাওয়ায় বৃহস্পতিবার এই Disaster-এর খবর সামনে আসে।",
-        "✓ Official Source: বিবিসি নিউজ বাংলা (শুক্রবার, ১ জানুয়ারি ২০২৭)"
+        "🔥 Headline Takeaway: গোপালগঞ্জে যৌথবাহিনী-আওয়ামী লীগ Clash-এ নিহত ছয়, ১৪৪ ধারা জারি",
+        "📌 Key Detail: বাংলাদেশের গোপালগঞ্জের টুঙ্গিপাড়া উপজেলায় কার্যক্রম Ban আওয়ামী লীগের নেতা-কর্মীদের সাথে যৌথ বাহিনীর সদস্যদের Clash হয়েছে। এতে গুলিবিদ্ধ হয়ে একজ…",
+        "✓ Official Source: বিবিসি নিউজ বাংলা (শনিবার, ২ জানুয়ারি ২০২৭)"
       ]
     },
     "p2-brief-2": {
@@ -386,21 +389,21 @@
       "page": 2,
       "readTime": "২ min read",
       "sourceName": "প্রথম আলো",
-      "sourceUrl": "https://www.prothomalo.com/bangladesh/district/cbgs7mq5he",
-      "headline": "রাতে আতশবাজির বিকট শব্দ, সকালে গাছের নিচে পড়ে আছে মৃত পাখি",
-      "deck": "রাজশাহীতে থার্টি ফার্স্ট নাইটের আতশবাজির পর আজ শুক্রবার সকালে নগরের বিভিন্ন এলাকায় গাছের নিচে মৃত চড়ুই পাখি পড়ে থাকতে দেখা গেছে।",
+      "sourceUrl": "https://www.prothomalo.com/bangladesh/88nvsyab4u",
+      "headline": "তারেক–Modi-র শুভেচ্ছা বিনিময়, দুই দেশের সম্পর্ক এগিয়ে নেওয়ার প্রত্যাশা",
+      "deck": "হাসিনার পেট্রাপোল সীমান্তে আসা নিয়ে কূটনৈতিক টানাপোড়েনের মধ্যে দুই PM-এর শুভেচ্ছা বিনিময়কে ইতিবাচক হিসেবে দেখা হচ্ছে।",
       "byline": "Source: প্রথম আলো",
-      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "date": "শনিবার, ২ জানুয়ারি ২০২৭",
       "image": "",
       "caption": "",
       "paragraphs": [
-        "রাজশাহীতে থার্টি ফার্স্ট নাইটের আতশবাজির পর আজ শুক্রবার সকালে নগরের বিভিন্ন এলাকায় গাছের নিচে মৃত চড়ুই পাখি পড়ে থাকতে দেখা গেছে।",
-        "📌 Quick Context (National • Energy Market): প্রথম আলো-এর সর্বশেষ verified feed থেকে এই update-টি নেওয়া হয়েছে (শুক্রবার, ১ জানুয়ারি ২০২৭)। Full details দেখতে উপরের '✓ Source ↗' link-এ tap করুন।"
+        "হাসিনার পেট্রাপোল সীমান্তে আসা নিয়ে কূটনৈতিক টানাপোড়েনের মধ্যে দুই PM-এর শুভেচ্ছা বিনিময়কে ইতিবাচক হিসেবে দেখা হচ্ছে।",
+        "📌 Quick Context (National • Energy Market): প্রথম আলো-এর সর্বশেষ verified feed থেকে এই update-টি নেওয়া হয়েছে (শনিবার, ২ জানুয়ারি ২০২৭)। Full details দেখতে উপরের '✓ Source ↗' link-এ tap করুন।"
       ],
       "highlights": [
-        "🔥 Headline Takeaway: রাতে আতশবাজির বিকট শব্দ, সকালে গাছের নিচে পড়ে আছে মৃত পাখি",
-        "📌 Key Detail: রাজশাহীতে থার্টি ফার্স্ট নাইটের আতশবাজির পর আজ শুক্রবার সকালে নগরের বিভিন্ন এলাকায় গাছের নিচে মৃত চড়ুই পাখি পড়ে থাকতে দেখা গেছে।",
-        "✓ Official Source: প্রথম আলো (শুক্রবার, ১ জানুয়ারি ২০২৭)"
+        "🔥 Headline Takeaway: তারেক–Modi-র শুভেচ্ছা বিনিময়, দুই দেশের সম্পর্ক এগিয়ে নেওয়ার প্রত্যাশা",
+        "📌 Key Detail: হাসিনার পেট্রাপোল সীমান্তে আসা নিয়ে কূটনৈতিক টানাপোড়েনের মধ্যে দুই PM-এর শুভেচ্ছা বিনিময়কে ইতিবাচক হিসেবে দেখা হচ্ছে।",
+        "✓ Official Source: প্রথম আলো (শনিবার, ২ জানুয়ারি ২০২৭)"
       ]
     },
     "p2-brief-3": {
@@ -408,22 +411,22 @@
       "page": 2,
       "readTime": "২ min read",
       "sourceName": "বিবিসি নিউজ বাংলা",
-      "sourceUrl": "https://www.bbc.com/bengali/articles/c64gg9nl25g7o?at_medium=RSS&at_campaign=rss",
-      "headline": "Canada-র গাড়ির ওপর কেন Tariff বাড়ালেন Trump?",
-      "deck": "কানাডায় তৈরি Transport-এর ওপর US-এর নতুন করে ১০ শতাংশ Tariff বৃদ্ধির পর প্রতিবেশী দুই দেশের মধ্যে বাণিজ্যযুদ্ধ আরও তীব্র হওয়ার ইঙ্গিত মিলেছে। এই সিদ্ধান্ত কার্যকর হলে, সমগ্র উত্তর আমেরিকার অটোমোবাইল শিল্পের ব্য…",
+      "sourceUrl": "https://www.bbc.com/bengali/articles/cqn44gxw1d2ko?at_medium=RSS&at_campaign=rss",
+      "headline": "অবৈধ আগ্নেয়াস্ত্র উদ্ধার কতটা সম্ভব, চ্যালেঞ্জ কোথায়?",
+      "deck": "বাংলাদেশে রাজনৈতিক কর্মসূচিতে প্রকাশ্যে আগ্নেয়াস্ত্রের প্রদর্শন কিংবা ব্যবহারের ঘটনা সাধারণ মানুষের মধ্যে উদ্বেগ তৈরি করেছে। আইনশৃঙ্খলা বাহিনীর পক্ষ থেকে বারবার অবৈধ অস্ত্র উদ্ধারে Operation-এর বার্তা দেওয়া হলে…",
       "byline": "Source: বিবিসি নিউজ বাংলা",
-      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "date": "শনিবার, ২ জানুয়ারি ২০২৭",
       "image": "",
       "caption": "",
       "paragraphs": [
-        "কানাডায় তৈরি Transport-এর ওপর US-এর নতুন করে ১০ শতাংশ Tariff বৃদ্ধির পর প্রতিবেশী দুই দেশের মধ্যে বাণিজ্যযুদ্ধ আরও তীব্র হওয়ার ইঙ্গিত মিলেছে।",
-        "এই সিদ্ধান্ত কার্যকর হলে, সমগ্র উত্তর আমেরিকার অটোমোবাইল শিল্পের ব্যাপক ক্ষতি হবে বলেও মনে করা হচ্ছে।",
-        "📌 Full Verified Report: এই update-টি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে বিবিসি নিউজ বাংলা-এ published হয়েছে। Original report পড়তে উপরের '✓ Source ↗' button-এ tap করুন।"
+        "বাংলাদেশে রাজনৈতিক কর্মসূচিতে প্রকাশ্যে আগ্নেয়াস্ত্রের প্রদর্শন কিংবা ব্যবহারের ঘটনা সাধারণ মানুষের মধ্যে উদ্বেগ তৈরি করেছে।",
+        "আইনশৃঙ্খলা বাহিনীর পক্ষ থেকে বারবার অবৈধ অস্ত্র উদ্ধারে Operation-এর বার্তা দেওয়া হলেও, এত অস্ত্র আসছে কিভাবে, এমন প্রশ্নও তুলেছেন অনেকে?",
+        "📌 Full Verified Report: এই update-টি শনিবার, ২ জানুয়ারি ২০২৭ তারিখে বিবিসি নিউজ বাংলা-এ published হয়েছে। Original report পড়তে উপরের '✓ Source ↗' button-এ tap করুন।"
       ],
       "highlights": [
-        "🔥 Headline Takeaway: Canada-র গাড়ির ওপর কেন Tariff বাড়ালেন Trump?",
-        "📌 Key Detail: কানাডায় তৈরি Transport-এর ওপর US-এর নতুন করে ১০ শতাংশ Tariff বৃদ্ধির পর প্রতিবেশী দুই দেশের মধ্যে বাণিজ্যযুদ্ধ আরও তীব্র হওয়ার ইঙ্গিত মিলেছে। এই …",
-        "✓ Official Source: বিবিসি নিউজ বাংলা (শুক্রবার, ১ জানুয়ারি ২০২৭)"
+        "🔥 Headline Takeaway: অবৈধ আগ্নেয়াস্ত্র উদ্ধার কতটা সম্ভব, চ্যালেঞ্জ কোথায়?",
+        "📌 Key Detail: বাংলাদেশে রাজনৈতিক কর্মসূচিতে প্রকাশ্যে আগ্নেয়াস্ত্রের প্রদর্শন কিংবা ব্যবহারের ঘটনা সাধারণ মানুষের মধ্যে উদ্বেগ তৈরি করেছে। আইনশৃঙ্খলা বাহিনীর প…",
+        "✓ Official Source: বিবিসি নিউজ বাংলা (শনিবার, ২ জানুয়ারি ২০২৭)"
       ]
     },
     "p3-russia-ukraine": {
@@ -432,25 +435,25 @@
       "page": 3,
       "readTime": "৩ min read",
       "sourceName": "BBC World News",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o?at_medium=RSS&at_campaign=rss",
-      "headline": "Israeli attacks kill 18 Palestinians in Gaza, medics and witnesses say",
-      "deck": "There have been near daily attacks since Israeli Prime Minister Gadi Eisenkot took office vowing to end Hamas rule.",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cv4gg681zw37o?at_medium=RSS&at_campaign=rss",
+      "headline": "Burnham urged alternative to Iran strikes in Trump call, No 10 says",
+      "deck": "BBC News has been told British bases were not used in the US strikes on Friday evening.",
       "byline": "Source: BBC World News",
-      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "date": "শনিবার, ২ জানুয়ারি ২০২৭",
       "image": "images/p3_intl_lead.jpg",
       "imageBase": "images/p3_intl_lead",
       "imageWidth": 1100,
       "imageHeight": 825,
-      "imageAlt": "Israeli attacks kill 18 Palestinians in Gaza, medics and witnesses say",
-      "caption": "Israeli attacks kill 18 Palestinians in Gaza, medics and witnesses say • ছবি: BBC World News",
+      "imageAlt": "Burnham urged alternative to Iran strikes in Trump call, No 10 says",
+      "caption": "Burnham urged alternative to Iran strikes in Trump call, No 10 says • ছবি: BBC World News",
       "highlights": [
-        "🔥 Headline Takeaway: Israeli attacks kill 18 Palestinians in Gaza, medics and witnesses say",
-        "📌 Key Detail: There have been near daily attacks since Israeli Prime Minister Gadi Eisenkot took office vowing to end Hamas rule.",
-        "✓ Official Source: BBC World News (শুক্রবার, ১ জানুয়ারি ২০২৭)"
+        "🔥 Headline Takeaway: Burnham urged alternative to Iran strikes in Trump call, No 10 says",
+        "📌 Key Detail: BBC News has been told British bases were not used in the US strikes on Friday evening.",
+        "✓ Official Source: BBC World News (শনিবার, ২ জানুয়ারি ২০২৭)"
       ],
       "paragraphs": [
-        "There have been near daily attacks since Israeli Prime Minister Gadi Eisenkot took office vowing to end Hamas rule.",
-        "📌 Quick Context (International • Europe): BBC World News-এর সর্বশেষ verified feed থেকে এই update-টি নেওয়া হয়েছে (শুক্রবার, ১ জানুয়ারি ২০২৭)। Full details দেখতে উপরের '✓ Source ↗' link-এ tap করুন।"
+        "BBC News has been told British bases were not used in the US strikes on Friday evening.",
+        "📌 Quick Context (International • Europe): BBC World News-এর সর্বশেষ verified feed থেকে এই update-টি নেওয়া হয়েছে (শনিবার, ২ জানুয়ারি ২০২৭)। Full details দেখতে উপরের '✓ Source ↗' link-এ tap করুন।"
       ]
     },
     "p3-cuba-us": {
@@ -459,21 +462,21 @@
       "page": 3,
       "readTime": "৩ min read",
       "sourceName": "Al Jazeera",
-      "sourceUrl": "https://www.aljazeera.com/features/longform/2027/1/1/franklin-expedition-wreck-dives-paused-what-it-means-for-the-mystery?traffic_source=rss",
-      "headline": "Franklin expedition wreck dives paused: What it means for the mystery",
-      "deck": "Canada has paused dives on the lost Arctic ships as storms and thinning ice threaten the wrecks.",
+      "sourceUrl": "https://www.aljazeera.com/sports/2027/1/2/lamine-yamal-barcelona-espanyol-injury-available-la-liga-spain?traffic_source=rss",
+      "headline": "Lamine Yamal available for Barcelona derby after month out with injury",
+      "deck": "Teenage prodigy Lamine Yamal has 15 goals and 16 assists in 19 games in all competitions for Barcelona this season.",
       "byline": "Source: Al Jazeera",
-      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "date": "শনিবার, ২ জানুয়ারি ২০২৭",
       "image": "",
       "caption": "",
       "highlights": [
-        "🔥 Headline Takeaway: Franklin expedition wreck dives paused: What it means for the mystery",
-        "📌 Key Detail: Canada has paused dives on the lost Arctic ships as storms and thinning ice threaten the wrecks.",
-        "✓ Official Source: Al Jazeera (শুক্রবার, ১ জানুয়ারি ২০২৭)"
+        "🔥 Headline Takeaway: Lamine Yamal available for Barcelona derby after month out with injury",
+        "📌 Key Detail: Teenage prodigy Lamine Yamal has 15 goals and 16 assists in 19 games in all competitions for Barcelona this season.",
+        "✓ Official Source: Al Jazeera (শনিবার, ২ জানুয়ারি ২০২৭)"
       ],
       "paragraphs": [
-        "Canada has paused dives on the lost Arctic ships as storms and thinning ice threaten the wrecks.",
-        "📌 Quick Context (International • Americas): Al Jazeera-এর সর্বশেষ verified feed থেকে এই update-টি নেওয়া হয়েছে (শুক্রবার, ১ জানুয়ারি ২০২৭)। Full details দেখতে উপরের '✓ Source ↗' link-এ tap করুন।"
+        "Teenage prodigy Lamine Yamal has 15 goals and 16 assists in 19 games in all competitions for Barcelona this season.",
+        "📌 Quick Context (International • Americas): Al Jazeera-এর সর্বশেষ verified feed থেকে এই update-টি নেওয়া হয়েছে (শনিবার, ২ জানুয়ারি ২০২৭)। Full details দেখতে উপরের '✓ Source ↗' link-এ tap করুন।"
       ]
     },
     "p3-kashmir-snow": {
@@ -482,26 +485,25 @@
       "page": 3,
       "readTime": "২ min read",
       "sourceName": "The Guardian",
-      "sourceUrl": "https://www.theguardian.com/uk-news/2027/jan/01/storm-eric-ushers-in-uk-new-year-with-snow-ice-and-wind-warnings",
-      "headline": "Icy weather warnings in place across UK as Storm Eric leaves drivers stranded",
-      "deck": "New Year’s Day racing meet at Cheltenham cancelled as southern England and Wales hit with heavy snow Weather warnings for ice have been issued across large parts of the UK after snow and heavy rain caused wides…",
+      "sourceUrl": "https://www.theguardian.com/world/live/2027/jan/01/explosions-iran-tehran-cities-us-israel-military-operations",
+      "headline": "Middle East crisis live: Iran’s supreme leader Mojtaba Khamenei reportedly targeted; US deploys ‘mother of all bombs’ in atta",
+      "deck": "The US said it dropped the GBU-43 Massive Ordnance Air Blast munition - considered to be the military’s most powerful non-nuclear bomb - on an island in the strait of Hormuz US and Israel launch airstrikes agai…",
       "byline": "Source: The Guardian",
-      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "date": "শনিবার, ২ জানুয়ারি ২০২৭",
       "image": "images/p3_intl_winter.jpg",
       "imageBase": "images/p3_intl_winter",
       "imageWidth": 840,
       "imageHeight": 630,
-      "imageAlt": "Icy weather warnings in place across UK as Storm Eric leaves drivers stranded",
-      "caption": "Icy weather warnings in place across UK as Storm Eric leaves drivers stranded • ছবি: The Guardian",
+      "imageAlt": "Middle East crisis live: Iran’s supreme leader Mojtaba Khamenei reportedly targeted; US deploys ‘mother of all",
+      "caption": "Middle East crisis live: Iran’s supreme leader Mojtaba Khamenei reportedly targeted; US deploys • ছবি: The Guardian",
       "paragraphs": [
-        "New Year’s Day racing meet at Cheltenham cancelled as southern England and Wales hit with heavy snow Weather warnings for ice have been issued across large parts of the UK after snow and heavy rain caused widespread disruption in southern Wales and central England.",
-        "Drivers were stranded on roads during heavy snow on Friday and a New Year’s Day horse racing meet at Cheltenham was cancelled despite having sold 50,000 tickets for the event as Storm",
-        "📌 Full Verified Report: এই update-টি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে The Guardian-এ published হয়েছে। Original report পড়তে উপরের '✓ Source ↗' button-এ tap করুন।"
+        "The US said it dropped the GBU-43 Massive Ordnance Air Blast munition - considered to be the military’s most powerful non-nuclear bomb - on an island in the strait of Hormuz US and Israel launch airstrikes against Iran as Trump issues new threat What we know so far about the latest strikes Incoming US Senate majority leader Chuck Schumer has posted on social media saying he has spoken to US secretary of state Marco Rubio tonight, saying that he t",
+        "📌 Quick Context (International • South Asia): The Guardian-এর সর্বশেষ verified feed থেকে এই update-টি নেওয়া হয়েছে (শনিবার, ২ জানুয়ারি ২০২৭)। Full details দেখতে উপরের '✓ Source ↗' link-এ tap করুন।"
       ],
       "highlights": [
-        "🔥 Headline Takeaway: Icy weather warnings in place across UK as Storm Eric leaves drivers stranded",
-        "📌 Key Detail: New Year’s Day racing meet at Cheltenham cancelled as southern England and Wales hit with heavy snow Weather warnings for ice have been issued ac…",
-        "✓ Official Source: The Guardian (শুক্রবার, ১ জানুয়ারি ২০২৭)"
+        "🔥 Headline Takeaway: Middle East crisis live: Iran’s supreme leader Mojtaba Khamenei reportedly targeted; US deploys ‘mother of all bomb",
+        "📌 Key Detail: The US said it dropped the GBU-43 Massive Ordnance Air Blast munition - considered to be the military’s most powerful non-nuclear bomb - on an is…",
+        "✓ Official Source: The Guardian (শনিবার, ২ জানুয়ারি ২০২৭)"
       ]
     },
     "p3-us-auto-ban": {
@@ -510,21 +512,21 @@
       "page": 3,
       "readTime": "২ min read",
       "sourceName": "BBC World News",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cmy44k8v3pk1o?at_medium=RSS&at_campaign=rss",
-      "headline": "'Every step we take is a victory': One year on from deadly Swiss ski resort fire",
-      "deck": "As Crans-Montana remembers the 41 people killed, those left with life-changing injuries are still rebuilding their lives.",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o?at_medium=RSS&at_campaign=rss",
+      "headline": "Israeli attacks kill 20 Palestinians in Gaza, medics and witnesses say",
+      "deck": "There have been near daily attacks since Israeli Prime Minister Gadi Eisenkot took office vowing to end Hamas rule.",
       "byline": "Source: BBC World News",
-      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "date": "শনিবার, ২ জানুয়ারি ২০২৭",
       "image": "",
       "caption": "",
       "paragraphs": [
-        "As Crans-Montana remembers the 41 people killed, those left with life-changing injuries are still rebuilding their lives.",
-        "📌 Quick Context (International • Global Trade): BBC World News-এর সর্বশেষ verified feed থেকে এই update-টি নেওয়া হয়েছে (শুক্রবার, ১ জানুয়ারি ২০২৭)। Full details দেখতে উপরের '✓ Source ↗' link-এ tap করুন।"
+        "There have been near daily attacks since Israeli Prime Minister Gadi Eisenkot took office vowing to end Hamas rule.",
+        "📌 Quick Context (International • Global Trade): BBC World News-এর সর্বশেষ verified feed থেকে এই update-টি নেওয়া হয়েছে (শনিবার, ২ জানুয়ারি ২০২৭)। Full details দেখতে উপরের '✓ Source ↗' link-এ tap করুন।"
       ],
       "highlights": [
-        "🔥 Headline Takeaway: 'Every step we take is a victory': One year on from deadly Swiss ski resort fire",
-        "📌 Key Detail: As Crans-Montana remembers the 41 people killed, those left with life-changing injuries are still rebuilding their lives.",
-        "✓ Official Source: BBC World News (শুক্রবার, ১ জানুয়ারি ২০২৭)"
+        "🔥 Headline Takeaway: Israeli attacks kill 20 Palestinians in Gaza, medics and witnesses say",
+        "📌 Key Detail: There have been near daily attacks since Israeli Prime Minister Gadi Eisenkot took office vowing to end Hamas rule.",
+        "✓ Official Source: BBC World News (শনিবার, ২ জানুয়ারি ২০২৭)"
       ]
     },
     "p3-newyear-2027": {
@@ -533,21 +535,21 @@
       "page": 3,
       "readTime": "২ min read",
       "sourceName": "Al Jazeera",
-      "sourceUrl": "https://www.aljazeera.com/news/2027/1/1/lame-duck-trump-and-a-democrat-congress-what-to-watch-in-2027-us-politics?traffic_source=rss",
-      "headline": "Lame-duck Trump and a Democrat Congress: What to watch in 2027 US politics",
-      "deck": "Al Jazeera examines what to expect in the year ahead as the US girds for a new era in politics and looks ahead to 2028.",
+      "sourceUrl": "https://www.aljazeera.com/news/2027/1/2/us-and-israel-attack-iran-again-what-we-know-so-far?traffic_source=rss",
+      "headline": "US and Israel attack Iran again: What we know so far",
+      "deck": "Israel reportedly tried to kill Iran's supreme leader as Tehran fires missiles and Gulf states brace for attacks.",
       "byline": "Source: Al Jazeera",
-      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "date": "শনিবার, ২ জানুয়ারি ২০২৭",
       "image": "",
       "caption": "",
       "paragraphs": [
-        "Al Jazeera examines what to expect in the year ahead as the US girds for a new era in politics and looks ahead to 2028.",
-        "📌 Quick Context (International • World): Al Jazeera-এর সর্বশেষ verified feed থেকে এই update-টি নেওয়া হয়েছে (শুক্রবার, ১ জানুয়ারি ২০২৭)। Full details দেখতে উপরের '✓ Source ↗' link-এ tap করুন।"
+        "Israel reportedly tried to kill Iran's supreme leader as Tehran fires missiles and Gulf states brace for attacks.",
+        "📌 Quick Context (International • World): Al Jazeera-এর সর্বশেষ verified feed থেকে এই update-টি নেওয়া হয়েছে (শনিবার, ২ জানুয়ারি ২০২৭)। Full details দেখতে উপরের '✓ Source ↗' link-এ tap করুন।"
       ],
       "highlights": [
-        "🔥 Headline Takeaway: Lame-duck Trump and a Democrat Congress: What to watch in 2027 US politics",
-        "📌 Key Detail: Al Jazeera examines what to expect in the year ahead as the US girds for a new era in politics and looks ahead to 2028.",
-        "✓ Official Source: Al Jazeera (শুক্রবার, ১ জানুয়ারি ২০২৭)"
+        "🔥 Headline Takeaway: US and Israel attack Iran again: What we know so far",
+        "📌 Key Detail: Israel reportedly tried to kill Iran's supreme leader as Tehran fires missiles and Gulf states brace for attacks.",
+        "✓ Official Source: Al Jazeera (শনিবার, ২ জানুয়ারি ২০২৭)"
       ]
     },
     "p4-agentic-quantum": {
@@ -560,7 +562,7 @@
       "headline": "Trump signs legislation to ban Chinese cars from US market",
       "deck": "The measure, one of the biggest motor industry actions by Washington in decades, follows concerns about national security and jobs.",
       "byline": "Source: BBC Technology",
-      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "date": "শনিবার, ২ জানুয়ারি ২০২৭",
       "image": "images/p4_cse_ai.jpg",
       "imageBase": "images/p4_cse_ai",
       "imageWidth": 1100,
@@ -570,11 +572,11 @@
       "highlights": [
         "🔥 Headline Takeaway: Trump signs legislation to ban Chinese cars from US market",
         "📌 Key Detail: The measure, one of the biggest motor industry actions by Washington in decades, follows concerns about national security and jobs.",
-        "✓ Official Source: BBC Technology (শুক্রবার, ১ জানুয়ারি ২০২৭)"
+        "✓ Official Source: BBC Technology (শনিবার, ২ জানুয়ারি ২০২৭)"
       ],
       "paragraphs": [
         "The measure, one of the biggest motor industry actions by Washington in decades, follows concerns about national security and jobs.",
-        "📌 Quick Context (CSE & Tech • Global CS): BBC Technology-এর সর্বশেষ verified feed থেকে এই update-টি নেওয়া হয়েছে (শুক্রবার, ১ জানুয়ারি ২০২৭)। Full details দেখতে উপরের '✓ Source ↗' link-এ tap করুন।"
+        "📌 Quick Context (CSE & Tech • Global CS): BBC Technology-এর সর্বশেষ verified feed থেকে এই update-টি নেওয়া হয়েছে (শনিবার, ২ জানুয়ারি ২০২৭)। Full details দেখতে উপরের '✓ Source ↗' link-এ tap করুন।"
       ]
     },
     "p4-bd-cse-career": {
@@ -583,26 +585,26 @@
       "page": 4,
       "readTime": "৩ min read",
       "sourceName": "IEEE Spectrum",
-      "sourceUrl": "https://spectrum.ieee.org/computer-science-board-game",
-      "headline": "Engineer Turns Basic Computer Science Into a Family Board Game",
-      "deck": "Around 2002, Allan Pincus wanted to play a computer game with his young son, Jared . The family PC would allow only one person to play at a time, though, so Pincus made an offhand wish. ALLAN PINCUS EMPLOYER: B…",
+      "sourceUrl": "https://spectrum.ieee.org/rd-spending",
+      "headline": "The Trillion-Dollar Dead Heat in R&D Spending",
+      "deck": "The two largest economies in the world are those of the United States and China, whose economy overtook Japan’s around 2010. Not surprisingly, the U.S. and China are the two largest spenders on research and dev…",
       "byline": "Source: IEEE Spectrum",
-      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "date": "শনিবার, ২ জানুয়ারি ২০২৭",
       "image": "images/p4_cse_bd.jpg",
       "imageBase": "images/p4_cse_bd",
       "imageWidth": 840,
       "imageHeight": 630,
-      "imageAlt": "Engineer Turns Basic Computer Science Into a Family Board Game",
-      "caption": "Engineer Turns Basic Computer Science Into a Family Board Game • ছবি: IEEE Spectrum",
+      "imageAlt": "The Trillion-Dollar Dead Heat in R&D Spending",
+      "caption": "The Trillion-Dollar Dead Heat in R&D Spending • ছবি: IEEE Spectrum",
       "highlights": [
-        "🔥 Headline Takeaway: Engineer Turns Basic Computer Science Into a Family Board Game",
-        "📌 Key Detail: Around 2002, Allan Pincus wanted to play a computer game with his young son, Jared . The family PC would allow only one person to play at a time,…",
-        "✓ Official Source: IEEE Spectrum (শুক্রবার, ১ জানুয়ারি ২০২৭)"
+        "🔥 Headline Takeaway: The Trillion-Dollar Dead Heat in R&D Spending",
+        "📌 Key Detail: The two largest economies in the world are those of the United States and China, whose economy overtook Japan’s around 2010. Not surprisingly, th…",
+        "✓ Official Source: IEEE Spectrum (শনিবার, ২ জানুয়ারি ২০২৭)"
       ],
       "paragraphs": [
-        "Around 2002, Allan Pincus wanted to play a computer game with his young son, Jared . The family PC would allow only one person to play at a time, though, so Pincus made an offhand wish.",
-        "ALLAN PINCUS EMPLOYER: Bank of America in Hopewell, N.J. JOB TITLE: Vice president of global technology MEMBER GRADE: Member ALMA MATERS: Drexel University, Philadelphia National Technological University, Fort Collins, Colo. “I wish there were a computer-type game",
-        "📌 Full Verified Report: এই update-টি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে IEEE Spectrum-এ published হয়েছে। Original report পড়তে উপরের '✓ Source ↗' button-এ tap করুন।"
+        "The two largest economies in the world are those of the United States and China, whose economy overtook Japan’s around 2010. Not surprisingly, the U.S. and China are the two largest spenders on research and development.",
+        "In fact, the two spent almost the exact same amount on R&D in 2024, if you correct for purchasing power parity (PPP). China spent US $859 billion while the U.S. anted up $848 billion, according to a multiyear analysis that normali",
+        "📌 Full Verified Report: এই update-টি শনিবার, ২ জানুয়ারি ২০২৭ তারিখে IEEE Spectrum-এ published হয়েছে। Original report পড়তে উপরের '✓ Source ↗' button-এ tap করুন।"
       ]
     },
     "p4-cyber-hardware": {
@@ -615,94 +617,94 @@
       "headline": "Woolworths says cyber-attack cost the Australian supermarket giant $647m",
       "deck": "The retailer shut down its website earlier this month after hackers gained access to its systems.",
       "byline": "Source: BBC Technology",
-      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "date": "শনিবার, ২ জানুয়ারি ২০২৭",
       "image": "",
       "caption": "",
       "highlights": [
         "🔥 Headline Takeaway: Woolworths says cyber-attack cost the Australian supermarket giant $647m",
         "📌 Key Detail: The retailer shut down its website earlier this month after hackers gained access to its systems.",
-        "✓ Official Source: BBC Technology (শুক্রবার, ১ জানুয়ারি ২০২৭)"
+        "✓ Official Source: BBC Technology (শনিবার, ২ জানুয়ারি ২০২৭)"
       ],
       "paragraphs": [
         "The retailer shut down its website earlier this month after hackers gained access to its systems.",
-        "📌 Quick Context (CSE & Tech • Cyber & Hardware): BBC Technology-এর সর্বশেষ verified feed থেকে এই update-টি নেওয়া হয়েছে (শুক্রবার, ১ জানুয়ারি ২০২৭)। Full details দেখতে উপরের '✓ Source ↗' link-এ tap করুন।"
+        "📌 Quick Context (CSE & Tech • Cyber & Hardware): BBC Technology-এর সর্বশেষ verified feed থেকে এই update-টি নেওয়া হয়েছে (শনিবার, ২ জানুয়ারি ২০২৭)। Full details দেখতে উপরের '✓ Source ↗' link-এ tap করুন।"
       ]
     }
   },
   "weather": {
     "city": "Dhaka",
-    "slotName": "Night",
-    "slotRange": "10 PM – 6 AM",
-    "tempC": 17,
-    "humidity": 85,
+    "slotName": "Morning",
+    "slotRange": "6 AM – 2 PM",
+    "tempC": 22,
+    "humidity": 65,
     "precip": 0,
-    "wind": 10,
+    "wind": 6,
     "code": 0,
-    "isDay": 0,
+    "isDay": 1,
     "condition": "Clear sky",
-    "observedAt": "2027-01-01T22:30",
+    "observedAt": "2027-01-02T11:45",
     "hourly8h": [
       {
-        "time": "10 PM",
-        "tempC": 17,
-        "precip": 0,
-        "wind": 9,
-        "code": 0
-      },
-      {
-        "time": "11 PM",
-        "tempC": 17,
-        "precip": 0,
-        "wind": 10,
-        "code": 0
-      },
-      {
-        "time": "12 AM",
-        "tempC": 17,
-        "precip": 0,
-        "wind": 11,
-        "code": 0
-      },
-      {
-        "time": "1 AM",
-        "tempC": 16,
-        "precip": 0,
-        "wind": 10,
-        "code": 0
-      },
-      {
-        "time": "2 AM",
-        "tempC": 16,
-        "precip": 0,
-        "wind": 8,
-        "code": 0
-      },
-      {
-        "time": "3 AM",
+        "time": "6 AM",
         "tempC": 15,
         "precip": 0,
         "wind": 7,
         "code": 0
       },
       {
-        "time": "4 AM",
-        "tempC": 15,
-        "precip": 0,
-        "wind": 6,
-        "code": 0
-      },
-      {
-        "time": "5 AM",
-        "tempC": 15,
-        "precip": 0,
-        "wind": 6,
-        "code": 0
-      },
-      {
-        "time": "6 AM",
+        "time": "7 AM",
         "tempC": 14,
         "precip": 0,
-        "wind": 4,
+        "wind": 8,
+        "code": 0
+      },
+      {
+        "time": "8 AM",
+        "tempC": 15,
+        "precip": 0,
+        "wind": 6,
+        "code": 0
+      },
+      {
+        "time": "9 AM",
+        "tempC": 17,
+        "precip": 0,
+        "wind": 6,
+        "code": 0
+      },
+      {
+        "time": "10 AM",
+        "tempC": 19,
+        "precip": 0,
+        "wind": 6,
+        "code": 0
+      },
+      {
+        "time": "11 AM",
+        "tempC": 21,
+        "precip": 0,
+        "wind": 6,
+        "code": 0
+      },
+      {
+        "time": "12 PM",
+        "tempC": 22,
+        "precip": 0,
+        "wind": 6,
+        "code": 0
+      },
+      {
+        "time": "1 PM",
+        "tempC": 23,
+        "precip": 0,
+        "wind": 6,
+        "code": 0
+      },
+      {
+        "time": "2 PM",
+        "tempC": 23,
+        "precip": 0,
+        "wind": 7,
         "code": 0
       }
     ]

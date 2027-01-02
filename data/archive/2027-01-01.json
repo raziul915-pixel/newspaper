@@ -1,0 +1,710 @@
+{
+  "meta": {
+    "brand": "রবিরেখা",
+    "domain": "robirekha.pages.dev",
+    "editionTag": "Dhaka Edition • Verified News",
+    "date": "2027-01-01",
+    "issueNumber": 1,
+    "issueLabel": "Vol. 27, Issue 01",
+    "updatedAt": "2027-01-01T22:32:56+06:00",
+    "lastUpdatedLabel": "Night Update • 10:32 PM BST",
+    "imgVersion": "202701012232-afd29c"
+  },
+  "skybox": {
+    "leftPhoto": {
+      "base": "images/p1_promo_left",
+      "width": 514,
+      "height": 690,
+      "alt": "মোদিকে তারেক রহমানের উপহার কূটনৈতিক শিষ্টাচার: জয়সোয়াল",
+      "title": "মোদিকে তারেক রহমানের উপহার কূটনৈতিক শিষ্টাচার: জয়সোয়াল (ছবি: প্রথম আলো)"
+    },
+    "rightPhoto": {
+      "base": "images/p1_promo_right",
+      "width": 640,
+      "height": 426,
+      "alt": "Trump signs legislation to ban Chinese cars from US market",
+      "title": "Trump signs legislation to ban Chinese cars from US market (ছবি: BBC Technology)"
+    },
+    "cards": [
+      {
+        "title": "চালু হলো ট্রেনের টিকিট কাটার নতুন নিয়ম",
+        "section": "National",
+        "pageRef": "২",
+        "goPage": 2
+      },
+      {
+        "title": "Israeli attacks kill 18 Palestinians in Gaza, medics and witnesses say",
+        "section": "World",
+        "pageRef": "৩",
+        "goPage": 3
+      },
+      {
+        "title": "Trump signs legislation to ban Chinese cars from US market",
+        "section": "CSE & Tech",
+        "pageRef": "৪",
+        "goPage": 4
+      },
+      {
+        "title": "অবৈধ আগ্নেয়াস্ত্র উদ্ধার কতটা সম্ভব, চ্যালেঞ্জ কোথায়?",
+        "section": "Front Page",
+        "pageRef": "১",
+        "openArticle": "p1-border-diplomacy"
+      }
+    ]
+  },
+  "agendaBox": {
+    "title": "Verified Source Policy (আমাদের মানদণ্ড)",
+    "items": [
+      {
+        "label": "National & Politics",
+        "text": "BSS (বাসস), Prothom Alo, The Daily Star, bdnews24, TBS, New Age ও Bonik Barta।"
+      },
+      {
+        "label": "International",
+        "text": "Associated Press (AP), BBC World, The Guardian ও CBC News।"
+      },
+      {
+        "label": "CSE & Tech",
+        "text": "MIT Tech Review, IEEE Spectrum, Microsoft, Computer Weekly ও BBC Tech।"
+      },
+      {
+        "label": "Zero Fake Policy",
+        "text": "কোনো unverified blog, rumor বা fake interview এখানে publish হয় না।"
+      }
+    ]
+  },
+  "p2Stats": [
+    "নতুন ৩টা gas well project (ECNEC / BSS): <strong>৩৭৯ কোটি টাকা</strong>",
+    "Dhaka waste-to-energy target: <strong>160+ MW বিদ্যুৎ</strong>",
+    "Logistics cost কমানোর target: <strong>14% → Single Digit</strong>"
+  ],
+  "p3WorldSnapshot": [
+    {
+      "label": "BBC World News",
+      "text": "Israeli attacks kill 18 Palestinians in Gaza, medics and witnesses say"
+    },
+    {
+      "label": "Al Jazeera",
+      "text": "Franklin expedition wreck dives paused: What it means for the mystery"
+    },
+    {
+      "label": "The Guardian",
+      "text": "Icy weather warnings in place across UK as Storm Eric leaves drivers stranded"
+    }
+  ],
+  "p4TechSnapshot": [
+    {
+      "label": "BBC Technology",
+      "text": "Trump signs legislation to ban Chinese cars from US market"
+    },
+    {
+      "label": "IEEE Spectrum",
+      "text": "Engineer Turns Basic Computer Science Into a Family Board Game"
+    },
+    {
+      "label": "BBC Technology",
+      "text": "Woolworths says cyber-attack cost the Australian supermarket giant $647m"
+    }
+  ],
+  "p4CseSkills": [
+    {
+      "label": "System Design & Logic",
+      "text": "শুধু syntax মুখস্থ না করে algorithmic reasoning আর scalable architecture বোঝা (TBS / New Age)।"
+    },
+    {
+      "label": "AI Agent Verification",
+      "text": "AI-generated code audit করা, automated testing আর security check জানা।"
+    },
+    {
+      "label": "Chip Design & Local Cloud",
+      "text": "Semiconductor verification, data engineering আর cloud-native AI deployment।"
+    },
+    {
+      "label": "Open-Source & English",
+      "text": "GitHub-এ real project contribution আর clear technical English communication।"
+    }
+  ],
+  "seedReads": {
+    "p1-lead-unity": 48,
+    "p4-agentic-quantum": 42,
+    "p2-trillion-roadmap": 37,
+    "p1-special-cse": 35,
+    "p3-russia-ukraine": 31,
+    "p4-bd-cse-career": 29
+  },
+  "articles": {
+    "p1-lead-unity": {
+      "section": "Front Page • Politics",
+      "badge": "Politics",
+      "page": 1,
+      "readTime": "৩ min read",
+      "sourceName": "প্রথম আলো",
+      "sourceUrl": "https://www.prothomalo.com/politics/ttunggipaarraayy-aainshrngkhlaa-baahiniir-sngge-snghrss-niht-1",
+      "headline": "টুঙ্গিপাড়ায় আইনশৃঙ্খলা বাহিনীর সঙ্গে Clash, নিহত ১",
+      "deck": "টুঙ্গিপাড়ায় আইনশৃঙ্খলা বাহিনীর সঙ্গে Clash, নিহত ১",
+      "byline": "Source: প্রথম আলো",
+      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "image": "images/p1_hero.jpg",
+      "imageBase": "images/p1_hero",
+      "imageWidth": 1100,
+      "imageHeight": 681,
+      "imageAlt": "টুঙ্গিপাড়ায় আইনশৃঙ্খলা বাহিনীর সঙ্গে Clash, নিহত ১",
+      "caption": "টুঙ্গিপাড়ায় আইনশৃঙ্খলা বাহিনীর সঙ্গে Clash, নিহত ১ • ছবি: প্রথম আলো",
+      "highlights": [
+        "🔥 Headline Takeaway: টুঙ্গিপাড়ায় আইনশৃঙ্খলা বাহিনীর সঙ্গে Clash, নিহত ১",
+        "📌 Key Detail: টুঙ্গিপাড়ায় আইনশৃঙ্খলা বাহিনীর সঙ্গে Clash, নিহত ১",
+        "✓ Official Source: প্রথম আলো (শুক্রবার, ১ জানুয়ারি ২০২৭)"
+      ],
+      "paragraphs": [
+        "টুঙ্গিপাড়ায় আইনশৃঙ্খলা বাহিনীর সঙ্গে Clash, নিহত ১",
+        "📌 Quick Context (Front Page • Politics): প্রথম আলো-এর সর্বশেষ verified feed থেকে এই update-টি নেওয়া হয়েছে (শুক্রবার, ১ জানুয়ারি ২০২৭)। Full details দেখতে উপরের '✓ Source ↗' link-এ tap করুন।"
+      ]
+    },
+    "p1-border-diplomacy": {
+      "section": "Front Page • Diplomacy",
+      "page": 1,
+      "readTime": "২ min read",
+      "sourceName": "বিবিসি নিউজ বাংলা",
+      "sourceUrl": "https://www.bbc.com/bengali/articles/cqn44gxw1d2ko?at_medium=RSS&at_campaign=rss",
+      "headline": "অবৈধ আগ্নেয়াস্ত্র উদ্ধার কতটা সম্ভব, চ্যালেঞ্জ কোথায়?",
+      "deck": "বাংলাদেশে রাজনৈতিক কর্মসূচিতে প্রকাশ্যে আগ্নেয়াস্ত্রের প্রদর্শন কিংবা ব্যবহারের ঘটনা সাধারণ মানুষের মধ্যে উদ্বেগ তৈরি করেছে। আইনশৃঙ্খলা বাহিনীর পক্ষ থেকে বারবার অবৈধ অস্ত্র উদ্ধারে Operation-এর বার্তা দেওয়া হলে…",
+      "byline": "Source: বিবিসি নিউজ বাংলা",
+      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "image": "",
+      "caption": "",
+      "highlights": [
+        "🔥 Headline Takeaway: অবৈধ আগ্নেয়াস্ত্র উদ্ধার কতটা সম্ভব, চ্যালেঞ্জ কোথায়?",
+        "📌 Key Detail: বাংলাদেশে রাজনৈতিক কর্মসূচিতে প্রকাশ্যে আগ্নেয়াস্ত্রের প্রদর্শন কিংবা ব্যবহারের ঘটনা সাধারণ মানুষের মধ্যে উদ্বেগ তৈরি করেছে। আইনশৃঙ্খলা বাহিনীর প…",
+        "✓ Official Source: বিবিসি নিউজ বাংলা (শুক্রবার, ১ জানুয়ারি ২০২৭)"
+      ],
+      "paragraphs": [
+        "বাংলাদেশে রাজনৈতিক কর্মসূচিতে প্রকাশ্যে আগ্নেয়াস্ত্রের প্রদর্শন কিংবা ব্যবহারের ঘটনা সাধারণ মানুষের মধ্যে উদ্বেগ তৈরি করেছে।",
+        "আইনশৃঙ্খলা বাহিনীর পক্ষ থেকে বারবার অবৈধ অস্ত্র উদ্ধারে Operation-এর বার্তা দেওয়া হলেও, এত অস্ত্র আসছে কিভাবে, এমন প্রশ্নও তুলেছেন অনেকে?",
+        "📌 Full Verified Report: এই update-টি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে বিবিসি নিউজ বাংলা-এ published হয়েছে। Original report পড়তে উপরের '✓ Source ↗' button-এ tap করুন।"
+      ]
+    },
+    "p1-parliament-bill": {
+      "section": "Front Page • Parliament",
+      "page": 1,
+      "readTime": "২ min read",
+      "sourceName": "প্রথম আলো",
+      "sourceUrl": "https://www.prothomalo.com/bangladesh/district/v8fx2oyti9",
+      "headline": "সীমান্ত এক্সপ্রেস ট্রেনে পেট্রলবোমা Attack-এর ঘটনায় কার্যক্রম Ban যুবলীগ কর্মী গ্রেপ্তার, Court-এ স্বীকারোক্তি",
+      "deck": "খুলনায় সীমান্ত এক্সপ্রেস ট্রেনে পেট্রলবোমা নিক্ষেপের ঘটনায় আবুল কালাম (৩৫) নামের এক ব্যক্তিকে গ্রেপ্তার করেছে রেলওয়ে Police। তিনি নগরের ২১ নম্বর ওয়ার্ডের যুবলীগের কর্মী বলে Police জানিয়েছে।",
+      "byline": "Source: প্রথম আলো",
+      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "image": "",
+      "caption": "",
+      "paragraphs": [
+        "খুলনায় সীমান্ত এক্সপ্রেস ট্রেনে পেট্রলবোমা নিক্ষেপের ঘটনায় আবুল কালাম (৩৫) নামের এক ব্যক্তিকে গ্রেপ্তার করেছে রেলওয়ে Police।",
+        "তিনি নগরের ২১ নম্বর ওয়ার্ডের যুবলীগের কর্মী বলে Police জানিয়েছে।",
+        "📌 Full Verified Report: এই update-টি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে প্রথম আলো-এ published হয়েছে। Original report পড়তে উপরের '✓ Source ↗' button-এ tap করুন।"
+      ],
+      "highlights": [
+        "🔥 Headline Takeaway: সীমান্ত এক্সপ্রেস ট্রেনে পেট্রলবোমা Attack-এর ঘটনায় কার্যক্রম Ban যুবলীগ কর্মী গ্রেপ্তার, Court-এ স্বীকারোক্তি",
+        "📌 Key Detail: খুলনায় সীমান্ত এক্সপ্রেস ট্রেনে পেট্রলবোমা নিক্ষেপের ঘটনায় আবুল কালাম (৩৫) নামের এক ব্যক্তিকে গ্রেপ্তার করেছে রেলওয়ে Police। তিনি নগরের ২১ নম্বর …",
+        "✓ Official Source: প্রথম আলো (শুক্রবার, ১ জানুয়ারি ২০২৭)"
+      ]
+    },
+    "p1-parliament-watch": {
+      "section": "Front Page • Accountability",
+      "page": 1,
+      "readTime": "২ min read",
+      "sourceName": "বিবিসি নিউজ বাংলা",
+      "sourceUrl": "https://www.bbc.com/bengali/articles/cmlyyv4kqjl2o?at_medium=RSS&at_campaign=rss",
+      "headline": "এমন কোনো খাবার আছে যা মেজাজ ভালো রাখতে পারে?",
+      "deck": "আমাদের মন এবং পরিপাকতন্ত্রের মধ্যে একটি গভীর সংযোগ রয়েছে - তাহলে সঠিক খাবার কি আমাদের মানসিক স্বাস্থ্যের উন্নতি ঘটাতে পারে?",
+      "byline": "Source: বিবিসি নিউজ বাংলা",
+      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "image": "",
+      "caption": "",
+      "paragraphs": [
+        "আমাদের মন এবং পরিপাকতন্ত্রের মধ্যে একটি গভীর সংযোগ রয়েছে - তাহলে সঠিক খাবার কি আমাদের মানসিক স্বাস্থ্যের উন্নতি ঘটাতে পারে?",
+        "📌 Quick Context (Front Page • Accountability): বিবিসি নিউজ বাংলা-এর সর্বশেষ verified feed থেকে এই update-টি নেওয়া হয়েছে (শুক্রবার, ১ জানুয়ারি ২০২৭)। Full details দেখতে উপরের '✓ Source ↗' link-এ tap করুন।"
+      ],
+      "highlights": [
+        "🔥 Headline Takeaway: এমন কোনো খাবার আছে যা মেজাজ ভালো রাখতে পারে?",
+        "📌 Key Detail: আমাদের মন এবং পরিপাকতন্ত্রের মধ্যে একটি গভীর সংযোগ রয়েছে - তাহলে সঠিক খাবার কি আমাদের মানসিক স্বাস্থ্যের উন্নতি ঘটাতে পারে?",
+        "✓ Official Source: বিবিসি নিউজ বাংলা (শুক্রবার, ১ জানুয়ারি ২০২৭)"
+      ]
+    },
+    "p1-election-mandate": {
+      "section": "Front Page • Parliament Map",
+      "page": 1,
+      "readTime": "২ min read",
+      "sourceName": "প্রথম আলো",
+      "sourceUrl": "https://www.prothomalo.com/bangladesh/modike-taarek-rhmaaner-uphaar-kuuttnaitik-shissttaacaar-jyysoyyaal",
+      "headline": "মোদিকে তারেক রহমানের উপহার কূটনৈতিক শিষ্টাচার: জয়সোয়াল",
+      "deck": "মোদিকে তারেক রহমানের উপহার কূটনৈতিক শিষ্টাচার: জয়সোয়াল",
+      "byline": "Source: প্রথম আলো",
+      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "image": "",
+      "caption": "",
+      "paragraphs": [
+        "মোদিকে তারেক রহমানের উপহার কূটনৈতিক শিষ্টাচার: জয়সোয়াল",
+        "📌 Quick Context (Front Page • Parliament Map): প্রথম আলো-এর সর্বশেষ verified feed থেকে এই update-টি নেওয়া হয়েছে (শুক্রবার, ১ জানুয়ারি ২০২৭)। Full details দেখতে উপরের '✓ Source ↗' link-এ tap করুন।"
+      ],
+      "highlights": [
+        "🔥 Headline Takeaway: মোদিকে তারেক রহমানের উপহার কূটনৈতিক শিষ্টাচার: জয়সোয়াল",
+        "📌 Key Detail: মোদিকে তারেক রহমানের উপহার কূটনৈতিক শিষ্টাচার: জয়সোয়াল",
+        "✓ Official Source: প্রথম আলো (শুক্রবার, ১ জানুয়ারি ২০২৭)"
+      ]
+    },
+    "p1-special-cse": {
+      "section": "Special Report • Page 1 & 4",
+      "page": 1,
+      "readTime": "৪ min read",
+      "sourceName": "IEEE Spectrum",
+      "sourceUrl": "https://spectrum.ieee.org/engineering-milestones-in-2027",
+      "person": "Tech Deep Dive",
+      "personFull": "BD CSE & Semiconductor Shift",
+      "headline": "11 Engineering Milestones to Expect in 2027",
+      "deck": "Sunlike Fusion Reactors Practical fusion reactors have been an elusive goal for decades. But in 2027, two test facilities may finally demonstrate net energy generation. In Devens, Mass., Commonwealth Fusion Sys…",
+      "byline": "Source: IEEE Spectrum",
+      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "image": "images/p1_interview.jpg",
+      "imageBase": "images/p1_interview",
+      "imageWidth": 760,
+      "imageHeight": 1014,
+      "imageAlt": "11 Engineering Milestones to Expect in 2027",
+      "caption": "11 Engineering Milestones to Expect in 2027 • ছবি: IEEE Spectrum",
+      "highlights": [
+        "🔥 Headline Takeaway: 11 Engineering Milestones to Expect in 2027",
+        "📌 Key Detail: Sunlike Fusion Reactors Practical fusion reactors have been an elusive goal for decades. But in 2027, two test facilities may finally demonstrate…",
+        "✓ Official Source: IEEE Spectrum (শুক্রবার, ১ জানুয়ারি ২০২৭)"
+      ],
+      "paragraphs": [
+        "Sunlike Fusion Reactors Practical fusion reactors have been an elusive goal for decades. But in 2027, two test facilities may finally demonstrate net energy generation.",
+        "In Devens, Mass., Commonwealth Fusion Systems plans to switch on its Sparc test reactor. If successful, it will be the first fusion reactor from a commercial company to reach this milestone. Meanwhile, the Chinese Academy of Sciences expects to go one step further and record the f",
+        "📌 Full Verified Report: এই update-টি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে IEEE Spectrum-এ published হয়েছে। Original report পড়তে উপরের '✓ Source ↗' button-এ tap করুন।"
+      ]
+    },
+    "p2-trillion-roadmap": {
+      "section": "National • Economy & Infra",
+      "badge": "Economy",
+      "page": 2,
+      "readTime": "৩ min read",
+      "sourceName": "প্রথম আলো",
+      "sourceUrl": "https://www.prothomalo.com/bangladesh/caalu-hlo-ttrener-ttikitt-kaattaar-ntun-niyym",
+      "headline": "চালু হলো ট্রেনের টিকিট কাটার নতুন নিয়ম",
+      "deck": "চালু হলো ট্রেনের টিকিট কাটার নতুন নিয়ম",
+      "byline": "Source: প্রথম আলো",
+      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "image": "images/p2_national_lead.jpg",
+      "imageBase": "images/p2_national_lead",
+      "imageWidth": 1100,
+      "imageHeight": 619,
+      "imageAlt": "চালু হলো ট্রেনের টিকিট কাটার নতুন নিয়ম",
+      "caption": "চালু হলো ট্রেনের টিকিট কাটার নতুন নিয়ম • ছবি: প্রথম আলো",
+      "highlights": [
+        "🔥 Headline Takeaway: চালু হলো ট্রেনের টিকিট কাটার নতুন নিয়ম",
+        "📌 Key Detail: চালু হলো ট্রেনের টিকিট কাটার নতুন নিয়ম",
+        "✓ Official Source: প্রথম আলো (শুক্রবার, ১ জানুয়ারি ২০২৭)"
+      ],
+      "paragraphs": [
+        "চালু হলো ট্রেনের টিকিট কাটার নতুন নিয়ম",
+        "📌 Quick Context (National • Economy & Infra): প্রথম আলো-এর সর্বশেষ verified feed থেকে এই update-টি নেওয়া হয়েছে (শুক্রবার, ১ জানুয়ারি ২০২৭)। Full details দেখতে উপরের '✓ Source ↗' link-এ tap করুন।"
+      ]
+    },
+    "p2-gas-wells": {
+      "section": "National • Energy Security",
+      "badge": "Energy",
+      "page": 2,
+      "readTime": "২ min read",
+      "sourceName": "বিবিসি নিউজ বাংলা",
+      "sourceUrl": "https://www.bbc.com/bengali/articles/crx22y81e0zeo?at_medium=RSS&at_campaign=rss",
+      "headline": "আওয়ামী লীগের ভবিষ্যৎ এখন কী?",
+      "deck": "বাংলাদেশের ক্ষমতাচ্যুত PM শেখ হাসিনা দেশে ফিরতে পারবেন- তার সমর্থকরা এমন আশা করলেও সেটা বাস্তব হয়নি। অন্যদিকে, যৌথ বাহিনীর Operation শুরু হওয়ায় নতুন করে চাপে পড়েছেন দেশে থাকা নেতা-কর্মীরা। এমন অবস্থায় কার্যক্রম…",
+      "byline": "Source: বিবিসি নিউজ বাংলা",
+      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "image": "images/p2_national_energy.jpg",
+      "imageBase": "images/p2_national_energy",
+      "imageWidth": 840,
+      "imageHeight": 630,
+      "imageAlt": "আওয়ামী লীগের ভবিষ্যৎ এখন কী?",
+      "caption": "আওয়ামী লীগের ভবিষ্যৎ এখন কী? • ছবি: বিবিসি নিউজ বাংলা",
+      "highlights": [
+        "🔥 Headline Takeaway: আওয়ামী লীগের ভবিষ্যৎ এখন কী?",
+        "📌 Key Detail: বাংলাদেশের ক্ষমতাচ্যুত PM শেখ হাসিনা দেশে ফিরতে পারবেন- তার সমর্থকরা এমন আশা করলেও সেটা বাস্তব হয়নি। অন্যদিকে, যৌথ বাহিনীর Operation শুরু হওয়ায় ন…",
+        "✓ Official Source: বিবিসি নিউজ বাংলা (শুক্রবার, ১ জানুয়ারি ২০২৭)"
+      ],
+      "paragraphs": [
+        "বাংলাদেশের ক্ষমতাচ্যুত PM শেখ হাসিনা দেশে ফিরতে পারবেন- তার সমর্থকরা এমন আশা করলেও সেটা বাস্তব হয়নি। অন্যদিকে, যৌথ বাহিনীর Operation শুরু হওয়ায় নতুন করে চাপে পড়েছেন দেশে থাকা নেতা-কর্মীরা।",
+        "এমন অবস্থায় কার্যক্রম Ban আওয়ামী লীগের ভবিষ্যত কী? দলটির নেতা-কর্মীরাই বা কী ভাবছেন?",
+        "📌 Full Verified Report: এই update-টি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে বিবিসি নিউজ বাংলা-এ published হয়েছে। Original report পড়তে উপরের '✓ Source ↗' button-এ tap করুন।"
+      ]
+    },
+    "p2-waste-energy": {
+      "section": "National • Power & Green Tech",
+      "badge": "Power & Green",
+      "page": 2,
+      "readTime": "২ min read",
+      "sourceName": "প্রথম আলো",
+      "sourceUrl": "https://www.prothomalo.com/bangladesh/capital/9asiz0mr3z",
+      "headline": "জাতির মননশীলতা নির্মাণে চিত্তরঞ্জন সাহার অবদান অসামান্য",
+      "deck": "সভায় মুক্তিযুদ্ধ জাদুঘরের ট্রাস্টি মফিদুল হক বলেন, প্রকাশকেরা ব্যবসায় একে অপরের প্রতিদ্বন্দ্বী হলেও তাঁরা সবাই আলোর পথের যাত্রী। চিত্তরঞ্জন সাহা সেই জায়গায় পথ দেখিয়ে গেছেন।",
+      "byline": "Source: প্রথম আলো",
+      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "image": "",
+      "caption": "",
+      "paragraphs": [
+        "সভায় মুক্তিযুদ্ধ জাদুঘরের ট্রাস্টি মফিদুল হক বলেন, প্রকাশকেরা ব্যবসায় একে অপরের প্রতিদ্বন্দ্বী হলেও তাঁরা সবাই আলোর পথের যাত্রী।",
+        "চিত্তরঞ্জন সাহা সেই জায়গায় পথ দেখিয়ে গেছেন।",
+        "📌 Full Verified Report: এই update-টি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে প্রথম আলো-এ published হয়েছে। Original report পড়তে উপরের '✓ Source ↗' button-এ tap করুন।"
+      ],
+      "highlights": [
+        "🔥 Headline Takeaway: জাতির মননশীলতা নির্মাণে চিত্তরঞ্জন সাহার অবদান অসামান্য",
+        "📌 Key Detail: সভায় মুক্তিযুদ্ধ জাদুঘরের ট্রাস্টি মফিদুল হক বলেন, প্রকাশকেরা ব্যবসায় একে অপরের প্রতিদ্বন্দ্বী হলেও তাঁরা সবাই আলোর পথের যাত্রী। চিত্তরঞ্জন সাহা …",
+        "✓ Official Source: প্রথম আলো (শুক্রবার, ১ জানুয়ারি ২০২৭)"
+      ]
+    },
+    "p2-brief-1": {
+      "section": "National • Trade Infra",
+      "page": 2,
+      "readTime": "২ min read",
+      "sourceName": "বিবিসি নিউজ বাংলা",
+      "sourceUrl": "https://www.bbc.com/bengali/articles/cqn00w05yg52o?at_medium=RSS&at_campaign=rss",
+      "headline": "ভারত-শাসিত কাশ্মীরে তুষারধসে ৬৫ জনের মৃত্যু, Disaster-এর খবর পেতে কেন এত দেরি?",
+      "deck": "২৬ ও ২৭শে ডিসেম্বরের মধ্যবর্তী রাতে এই দুর্ঘটনা ঘটেছিল। কিন্তু যোগাযোগ ব্যবস্থা বিচ্ছিন্ন হয়ে যাওয়ায় বৃহস্পতিবার এই Disaster-এর খবর সামনে আসে।",
+      "byline": "Source: বিবিসি নিউজ বাংলা",
+      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "image": "",
+      "caption": "",
+      "paragraphs": [
+        "২৬ ও ২৭শে ডিসেম্বরের মধ্যবর্তী রাতে এই দুর্ঘটনা ঘটেছিল।",
+        "কিন্তু যোগাযোগ ব্যবস্থা বিচ্ছিন্ন হয়ে যাওয়ায় বৃহস্পতিবার এই Disaster-এর খবর সামনে আসে।",
+        "📌 Full Verified Report: এই update-টি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে বিবিসি নিউজ বাংলা-এ published হয়েছে। Original report পড়তে উপরের '✓ Source ↗' button-এ tap করুন।"
+      ],
+      "highlights": [
+        "🔥 Headline Takeaway: ভারত-শাসিত কাশ্মীরে তুষারধসে ৬৫ জনের মৃত্যু, Disaster-এর খবর পেতে কেন এত দেরি?",
+        "📌 Key Detail: ২৬ ও ২৭শে ডিসেম্বরের মধ্যবর্তী রাতে এই দুর্ঘটনা ঘটেছিল। কিন্তু যোগাযোগ ব্যবস্থা বিচ্ছিন্ন হয়ে যাওয়ায় বৃহস্পতিবার এই Disaster-এর খবর সামনে আসে।",
+        "✓ Official Source: বিবিসি নিউজ বাংলা (শুক্রবার, ১ জানুয়ারি ২০২৭)"
+      ]
+    },
+    "p2-brief-2": {
+      "section": "National • Energy Market",
+      "page": 2,
+      "readTime": "২ min read",
+      "sourceName": "প্রথম আলো",
+      "sourceUrl": "https://www.prothomalo.com/bangladesh/district/cbgs7mq5he",
+      "headline": "রাতে আতশবাজির বিকট শব্দ, সকালে গাছের নিচে পড়ে আছে মৃত পাখি",
+      "deck": "রাজশাহীতে থার্টি ফার্স্ট নাইটের আতশবাজির পর আজ শুক্রবার সকালে নগরের বিভিন্ন এলাকায় গাছের নিচে মৃত চড়ুই পাখি পড়ে থাকতে দেখা গেছে।",
+      "byline": "Source: প্রথম আলো",
+      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "image": "",
+      "caption": "",
+      "paragraphs": [
+        "রাজশাহীতে থার্টি ফার্স্ট নাইটের আতশবাজির পর আজ শুক্রবার সকালে নগরের বিভিন্ন এলাকায় গাছের নিচে মৃত চড়ুই পাখি পড়ে থাকতে দেখা গেছে।",
+        "📌 Quick Context (National • Energy Market): প্রথম আলো-এর সর্বশেষ verified feed থেকে এই update-টি নেওয়া হয়েছে (শুক্রবার, ১ জানুয়ারি ২০২৭)। Full details দেখতে উপরের '✓ Source ↗' link-এ tap করুন।"
+      ],
+      "highlights": [
+        "🔥 Headline Takeaway: রাতে আতশবাজির বিকট শব্দ, সকালে গাছের নিচে পড়ে আছে মৃত পাখি",
+        "📌 Key Detail: রাজশাহীতে থার্টি ফার্স্ট নাইটের আতশবাজির পর আজ শুক্রবার সকালে নগরের বিভিন্ন এলাকায় গাছের নিচে মৃত চড়ুই পাখি পড়ে থাকতে দেখা গেছে।",
+        "✓ Official Source: প্রথম আলো (শুক্রবার, ১ জানুয়ারি ২০২৭)"
+      ]
+    },
+    "p2-brief-3": {
+      "section": "National • Regional Power",
+      "page": 2,
+      "readTime": "২ min read",
+      "sourceName": "বিবিসি নিউজ বাংলা",
+      "sourceUrl": "https://www.bbc.com/bengali/articles/c64gg9nl25g7o?at_medium=RSS&at_campaign=rss",
+      "headline": "Canada-র গাড়ির ওপর কেন Tariff বাড়ালেন Trump?",
+      "deck": "কানাডায় তৈরি Transport-এর ওপর US-এর নতুন করে ১০ শতাংশ Tariff বৃদ্ধির পর প্রতিবেশী দুই দেশের মধ্যে বাণিজ্যযুদ্ধ আরও তীব্র হওয়ার ইঙ্গিত মিলেছে। এই সিদ্ধান্ত কার্যকর হলে, সমগ্র উত্তর আমেরিকার অটোমোবাইল শিল্পের ব্য…",
+      "byline": "Source: বিবিসি নিউজ বাংলা",
+      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "image": "",
+      "caption": "",
+      "paragraphs": [
+        "কানাডায় তৈরি Transport-এর ওপর US-এর নতুন করে ১০ শতাংশ Tariff বৃদ্ধির পর প্রতিবেশী দুই দেশের মধ্যে বাণিজ্যযুদ্ধ আরও তীব্র হওয়ার ইঙ্গিত মিলেছে।",
+        "এই সিদ্ধান্ত কার্যকর হলে, সমগ্র উত্তর আমেরিকার অটোমোবাইল শিল্পের ব্যাপক ক্ষতি হবে বলেও মনে করা হচ্ছে।",
+        "📌 Full Verified Report: এই update-টি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে বিবিসি নিউজ বাংলা-এ published হয়েছে। Original report পড়তে উপরের '✓ Source ↗' button-এ tap করুন।"
+      ],
+      "highlights": [
+        "🔥 Headline Takeaway: Canada-র গাড়ির ওপর কেন Tariff বাড়ালেন Trump?",
+        "📌 Key Detail: কানাডায় তৈরি Transport-এর ওপর US-এর নতুন করে ১০ শতাংশ Tariff বৃদ্ধির পর প্রতিবেশী দুই দেশের মধ্যে বাণিজ্যযুদ্ধ আরও তীব্র হওয়ার ইঙ্গিত মিলেছে। এই …",
+        "✓ Official Source: বিবিসি নিউজ বাংলা (শুক্রবার, ১ জানুয়ারি ২০২৭)"
+      ]
+    },
+    "p3-russia-ukraine": {
+      "section": "International • Europe",
+      "badge": "Europe",
+      "page": 3,
+      "readTime": "৩ min read",
+      "sourceName": "BBC World News",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o?at_medium=RSS&at_campaign=rss",
+      "headline": "Israeli attacks kill 18 Palestinians in Gaza, medics and witnesses say",
+      "deck": "There have been near daily attacks since Israeli Prime Minister Gadi Eisenkot took office vowing to end Hamas rule.",
+      "byline": "Source: BBC World News",
+      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "image": "images/p3_intl_lead.jpg",
+      "imageBase": "images/p3_intl_lead",
+      "imageWidth": 1100,
+      "imageHeight": 825,
+      "imageAlt": "Israeli attacks kill 18 Palestinians in Gaza, medics and witnesses say",
+      "caption": "Israeli attacks kill 18 Palestinians in Gaza, medics and witnesses say • ছবি: BBC World News",
+      "highlights": [
+        "🔥 Headline Takeaway: Israeli attacks kill 18 Palestinians in Gaza, medics and witnesses say",
+        "📌 Key Detail: There have been near daily attacks since Israeli Prime Minister Gadi Eisenkot took office vowing to end Hamas rule.",
+        "✓ Official Source: BBC World News (শুক্রবার, ১ জানুয়ারি ২০২৭)"
+      ],
+      "paragraphs": [
+        "There have been near daily attacks since Israeli Prime Minister Gadi Eisenkot took office vowing to end Hamas rule.",
+        "📌 Quick Context (International • Europe): BBC World News-এর সর্বশেষ verified feed থেকে এই update-টি নেওয়া হয়েছে (শুক্রবার, ১ জানুয়ারি ২০২৭)। Full details দেখতে উপরের '✓ Source ↗' link-এ tap করুন।"
+      ]
+    },
+    "p3-cuba-us": {
+      "section": "International • Americas",
+      "badge": "Global Analysis",
+      "page": 3,
+      "readTime": "৩ min read",
+      "sourceName": "Al Jazeera",
+      "sourceUrl": "https://www.aljazeera.com/features/longform/2027/1/1/franklin-expedition-wreck-dives-paused-what-it-means-for-the-mystery?traffic_source=rss",
+      "headline": "Franklin expedition wreck dives paused: What it means for the mystery",
+      "deck": "Canada has paused dives on the lost Arctic ships as storms and thinning ice threaten the wrecks.",
+      "byline": "Source: Al Jazeera",
+      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "image": "",
+      "caption": "",
+      "highlights": [
+        "🔥 Headline Takeaway: Franklin expedition wreck dives paused: What it means for the mystery",
+        "📌 Key Detail: Canada has paused dives on the lost Arctic ships as storms and thinning ice threaten the wrecks.",
+        "✓ Official Source: Al Jazeera (শুক্রবার, ১ জানুয়ারি ২০২৭)"
+      ],
+      "paragraphs": [
+        "Canada has paused dives on the lost Arctic ships as storms and thinning ice threaten the wrecks.",
+        "📌 Quick Context (International • Americas): Al Jazeera-এর সর্বশেষ verified feed থেকে এই update-টি নেওয়া হয়েছে (শুক্রবার, ১ জানুয়ারি ২০২৭)। Full details দেখতে উপরের '✓ Source ↗' link-এ tap করুন।"
+      ]
+    },
+    "p3-kashmir-snow": {
+      "section": "International • South Asia",
+      "badge": "South Asia",
+      "page": 3,
+      "readTime": "২ min read",
+      "sourceName": "The Guardian",
+      "sourceUrl": "https://www.theguardian.com/uk-news/2027/jan/01/storm-eric-ushers-in-uk-new-year-with-snow-ice-and-wind-warnings",
+      "headline": "Icy weather warnings in place across UK as Storm Eric leaves drivers stranded",
+      "deck": "New Year’s Day racing meet at Cheltenham cancelled as southern England and Wales hit with heavy snow Weather warnings for ice have been issued across large parts of the UK after snow and heavy rain caused wides…",
+      "byline": "Source: The Guardian",
+      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "image": "images/p3_intl_winter.jpg",
+      "imageBase": "images/p3_intl_winter",
+      "imageWidth": 840,
+      "imageHeight": 630,
+      "imageAlt": "Icy weather warnings in place across UK as Storm Eric leaves drivers stranded",
+      "caption": "Icy weather warnings in place across UK as Storm Eric leaves drivers stranded • ছবি: The Guardian",
+      "paragraphs": [
+        "New Year’s Day racing meet at Cheltenham cancelled as southern England and Wales hit with heavy snow Weather warnings for ice have been issued across large parts of the UK after snow and heavy rain caused widespread disruption in southern Wales and central England.",
+        "Drivers were stranded on roads during heavy snow on Friday and a New Year’s Day horse racing meet at Cheltenham was cancelled despite having sold 50,000 tickets for the event as Storm",
+        "📌 Full Verified Report: এই update-টি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে The Guardian-এ published হয়েছে। Original report পড়তে উপরের '✓ Source ↗' button-এ tap করুন।"
+      ],
+      "highlights": [
+        "🔥 Headline Takeaway: Icy weather warnings in place across UK as Storm Eric leaves drivers stranded",
+        "📌 Key Detail: New Year’s Day racing meet at Cheltenham cancelled as southern England and Wales hit with heavy snow Weather warnings for ice have been issued ac…",
+        "✓ Official Source: The Guardian (শুক্রবার, ১ জানুয়ারি ২০২৭)"
+      ]
+    },
+    "p3-us-auto-ban": {
+      "section": "International • Global Trade",
+      "badge": "US Trade Policy",
+      "page": 3,
+      "readTime": "২ min read",
+      "sourceName": "BBC World News",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cmy44k8v3pk1o?at_medium=RSS&at_campaign=rss",
+      "headline": "'Every step we take is a victory': One year on from deadly Swiss ski resort fire",
+      "deck": "As Crans-Montana remembers the 41 people killed, those left with life-changing injuries are still rebuilding their lives.",
+      "byline": "Source: BBC World News",
+      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "image": "",
+      "caption": "",
+      "paragraphs": [
+        "As Crans-Montana remembers the 41 people killed, those left with life-changing injuries are still rebuilding their lives.",
+        "📌 Quick Context (International • Global Trade): BBC World News-এর সর্বশেষ verified feed থেকে এই update-টি নেওয়া হয়েছে (শুক্রবার, ১ জানুয়ারি ২০২৭)। Full details দেখতে উপরের '✓ Source ↗' link-এ tap করুন।"
+      ],
+      "highlights": [
+        "🔥 Headline Takeaway: 'Every step we take is a victory': One year on from deadly Swiss ski resort fire",
+        "📌 Key Detail: As Crans-Montana remembers the 41 people killed, those left with life-changing injuries are still rebuilding their lives.",
+        "✓ Official Source: BBC World News (শুক্রবার, ১ জানুয়ারি ২০২৭)"
+      ]
+    },
+    "p3-newyear-2027": {
+      "section": "International • World",
+      "badge": "New Year 2027",
+      "page": 3,
+      "readTime": "২ min read",
+      "sourceName": "Al Jazeera",
+      "sourceUrl": "https://www.aljazeera.com/news/2027/1/1/lame-duck-trump-and-a-democrat-congress-what-to-watch-in-2027-us-politics?traffic_source=rss",
+      "headline": "Lame-duck Trump and a Democrat Congress: What to watch in 2027 US politics",
+      "deck": "Al Jazeera examines what to expect in the year ahead as the US girds for a new era in politics and looks ahead to 2028.",
+      "byline": "Source: Al Jazeera",
+      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "image": "",
+      "caption": "",
+      "paragraphs": [
+        "Al Jazeera examines what to expect in the year ahead as the US girds for a new era in politics and looks ahead to 2028.",
+        "📌 Quick Context (International • World): Al Jazeera-এর সর্বশেষ verified feed থেকে এই update-টি নেওয়া হয়েছে (শুক্রবার, ১ জানুয়ারি ২০২৭)। Full details দেখতে উপরের '✓ Source ↗' link-এ tap করুন।"
+      ],
+      "highlights": [
+        "🔥 Headline Takeaway: Lame-duck Trump and a Democrat Congress: What to watch in 2027 US politics",
+        "📌 Key Detail: Al Jazeera examines what to expect in the year ahead as the US girds for a new era in politics and looks ahead to 2028.",
+        "✓ Official Source: Al Jazeera (শুক্রবার, ১ জানুয়ারি ২০২৭)"
+      ]
+    },
+    "p4-agentic-quantum": {
+      "section": "CSE & Tech • Global CS",
+      "badge": "AI & Hardware",
+      "page": 4,
+      "readTime": "৪ min read",
+      "sourceName": "BBC Technology",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&at_campaign=rss",
+      "headline": "Trump signs legislation to ban Chinese cars from US market",
+      "deck": "The measure, one of the biggest motor industry actions by Washington in decades, follows concerns about national security and jobs.",
+      "byline": "Source: BBC Technology",
+      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "image": "images/p4_cse_ai.jpg",
+      "imageBase": "images/p4_cse_ai",
+      "imageWidth": 1100,
+      "imageHeight": 902,
+      "imageAlt": "Trump signs legislation to ban Chinese cars from US market",
+      "caption": "Trump signs legislation to ban Chinese cars from US market • ছবি: BBC Technology",
+      "highlights": [
+        "🔥 Headline Takeaway: Trump signs legislation to ban Chinese cars from US market",
+        "📌 Key Detail: The measure, one of the biggest motor industry actions by Washington in decades, follows concerns about national security and jobs.",
+        "✓ Official Source: BBC Technology (শুক্রবার, ১ জানুয়ারি ২০২৭)"
+      ],
+      "paragraphs": [
+        "The measure, one of the biggest motor industry actions by Washington in decades, follows concerns about national security and jobs.",
+        "📌 Quick Context (CSE & Tech • Global CS): BBC Technology-এর সর্বশেষ verified feed থেকে এই update-টি নেওয়া হয়েছে (শুক্রবার, ১ জানুয়ারি ২০২৭)। Full details দেখতে উপরের '✓ Source ↗' link-এ tap করুন।"
+      ]
+    },
+    "p4-bd-cse-career": {
+      "section": "CSE & Tech • BD IT & Career",
+      "badge": "BD IT & Career",
+      "page": 4,
+      "readTime": "৩ min read",
+      "sourceName": "IEEE Spectrum",
+      "sourceUrl": "https://spectrum.ieee.org/computer-science-board-game",
+      "headline": "Engineer Turns Basic Computer Science Into a Family Board Game",
+      "deck": "Around 2002, Allan Pincus wanted to play a computer game with his young son, Jared . The family PC would allow only one person to play at a time, though, so Pincus made an offhand wish. ALLAN PINCUS EMPLOYER: B…",
+      "byline": "Source: IEEE Spectrum",
+      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "image": "images/p4_cse_bd.jpg",
+      "imageBase": "images/p4_cse_bd",
+      "imageWidth": 840,
+      "imageHeight": 630,
+      "imageAlt": "Engineer Turns Basic Computer Science Into a Family Board Game",
+      "caption": "Engineer Turns Basic Computer Science Into a Family Board Game • ছবি: IEEE Spectrum",
+      "highlights": [
+        "🔥 Headline Takeaway: Engineer Turns Basic Computer Science Into a Family Board Game",
+        "📌 Key Detail: Around 2002, Allan Pincus wanted to play a computer game with his young son, Jared . The family PC would allow only one person to play at a time,…",
+        "✓ Official Source: IEEE Spectrum (শুক্রবার, ১ জানুয়ারি ২০২৭)"
+      ],
+      "paragraphs": [
+        "Around 2002, Allan Pincus wanted to play a computer game with his young son, Jared . The family PC would allow only one person to play at a time, though, so Pincus made an offhand wish.",
+        "ALLAN PINCUS EMPLOYER: Bank of America in Hopewell, N.J. JOB TITLE: Vice president of global technology MEMBER GRADE: Member ALMA MATERS: Drexel University, Philadelphia National Technological University, Fort Collins, Colo. “I wish there were a computer-type game",
+        "📌 Full Verified Report: এই update-টি শুক্রবার, ১ জানুয়ারি ২০২৭ তারিখে IEEE Spectrum-এ published হয়েছে। Original report পড়তে উপরের '✓ Source ↗' button-এ tap করুন।"
+      ]
+    },
+    "p4-cyber-hardware": {
+      "section": "CSE & Tech • Cyber & Hardware",
+      "badge": "Cyber & Hardware",
+      "page": 4,
+      "readTime": "৩ min read",
+      "sourceName": "BBC Technology",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cm933gg8dwl2o?at_medium=RSS&at_campaign=rss",
+      "headline": "Woolworths says cyber-attack cost the Australian supermarket giant $647m",
+      "deck": "The retailer shut down its website earlier this month after hackers gained access to its systems.",
+      "byline": "Source: BBC Technology",
+      "date": "শুক্রবার, ১ জানুয়ারি ২০২৭",
+      "image": "",
+      "caption": "",
+      "highlights": [
+        "🔥 Headline Takeaway: Woolworths says cyber-attack cost the Australian supermarket giant $647m",
+        "📌 Key Detail: The retailer shut down its website earlier this month after hackers gained access to its systems.",
+        "✓ Official Source: BBC Technology (শুক্রবার, ১ জানুয়ারি ২০২৭)"
+      ],
+      "paragraphs": [
+        "The retailer shut down its website earlier this month after hackers gained access to its systems.",
+        "📌 Quick Context (CSE & Tech • Cyber & Hardware): BBC Technology-এর সর্বশেষ verified feed থেকে এই update-টি নেওয়া হয়েছে (শুক্রবার, ১ জানুয়ারি ২০২৭)। Full details দেখতে উপরের '✓ Source ↗' link-এ tap করুন।"
+      ]
+    }
+  },
+  "weather": {
+    "city": "Dhaka",
+    "slotName": "Night",
+    "slotRange": "10 PM – 6 AM",
+    "tempC": 17,
+    "humidity": 85,
+    "precip": 0,
+    "wind": 10,
+    "code": 0,
+    "isDay": 0,
+    "condition": "Clear sky",
+    "observedAt": "2027-01-01T22:30",
+    "hourly8h": [
+      {
+        "time": "10 PM",
+        "tempC": 17,
+        "precip": 0,
+        "wind": 9,
+        "code": 0
+      },
+      {
+        "time": "11 PM",
+        "tempC": 17,
+        "precip": 0,
+        "wind": 10,
+        "code": 0
+      },
+      {
+        "time": "12 AM",
+        "tempC": 17,
+        "precip": 0,
+        "wind": 11,
+        "code": 0
+      },
+      {
+        "time": "1 AM",
+        "tempC": 16,
+        "precip": 0,
+        "wind": 10,
+        "code": 0
+      },
+      {
+        "time": "2 AM",
+        "tempC": 16,
+        "precip": 0,
+        "wind": 8,
+        "code": 0
+      },
+      {
+        "time": "3 AM",
+        "tempC": 15,
+        "precip": 0,
+        "wind": 7,
+        "code": 0
+      },
+      {
+        "time": "4 AM",
+        "tempC": 15,
+        "precip": 0,
+        "wind": 6,
+        "code": 0
+      },
+      {
+        "time": "5 AM",
+        "tempC": 15,
+        "precip": 0,
+        "wind": 6,
+        "code": 0
+      },
+      {
+        "time": "6 AM",
+        "tempC": 14,
+        "precip": 0,
+        "wind": 4,
+        "code": 0
+      }
+    ]
+  }
+}

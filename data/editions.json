@@ -1,13 +1,20 @@
 {
-  "latest": "2027-01-01",
+  "latest": "2027-01-02",
   "editions": [
+    {
+      "date": "2027-01-02",
+      "label": "২ জানুয়ারি ২০২৭ (শনিবার)",
+      "issue": "Vol. 27, Issue 02",
+      "file": "data/latest.json",
+      "isLatest": true
+    },
     {
       "date": "2027-01-01",
       "label": "১ জানুয়ারি ২০২৭ (শুক্রবার)",
       "issue": "বর্ষ ২৭, সংখ্যা ০১",
-      "file": "data/latest.json",
-      "isLatest": true
+      "file": "data/archive/2027-01-01.json",
+      "isLatest": false
     }
   ],
-  "updatedAt": "2027-01-01T22:32:56+06:00"
+  "updatedAt": "2027-01-02T11:52:21+06:00"
 }
